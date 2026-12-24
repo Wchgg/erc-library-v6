@@ -3,7 +3,7 @@
 <head><script>(function(){var H="f157c83137729867c7f3d4aa78a2acc37099860e00a4eefd0a598b7695a93496";if(sessionStorage.getItem("site_auth")==H)return;document.documentElement.style.visibility="hidden";window.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:999999;font-family:sans-serif;visibility:visible";d.innerHTML="<div style='font-size:20px'>请输入密码</div><input id=pw type=password style='padding:10px 14px;font-size:16px;border-radius:8px;border:none'><button id=go style='padding:10px 28px;font-size:16px;border-radius:8px;border:none;background:#3a7ca5;color:#fff'>进入</button><div id=err style='color:#f66'></div>";document.body.appendChild(d);document.documentElement.style.visibility="visible";async function check(){var v=document.getElementById("pw").value;var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));var x=[...new Uint8Array(b)].map(e=>e.toString(16).padStart(2,"0")).join("");if(x==H){sessionStorage.setItem("site_auth",H);d.remove();}else{document.getElementById("err").textContent="密码错误";}}document.getElementById("go").onclick=check;document.getElementById("pw").onkeydown=function(e){if(e.key=="Enter")check();};});})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ERC 个人知识库 V6</title>
+<title>ERC 个人知识库 V7.1</title>
 <meta name="description" content="个人 ERC 紧急应变知识库：危化品、制程风险、生命安全系统、应变 SOP、装备、实务、法规、案例、工具与原件管理。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='12' font-weight='bold'%3EERC%3C/text%3E%3C/svg%3E">
 <style>
@@ -162,187 +162,144 @@ body{font-size:15px}.app{grid-template-columns:238px minmax(0,1fr)}.side{padding
 .v5-stats>div{background:var(--surface-2);border-color:var(--border);color:var(--text)}
 .tl-row,.pa-refs,.pa-source,.v5-entry,.v5-check-list label,.sop-image img,.v5-img{border-color:var(--border)}
 
-</style>
-<style id="ui-mono-glass">
-/* UI optimize 2026-12-24: premium monochrome slate-teal, Liquid Glass, subtle Aurora/Particles. Screen only; print untouched. */
-@media screen{
+
+/* ===== V7.0 Industrial Control Room Design Polish, New Tools & Print Stylesheet ===== */
 :root{
- --bg:#edf1f2;--surface:rgba(255,255,255,.68);--surface-2:rgba(226,234,236,.66);
- --border:rgba(38,64,74,.13);--border-strong:rgba(38,64,74,.24);
- --text:#16282f;--muted:#5d7078;
- --primary:#2f5561;--primary-hover:#24434d;--primary-soft:rgba(47,85,97,.10);
- --link:#2f5561;--accent:#466a76;
- --ok:#3d6b5c;--ok-soft:rgba(61,107,92,.12);
- --warn:#8a6d3b;--warn-soft:rgba(138,109,59,.13);
- --bad:#9b4a4a;--bad-soft:rgba(155,74,74,.12);
- --gray-soft:rgba(47,85,97,.09);
- --side:#1c2f38;--side-2:rgba(255,255,255,.08);--side-text:#b9c9ce;
- --shadow:0 1px 2px rgba(22,40,47,.04),0 12px 32px rgba(22,40,47,.07);
- --shadow-lg:0 20px 48px rgba(22,40,47,.16);
- --glass-hi:inset 0 1px 0 rgba(255,255,255,.65);
+ --bg:#f1f4f8;--surface:#ffffff;--surface-2:#f6f8fb;--border:#dde3ec;--border-strong:#c5cfdc;
+ --primary:#0c5478;--primary-hover:#09425f;--primary-soft:#dff0f8;--accent:#d9531e;
+ --sev-fatal-bg:#fef2f2;--sev-fatal-bd:#ef4444;--sev-fatal-fg:#991b1b;
+ --sev-high-bg:#fff7ed;--sev-high-bd:#f97316;--sev-high-fg:#9a3412;
+ --sev-warn-bg:#fefce8;--sev-warn-bd:#eab308;--sev-warn-fg:#854d0e;
+ --sev-ok-bg:#f0fdf4;--sev-ok-bd:#22c55e;--sev-ok-fg:#166534;
 }
 [data-theme=dark]{
- --bg:#101a1f;--surface:rgba(30,45,53,.66);--surface-2:rgba(38,56,65,.62);
- --border:rgba(159,184,193,.16);--border-strong:rgba(159,184,193,.30);
- --text:#e6edef;--muted:#9db2ba;
- --primary:#466a76;--primary-hover:#547b88;--primary-soft:rgba(127,163,173,.16);
- --link:#a9c4cc;--accent:#a9c4cc;
- --ok:#8fb8a6;--ok-soft:rgba(143,184,166,.14);
- --warn:#cbb27f;--warn-soft:rgba(203,178,127,.14);
- --bad:#d29a9a;--bad-soft:rgba(210,154,154,.14);
- --gray-soft:rgba(159,184,193,.12);
- --side:#16242c;--side-2:rgba(255,255,255,.07);--side-text:#a9bcc2;
- --shadow:0 1px 2px rgba(0,0,0,.25),0 14px 36px rgba(0,0,0,.28);
- --shadow-lg:0 22px 52px rgba(0,0,0,.45);
- --glass-hi:inset 0 1px 0 rgba(255,255,255,.10);
+ --bg:#0b1017;--surface:#121923;--surface-2:#182230;--border:#243244;--border-strong:#34475e;
+ --primary:#2e95c7;--primary-hover:#42a8da;--primary-soft:rgba(46,149,199,.18);--accent:#f59e0b;
+ --sev-fatal-bg:rgba(239,68,68,.13);--sev-fatal-bd:#ef4444;--sev-fatal-fg:#fca5a5;
+ --sev-high-bg:rgba(249,115,22,.14);--sev-high-bd:#f97316;--sev-high-fg:#fdba74;
+ --sev-warn-bg:rgba(234,179,8,.13);--sev-warn-bd:#eab308;--sev-warn-fg:#fde047;
+ --sev-ok-bg:rgba(34,197,94,.13);--sev-ok-bd:#22c55e;--sev-ok-fg:#86efac;
 }
-body{background:
- radial-gradient(900px 520px at 85% -10%,rgba(70,106,118,.20),transparent 60%),
- radial-gradient(760px 480px at -10% 30%,rgba(127,163,173,.16),transparent 60%),
- var(--bg);background-attachment:fixed;letter-spacing:.01em}
-::selection{background:rgba(70,106,118,.28)}
-.app{grid-template-columns:252px minmax(0,1fr)}
-.side{background:linear-gradient(180deg,#223842,#1a2c35 55%,#16262f);backdrop-filter:blur(20px) saturate(1.3);padding:24px 14px 32px;border-right:1px solid rgba(255,255,255,.06)}
-[data-theme=dark] .side{background:linear-gradient(180deg,#1b2c35,#132028 60%,#101a21)}
-.brand{padding:4px 10px 18px;gap:12px}
-.brand-mark{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);box-shadow:var(--glass-hi);backdrop-filter:blur(10px);letter-spacing:.04em}
-.brand-t{font-size:16px}.brand-s{color:#8fa6ae;letter-spacing:.06em;text-transform:uppercase;font-size:10px}
-.nav-g{margin:20px 12px 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7e969f}
-.nav a{padding:9px 12px;border-radius:999px;font-size:14px;transition:background .2s,color .2s,transform .2s}
-.nav a:hover{background:var(--side-2);transform:translateX(2px)}
-.nav a.on{background:rgba(255,255,255,.14);box-shadow:var(--glass-hi);color:#fff}
-.nav .num{color:#7e969f}.nav a.on .num{color:#cfe0e5}
-.nav .cnt{color:#7e969f}.nav .cnt.w{color:#d8c493}
-.top{height:64px;padding:0 28px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--border)}
-.crumbs{font-size:13px;letter-spacing:.02em}
-.icon-btn{width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--glass-hi);backdrop-filter:blur(14px);transition:transform .15s,background .15s}
-.icon-btn:hover{transform:translateY(-1px)}
-.view{max-width:1400px;padding:34px 40px 96px;margin:0 auto}
-.banner{margin:16px 40px 0;border-radius:16px;padding:12px 16px;backdrop-filter:blur(14px)}
-/* Hero (home) */
-.v2-head{position:relative;overflow:hidden;align-items:flex-end;padding:38px 40px;margin-bottom:22px;border-radius:28px;
- border:1px solid var(--border);box-shadow:var(--shadow),var(--glass-hi);backdrop-filter:blur(20px) saturate(1.45);
- background:
-  radial-gradient(560px 300px at 88% -30%,rgba(127,163,173,.42),transparent 62%),
-  radial-gradient(480px 280px at 8% 130%,rgba(70,106,118,.30),transparent 62%),
-  linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.18))}
-[data-theme=dark] .v2-head{background:
-  radial-gradient(560px 300px at 88% -30%,rgba(127,163,173,.30),transparent 62%),
-  radial-gradient(480px 280px at 8% 130%,rgba(70,106,118,.34),transparent 62%),
-  linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
-.v2-head>*{position:relative;z-index:1}
-.v2-head h1{font-size:42px;line-height:1.12;letter-spacing:-.03em;margin:0 0 10px;font-weight:750}
-.v2-head p{font-size:16px;color:var(--muted)}
-.aurora-canvas{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none;opacity:.75}
-.ph{margin-bottom:22px;align-items:flex-end}
-.ph h1{font-size:32px;letter-spacing:-.025em;margin:4px 0 8px;font-weight:720}
-.ph .eyebrow{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:650}
-.lead{font-size:15px}
-.eyebrow{color:var(--muted)}
-.sec-h{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:30px 0 12px;font-weight:650}
-/* Glass surfaces */
-.card,.stat,.mcard,.ctx-card,.tool-link,.v2-mods a,.bound-g div,.big div,.prov,.out-text,.sop-step,.graph-node{
- background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow),var(--glass-hi);
- backdrop-filter:blur(18px) saturate(1.45)}
-.card{border-radius:22px;padding:22px 24px;margin-bottom:18px}
-.card.flush{border-radius:22px}
-.card-h{font-size:16px;letter-spacing:-.01em;margin-bottom:14px}
-.ctx-card{border-radius:22px;padding:20px 22px}
-.stats{gap:14px;margin-bottom:20px}
-.stat{border-radius:22px;padding:20px 22px;text-decoration:none;color:var(--text);transition:transform .2s,box-shadow .2s}
-a.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg),var(--glass-hi);text-decoration:none}
-.stat b{font-size:38px;letter-spacing:-.035em;font-weight:730;color:var(--text)}
-.stat span{font-size:13px;letter-spacing:.04em}
-.stat.warn b{color:var(--warn)}.stat.bad b{color:var(--bad)}
-.v2-grid{gap:18px}
-.tool-launch{gap:12px}
-.tool-link{border-radius:18px;padding:15px 16px;transition:transform .2s,background .2s,border-color .2s}
-.tool-link:hover{background:var(--primary-soft);border-color:var(--border-strong);transform:translateY(-2px)}
-.tool-link i{width:42px;height:42px;font-size:10px;letter-spacing:.02em;overflow:hidden;border-radius:14px;background:var(--primary-soft);color:var(--primary);box-shadow:var(--glass-hi)}
-[data-theme=dark] .tool-link i{color:var(--link)}
-.tool-link b{font-size:15px}
-.mgrid{gap:14px}
-.mcard{border-radius:20px;padding:18px;transition:transform .2s,box-shadow .2s}
-.mcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg),var(--glass-hi)}
-.mcard .n{color:var(--muted);letter-spacing:.12em}
-.mcard h3{font-size:16px;margin:6px 0}
-.v2-mods{gap:10px}
-.v2-mods a{border-radius:16px;padding:13px 15px;transition:transform .2s,background .2s}
-.v2-mods a:hover{background:var(--primary-soft);transform:translateY(-1px)}
-.alert{border-radius:14px;padding:11px 14px;backdrop-filter:blur(12px)}
-.alert a{white-space:nowrap;flex:none;font-weight:600}
-.bl-item{padding:8px 0}
-/* Buttons: solid slate-teal, never black, no rainbow */
-.btn{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--border);
- background:var(--surface);box-shadow:var(--glass-hi);backdrop-filter:blur(14px) saturate(1.4);
- font-weight:600;transition:transform .15s,background .15s,box-shadow .15s}
-.btn:hover{background:var(--surface-2);transform:translateY(-1px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn-primary{background:var(--primary);border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(47,85,97,.28),var(--glass-hi)}
-.btn-primary:hover{background:var(--primary-hover);color:#fff}
-.btn-danger{color:var(--bad)}
-.btn.sm{height:34px;padding:0 14px;font-size:13px}
-.btn-ghost{background:transparent;box-shadow:none;backdrop-filter:none}
-.btn-x{border-radius:999px}
-/* Inputs */
-.inp{height:42px;padding:9px 16px;border-radius:999px;border:1px solid var(--border);
- background:var(--surface);box-shadow:var(--glass-hi);backdrop-filter:blur(14px)}
-textarea.inp{border-radius:18px;padding:12px 16px}
-select.inp{border-radius:999px}
-.inp:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft),var(--glass-hi)}
-.top-search input{width:320px}
-.refbox{border-radius:999px;background:var(--surface);border-color:var(--border);padding:5px 12px;backdrop-filter:blur(14px)}
-.refdrop{border-radius:18px;background:var(--surface);backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shadow-lg)}
-/* Tabs / chips / badges */
-.tabs{gap:6px;border-bottom:0;margin:16px 0 20px;padding-bottom:2px}
-.tab{padding:9px 16px;border:1px solid transparent;border-radius:999px;font-weight:600}
-.tab:hover{background:var(--gray-soft);text-decoration:none}
-.tab.on{color:#fff;background:var(--primary);border-color:transparent}
-.tab.on .c{color:rgba(255,255,255,.75)}
-.v2-tooltabs{gap:8px}
-.v2-tooltabs a{border-radius:999px;padding:9px 16px;background:var(--surface);backdrop-filter:blur(14px);font-weight:600}
-.v2-tooltabs a.on{background:var(--primary);border-color:transparent;color:#fff}
-.chip,.rchip{border-radius:999px;padding:3px 11px}
-.badge{padding:3px 10px;letter-spacing:.02em}
-.check{border-radius:999px;padding:6px 13px;background:var(--surface);backdrop-filter:blur(10px)}
-/* Tables */
-.tbl th{background:transparent;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:12px 14px}
-.tbl td{padding:13px 14px}
-tr.click:hover td{background:var(--primary-soft)}
-.tbl-wrap{border-radius:16px}
-.etable .inp{border-radius:12px;height:36px}
-/* Drawer / toast / misc */
-.v2-drawer{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(26px) saturate(1.5);border-left:1px solid var(--border)}
-.v2-overlay{background:rgba(22,40,47,.38);backdrop-filter:blur(6px)}
-.dr-head h2{font-size:24px;letter-spacing:-.02em}
-.toast{background:var(--primary);border-radius:999px;padding:12px 20px;box-shadow:var(--shadow-lg)}
-.toast.err{background:var(--bad)}
-.actbar{background:linear-gradient(to top,var(--bg) 55%,transparent)}
-.graph-center span{background:var(--primary);border-radius:16px}
-.sop-step{border-radius:16px}
-.sop-step.on{background:var(--primary-soft);border-color:var(--primary)}
-.ctx-warning{border-radius:16px}
-.empty{padding:56px 20px}
-.view>*{animation:ui-rise .45s cubic-bezier(.22,.8,.3,1) both}
-.view>*:nth-child(2){animation-delay:.05s}.view>*:nth-child(3){animation-delay:.1s}.view>*:nth-child(4){animation-delay:.15s}
-@keyframes ui-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(max-width:900px){
- .app{grid-template-columns:1fr}
- .view{padding:20px 16px 96px}.banner{margin:12px 16px 0}
- .top{padding:0 14px;height:60px}.top-search input{width:150px!important}
- .v2-head{padding:26px 22px;border-radius:24px;flex-direction:column;align-items:flex-start;gap:16px}
- .v2-head h1{font-size:30px}.v2-head p{font-size:14px}
- .ph h1{font-size:26px}
- .stats{gap:10px}.stat{padding:16px}.stat b{font-size:30px}
- .card{padding:18px;border-radius:20px}
- .side{width:280px}
+.card{transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--border-strong)}
+.top{gap:8px}
+.cmdk-trigger{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);font-size:12.5px;cursor:pointer;white-space:nowrap}
+.cmdk-trigger:hover{border-color:var(--primary);color:var(--text)}
+.cmdk-trigger kbd,.cmdk-kbd{font-family:var(--mono);font-size:11px;padding:1px 5px;border-radius:4px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--muted)}
+
+/* Global Command Palette (Ctrl/Cmd + K) */
+.cmdk-overlay{position:fixed;inset:0;z-index:999;background:rgba(9,13,20,.62);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 16px}
+.cmdk-box{width:100%;max-width:680px;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
+.cmdk-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.cmdk-ico{font-size:16px;color:var(--accent);font-weight:700}
+.cmdk-inp{flex:1;border:0;background:transparent;color:var(--text);font:inherit;font-size:15px;outline:none}
+.cmdk-list{overflow-y:auto;padding:6px}
+.cmdk-it{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--text);text-decoration:none!important}
+.cmdk-it:hover,.cmdk-it.on{background:var(--primary-soft)}
+.cmdk-t{flex:1;min-width:0}
+.cmdk-t strong{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdk-go{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cmdk-empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+.cmdk-foot{display:flex;gap:14px;align-items:center;padding:8px 14px;border-top:1px solid var(--border);background:var(--surface-2);font-size:12px;color:var(--muted)}
+
+/* Severity Verdict Cards & Pills */
+.v7-verdict{margin-top:14px;padding:14px 16px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-2)}
+.v7-verdict.sev-fatal{background:var(--sev-fatal-bg);border-color:var(--sev-fatal-bd)}
+.v7-verdict.sev-high{background:var(--sev-high-bg);border-color:var(--sev-high-bd)}
+.v7-verdict.sev-warn{background:var(--sev-warn-bg);border-color:var(--sev-warn-bd)}
+.v7-verdict.sev-ok{background:var(--sev-ok-bg);border-color:var(--sev-ok-bd)}
+.v7-v-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sev-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.sev-pill.sev-fatal{background:var(--sev-fatal-bd);color:#fff}
+.sev-pill.sev-high{background:var(--sev-high-bd);color:#fff}
+.sev-pill.sev-warn{background:var(--sev-warn-bd);color:#111827}
+.sev-pill.sev-ok{background:var(--sev-ok-bd);color:#fff}
+.v7-v-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;font-size:13.5px}
+.v7-v-grid .wide{grid-column:1/-1}
+.v7-v-lbl{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+
+/* 14x14 Chemical Incompatibility Matrix */
+.mx-legend{display:flex;gap:6px;flex-wrap:wrap}
+.mx-tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px}
+.mx-tbl{width:100%;border-collapse:separate;border-spacing:2px;font-size:12px}
+.mx-tbl th{padding:4px 5px;font-weight:600;color:var(--muted);text-align:center;white-space:nowrap;font-size:11px}
+.mx-tbl th.mx-rh{text-align:right;padding-right:8px}
+.mx-c{width:32px;height:28px;text-align:center;border-radius:5px;cursor:pointer;font-weight:700;user-select:none;transition:transform .1s}
+.mx-c:hover{transform:scale(1.12);z-index:2}
+.mx-self{background:var(--gray-soft);color:var(--muted);cursor:default}
+.mx-fatal{background:var(--sev-fatal-bg);color:var(--sev-fatal-fg);border:1px solid var(--sev-fatal-bd)}
+.mx-toxic{background:var(--sev-high-bg);color:var(--sev-high-fg);border:1px solid var(--sev-high-bd)}
+.mx-caution{background:var(--sev-warn-bg);color:var(--sev-warn-fg);border:1px solid var(--sev-warn-bd)}
+.mx-ok{background:var(--sev-ok-bg);color:var(--sev-ok-fg);border:1px solid var(--sev-ok-bd)}
+.mx-on{outline:2.5px solid var(--primary);outline-offset:1px}
+
+/* O2 Depletion Visual Gauge */
+.v7-o2-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.v7-o2-big strong{font-size:30px;font-family:var(--mono);letter-spacing:-.02em}
+.v7-o2-gauge{position:relative;padding-bottom:16px}
+.v7-o2-zones{display:flex;height:22px;border-radius:6px;overflow:hidden;font-size:11px;font-weight:700;color:#fff}
+.v7-o2-zones span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.v7-o2-pin{position:absolute;bottom:0;transform:translateX(-50%);font-size:14px;line-height:1;color:var(--text);font-weight:900}
+.v7-o2-times{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--surface)}
+
+/* SCBA Live Countdown Rows */
+.v7-scba-row{border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface-2)}
+.v7-scba-row.sev-fatal{border-color:var(--sev-fatal-bd);background:var(--sev-fatal-bg)}
+.v7-scba-row.sev-warn{border-color:var(--sev-warn-bd);background:var(--sev-warn-bg)}
+.v7-scba-row.sev-ok{border-color:var(--sev-ok-bd)}
+.v7-scba-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.v7-scba-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.v7-scba-nums div{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+.v7-scba-nums span{display:block;font-size:11px}
+.v7-scba-nums strong{font-size:16px}
+.v7-scba-bar{height:7px;border-radius:999px;background:var(--border);overflow:hidden}
+.v7-scba-bar div{height:100%;background:var(--primary);transition:width .4s linear}
+.v7-scba-row.sev-fatal .v7-scba-bar div{background:var(--sev-fatal-bd)}
+.v7-scba-row.sev-warn .v7-scba-bar div{background:var(--sev-warn-bd)}
+
+/* Mobile 360px / 390px Clean Responsive Polish (Zero Horizontal Overflow) */
+@media(max-width:640px){
+ .top{padding:0 10px;gap:6px}
+ .top-search{display:none}
+ .dl-zip-btn,.top [data-act="dl-src"]{display:none}
+ .v7-v-grid,.v7-scba-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fgrid{grid-template-columns:1fr}
+ .view{padding:14px 12px 84px}
 }
-@media(prefers-reduced-motion:reduce){
- .view>*{animation:none}
- .btn,.mcard,.tool-link,.v2-mods a,.nav a,a.stat{transition:none}
- .btn:hover,.mcard:hover,.tool-link:hover,.v2-mods a:hover,.nav a:hover,a.stat:hover{transform:none}
+
+/* Print-Friendly Quick-Reference Card Stylesheet */
+@media print{
+ .side,.top,.scrim,.tabs,.toolbar,.ph-act,.btn,#banner,#toast,#cmdk-root,.v5-ctx,.bound{display:none!important}
+ .app{display:block!important}
+ .main,.view{padding:0!important;margin:0!important;max-width:none!important}
+ body{background:#fff!important;color:#000!important;font-size:12pt}
+ .card{box-shadow:none!important;border:1px solid #bbb!important;break-inside:avoid;margin-bottom:12px!important}
+ a{color:#000!important;text-decoration:none!important}
 }
+
+/* ===== V7.1 Authoritative Citations Card & Tool Reference Bar ===== */
+.v71-cite-card{border-left:3.5px solid var(--primary)}
+.v71-cite-list{display:flex;flex-direction:column;gap:8px}
+.v71-cite-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2)}
+.v71-std-pill{display:inline-flex;align-items:center;justify-content:center;min-width:132px;padding:4px 9px;border-radius:6px;background:var(--primary-soft);color:var(--link);font-size:12px;font-weight:700;text-align:center;flex-shrink:0}
+.v71-cite-body{flex:1;min-width:0}
+.v71-cite-body strong{display:block;font-size:13.5px;color:var(--text);margin-bottom:2px}
+.v71-ext-link{flex-shrink:0;font-size:12.5px}
+.v71-tool-cite{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:9px 12px;border-radius:9px;border:1px dashed var(--border-strong);background:var(--surface-2);font-size:12px}
+.v71-tc-lbl{color:var(--muted);font-weight:600;white-space:nowrap}
+.v71-tc-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);color:var(--link);text-decoration:none!important}
+.v71-tc-chip:hover{border-color:var(--primary);background:var(--primary-soft)}
+@media(max-width:640px){
+ .v71-cite-row{flex-direction:column;align-items:flex-start;gap:6px}
+ .v71-std-pill{min-width:0}
 }
+@media print{
+ .v71-cite-card{display:block!important;border:1px solid #999!important;border-left:3px solid #333!important}
+ .v71-cite-row{background:#fff!important;border-color:#ccc!important;padding:6px 8px!important}
+ .v71-std-pill{background:#eee!important;color:#000!important;border:1px solid #bbb}
+ .v71-ext-link{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -354,7 +311,8 @@ tr.click:hover td{background:var(--primary-soft)}
 <button class="icon-btn only-m" data-act="nav-open" aria-label="菜单">☰</button>
 <nav class="crumbs" id="crumbs"></nav>
 <div class="top-search"><input class="inp" id="gsearch" type="search" placeholder="全库搜索：名称、CAS、UN、关键字…"></div>
-<a class="btn sm dl-zip-btn" href="ERC_V6_源码纯净版.zip" download="ERC_V6_源码纯净版.zip" title="下载 V6 源码纯净版完整压缩包（含离线 ERG 索引）">⬇ V6 纯净版 ZIP</a><button class="btn sm" data-act="dl-src" title="仅下载 index.html 源码">⬇ index.html</button>
+<button class="cmdk-trigger" data-v7="cmdk-open" title="全局命令面板 (Ctrl/Cmd + K)">⌘ 速查 <kbd>⌘K</kbd></button>
+<a class="btn sm dl-zip-btn" href="ERC_V7.1_纯净版.zip" download="ERC_V7.1_纯净版.zip" title="下载 V7.1 纯净版完整压缩包（含离线 ERG 索引）">⬇ V7.1 纯净版 ZIP</a><button class="btn sm" data-act="dl-src" title="仅下载 index.html 源码">⬇ index.html</button>
 <button class="icon-btn" data-act="theme-cycle" id="theme-btn" title="切换主题">◐</button>
 </header>
 <div id="banner"></div>
@@ -363,6 +321,7 @@ tr.click:hover td{background:var(--primary-soft)}
 </div>
 <div id="toast" class="toast"></div>
 <div id="print-area"></div>
+<div id="cmdk-root"></div>
 <script>
 'use strict';
 /* ===== 工具函数 ===== */
@@ -3140,7 +3099,7 @@ const v6OldRenderBackup=renderBackup;
 renderBackup=function(){
  return v6OldRenderBackup()
   .replace('单文件 HTML 的数据保存在当前浏览器的 IndexedDB 中；清理浏览器数据或更换电脑前，请导出 JSON 备份。','数据保存在当前浏览器的 IndexedDB（知识条目与原件/挂载图档）及 localStorage（事件归档、值班交接、SCBA 人员管制、屏蔽台账、SOP 打点）中；导出完整备份会一并打包保存。')
-  .replace('仅导出结构化数据</button></div>','仅导出结构化数据</button><a class="btn dl-zip-btn" href="ERC_V6_源码纯净版.zip" download="ERC_V6_源码纯净版.zip">⬇ V6 纯净版 ZIP</a><button class="btn" data-act="dl-src">⬇ index.html 源码</button></div>')
+  .replace('仅导出结构化数据</button></div>','仅导出结构化数据</button><a class="btn dl-zip-btn" href="ERC_V7.1_纯净版.zip" download="ERC_V7.1_纯净版.zip">⬇ V7.1 纯净版 ZIP</a><button class="btn" data-act="dl-src">⬇ index.html 源码</button></div>')
   .replace('补入示例数据','增量补入 V6 深化知识包');
 };
 document.addEventListener('click',e=>{
@@ -3149,65 +3108,1487 @@ document.addEventListener('click',e=>{
 });
 
 
+
+/* ==================== ERC V7.1 UPGRADE BUNDLE ==================== */
+/* ===== V7.0 深化知识包 (Part 1: 01 危化品与特气库 +12 项 & 全量量化增强 + 02 FAB 制程与风险库 +11 项) ===== */
+function seedPackV7Part1(){
+ const t=Date.now(),pv=(src,ver,cond,basis='标准推荐',st='已核实',rev='2026-12-25',next='2027-12-25')=>({src,ver,cond,basis,state:st,reviewed:rev,nextReview:next});
+ const R=(id,type,data)=>({id,type,createdAt:t,updatedAt:t,data:{security:'公开',...data}});
+ return[
+  /* --- 01 危化品与特气库（新增 12 项先进制程核心危化品与特气） --- */
+  R('chem_f2','chem',{nameZh:'氟气（含 F₂/N₂ 混合气）',nameEn:'Fluorine (Pure / F₂-N₂ Mix)',alias:['氟气','F2','准分子激光氟混气'],formula:'F₂',cas:'7782-41-4',un:'UN1045',mw:38.00,phase:'压缩气体',bp:'-188.1 °C',density:'1.31（空气=1）',odor:'极强刺鼻臭氧/氯气样刺激味（0.02–0.1 ppm 即有感，切勿凭嗅觉判断）',grade:'电子级（1%–20% F₂/N₂ 或 Kr/Ne 激光混气）',
+   hazards:['毒性','氧化性','腐蚀性'],ghs:'急性毒性（吸入）类别1；氧化性气体类别1；皮肤腐蚀类别1A',idlh:'25 ppm（NIOSH）',twa:'1 ppm（ACGIH / OSHA PEL）',stel:'2 ppm（ACGIH STEL）',lel:'不可燃（但为最强氧化剂，可引燃几乎所有有机物及水分）',uel:'—',
+   incompat:'水（剧烈反应生成 HF 与 O₂/O₃）、几乎所有有机物、油脂、橡胶、金属粉末、氨气、氢气、硅烷。',decomp:'遇水即生成剧毒氟化氢（HF）与臭氧（O₃）',
+   processes:['proc_litho','proc_etch','proc_cvd'],supply:['钢瓶','专用钝化气柜'],supplyEq:['GC','VMB'],pressure:'激光混气钢瓶通常 < 1% F₂；清腔/蚀刻气柜必须经严格氟化钝化（Passivation）与全焊接 VCR 管路',
+   detect:['电化学','纸带'],systems:['sys_gds'],interference:'Cl₂、O₃、HF、NO₂ 对电化学 F₂ 探头存在显著交叉响应',response:'电化学 T90 < 45 s',
+   alarms:[{site:'A 厂',area:'黄光区 / 特气房',hi:0.5,hihi:1.0,unit:'ppm',note:'按 0.5× / 1× ACGIH TLV 设定，HIHI 联动切气',_prov:pv(['std_gbz21','std_semi_s2'],'ACGIH / SEMI S2','ArF/KrF 准分子激光柜与 F₂ 气柜','标准推荐')}],
+   erg:'124',ppe:'A 级',ppeNote:'严禁任何含油脂/普通橡胶材质接触高浓度 F₂；必须经钝化兼容认证的气密防化服 + 正压 SCBA。',
+   isoS:'60 m',protS:'白天 0.4 km / 夜间 1.5 km（ERG 绿页 TIH）',isoL:'300 m',protL:'白天 1.7 km / 夜间 4.6 km',
+   leak:'远程 ESD 切断气瓶气动阀，保持排风与干式/碱液尾气塔运行；严禁直接向高浓度 F₂ 泄漏点喷水（剧烈放热产 HF/O₃ 并助燃）；下风向按绿页 TIH 疏散。',
+   fire:'【灭火禁忌】本身不燃但能点燃普通灭火剂与金属；严禁使用水枪直冲或普通干粉近距离喷射，首要措施是远程切源，周边火势仅可用干燥雾状冷却安全距离外容器（仅在切源且确认低浓度后）。',
+   exposure:'【黄金 3 分钟急救红线】F₂ 接触呼吸道与皮肤水分即刻水解为 HF！1) 立即撤至上风向并给予高流量吸氧；2) 皮肤接触立即用六氟灵或大量流水冲洗 15–30 分钟并涂抹 2.5% 葡萄糖酸钙凝胶；3) 吸入者即便初期症状轻微也须强制留观 24 小时防迟发性化学性肺水肿与低血钙。',
+   standards:['std_erg','std_semi_s2','std_gbz21'],tags:['最强氧化剂','准分子激光','绿页TIH','禁水直冲'],
+   _prov:{hazard:pv(['std_erg','std_gbz21'],'NIOSH IDLH / ACGIH / ERG 2024','黄光激光与腔体清洗','法规强制'),emergency:pv(['std_erg'],'ERG 2024 指南124','F₂ 泄漏与急救','标准推荐')}}),
+
+  R('chem_sf6','chem',{nameZh:'六氟化硫（含电弧副产物 S₂F₁₀）',nameEn:'Sulfur Hexafluoride (and Arc Byproduct S₂F₁₀)',alias:['SF6','六氟化硫','高压绝缘气'],formula:'SF₆',cas:'2551-62-4',un:'UN1080',mw:146.06,phase:'液化气体',bp:'-63.8 °C（升华）',density:'5.11（空气=1，极重，强烈沉聚低洼与地沟！）',odor:'纯品无色无味；若经等离子体或高压电弧分解则带刺鼻臭鸡蛋/酸味（剧毒警示！）',grade:'电子级（蚀刻）/ 电力级（GIS 开关柜）',
+   hazards:['窒息','毒性'],ghs:'加压气体（液化气）；单纯窒息剂；电弧/等离子体分解产物含剧毒 S₂F₁₀、SOF₂、HF',idlh:'纯品按缺氧（O₂ < 19.5%）管控；分解产物 S₂F₁₀ IDLH 极低（TLV Ceiling 仅 0.01 ppm！）',twa:'1000 ppm（纯 SF₆，ACGIH）；S₂F₁₀ Ceiling 0.01 ppm',lel:'不可燃',uel:'—',
+   incompat:'高温金属表面、电弧、等离子体（> 500°C 分解产剧毒低氟硫化物 S₂F₁₀、SF₄、SOF₂、HF）；与乙硅烷混存可致爆。',decomp:'S₂F₁₀（十氟化二硫，毒性超光气数倍）、SF₄、SOF₂、SO₂、HF',
+   processes:['proc_etch','fac_ups_edg'],supply:['钢瓶','GIS 高压开关室封闭气室'],supplyEq:['GC','VMB'],pressure:'蚀刻气柜液化钢瓶约 2.1 MPa (20°C)；变电站 GIS 气室 0.4–0.6 MPa',
+   detect:['氧浓度(O₂)','红外(IR)','FTIR'],systems:['sys_gds'],interference:'纯 SF₆ 需用 IR/FTIR 或低氧探头监测；GIS 电弧故障后必须增测 HF / SO₂ 酸性分解产物',response:'IR / O₂ T90 < 30 s',
+   alarms:[{site:'A 厂',area:'GIS 变电室 / 蚀刻特气区',hi:19.5,hihi:18.0,unit:'% O₂',note:'低氧联锁为主；GIS 室内另配 SF₆ 1000 ppm 红外报警',_prov:pv(['std_gbz21'],'ACGIH / 电力安全规程','GIS 开关室与 Sub-fab 沟槽','标准推荐')}],
+   erg:'126',ppe:'B 级',ppeNote:'单纯泄漏须正压 SCBA（防低洼缺氧）；若涉及 GIS 电弧炸裂或蚀刻腔体拆洗，须防酸性氟化物粉尘（全套防酸服 + SCBA）。',
+   isoS:'15 m（纯品）；若伴电弧分解按剧毒酸雾扩至 50 m',protS:'强制开启底部低位排风',isoL:'30 m',protL:'排查所有地下管沟与电缆夹层低氧',
+   leak:'SF₆ 密度为空气 5.1 倍，泄漏后迅速贴地灌入电缆沟与 Sub-fab 地坑！切勿直接弯腰或下坑查看；先启动底部强排风，携 O₂ 仪与 SCBA 监测确认 O₂ ≥ 19.5% 后方可进入。',
+   fire:'本身不燃且为灭弧介质，但遇外部大火受热分解产剧毒 HF/SO₂/S₂F₁₀，消防人员须全程佩戴 SCBA 并防接触容器表面白色分解粉尘。',
+   exposure:'【黄金 3 分钟急救红线】1) 密闭空间缺氧昏迷者严禁无 SCBA 盲目下坑施救，救出后立即高流量吸氧/CPR；2) 怀疑吸入电弧分解物（S₂F₁₀/HF）者，即使无明显刺激感也须强制送医监护 24–48 小时防致命性迟发肺水肿。',
+   standards:['std_erg','std_gbz21'],tags:['极重窒息气','电弧剧毒S2F10','GIS变电','干法蚀刻'],
+   _prov:{hazard:pv(['std_gbz21','std_erg'],'ACGIH / NIOSH / ERG 2024','干法蚀刻与 GIS 配电室','标准推荐'),emergency:pv(['std_erg'],'ERG 2024 指南126','SF₆ 泄漏与电弧分解处置','标准推荐')}}),
+
+  R('chem_cf4','chem',{nameZh:'全氟碳蚀刻气（CF₄ / C₄F₆ / C₄F₈）',nameEn:'Perfluorocarbons (CF₄ / C₄F₆ / C₄F₈)',alias:['四氟化碳','六氟丁二烯','八氟环丁烷','PFC蚀刻气'],formula:'CF₄ / C₄F₆ / C₄F₈',cas:'75-73-0 / 685-63-2 / 115-25-3',un:'UN1982 / UN3161 / UN1976',mw:88.00,phase:'压缩/液化气体',bp:'CF₄ -128°C / C₄F₈ -6°C / C₄F₆ +6°C',density:'CF₄ 3.04 / C₄F₆ 5.6 / C₄F₈ 6.9（空气=1，极重！）',odor:'无色无味（高温分解后呈刺鼻酸味）',grade:'5N 电子级',
+   hazards:['窒息','毒性','可燃'],ghs:'加压气体；单纯窒息；C₄F₆ 具易燃性与强烈肾毒性（IDLH 低）；热分解产剧毒 HF/COF₂',idlh:'CF₄/C₄F₈ 按低氧管控；C₄F₆ 高肾毒（厂商 OEL 仅 0.1–2 ppm，切勿当普通惰性气！）',twa:'CF₄/C₄F₈ 1000 ppm；C₄F₆ 0.1–2 ppm（依厂商 SDS）',lel:'CF₄/C₄F₈ 不燃；C₄F₆ 可燃（LEL 约 7%–10%，与空气混合遇强火源可爆）',uel:'C₄F₆ 约 35%–40%',
+   incompat:'高温明火、电弧、金属钠/钾/铝粉（高温下剧烈反应）；C₄F₆ 忌氧化剂与高温聚合。',decomp:'氟化氢（HF）、碳酰氟（COF₂，剧毒光气类似物）、全氟异丁烯（PFIB，极剧毒！）',
+   processes:['proc_etch','proc_cvd'],supply:['钢瓶','加热钢瓶（C₄F₆ 沸点 6°C 需伴热）'],supplyEq:['GC','VMB'],pressure:'C₄F₆/C₄F₈ 气瓶及管路常设 30–40°C 伴热防液化',
+   detect:['FTIR','红外(IR)','氧浓度(O₂)'],systems:['sys_gds'],interference:'不同氟碳化合物在 IR 波段易交叉；燃烧式 Scrubber 出口需监测 HF/COF₂ 穿透',response:'IR/FTIR T90 < 30 s',
+   alarms:[{site:'A 厂',area:'Etch 特气房 / Sub-fab',hi:19.5,hihi:18.0,unit:'% O₂',note:'C₄F₆ 气柜另设专用 IR/FTIR 毒性报警（1 / 2 ppm）',_prov:pv(['std_semi_s2'],'SEMI S2 / 厂商 SDS','Etch 区域 C₄F₆/C₄F₈ 气柜','标准推荐')}],
+   erg:'126',ppe:'B 级',ppeNote:'C₄F₆ 泄漏或遇热分解火场必须正压 SCBA + 防化服（严防 COF₂/HF/PFIB 吸入）。',
+   isoS:'30 m（C₄F₆ 扩至 50 m）',protS:'强排风并排查低洼沟槽',isoL:'60 m',protL:'火场下风向按剧毒氟化物烟气隔离',
+   leak:'注意 C₄F₆ 与 CF₄ 危害差异巨大：C₄F₆ 具高肾毒且可燃，绝不可视同惰性气！切断伴热与气源，开启低位排风，使用 FTIR/IR 与 O₂ 仪双监测。',
+   fire:'【分解剧毒红线】全氟碳气体接触火焰或炽热腔体表面会热解产生碳酰氟（COF₂）及全氟异丁烯（PFIB，毒性为光气 10 倍）！火场外围与清理阶段必须全程佩戴 SCBA，严禁摘面罩。',
+   exposure:'【黄金 3 分钟急救红线】1) 缺氧暴露立即移至新鲜空气吸氧；2) 怀疑吸入热分解产物（HF/COF₂/PFIB）或 C₄F₆ 高浓度暴露者，立即吸氧并送医留观 24–48 小时监测肺水肿与肾功能指标。',
+   standards:['std_erg','std_semi_s2'],tags:['干法蚀刻','高密度窒息','热解产COF2/PFIB','C4F6肾毒'],
+   _prov:{hazard:pv(['std_erg'],'ERG 2024 / SEMI S2 / SDS','干法蚀刻特气房','标准推荐'),emergency:pv(['std_erg'],'ERG 2024 指南126/115','PFC 泄漏与热解烟气处置','标准推荐')}}),
+
+  R('chem_bcl3','chem',{nameZh:'三氯化硼',nameEn:'Boron Trichloride',alias:['BCl3','氯化硼'],formula:'BCl₃',cas:'10294-34-5',un:'UN1741',mw:117.17,phase:'液化气体',bp:'12.6 °C（室温微压液化，极易挥发）',density:'4.05（空气=1，极重！）',odor:'强烈窒息性盐酸刺激味，遇空气水分瞬间生成浓密白色酸雾',grade:'5N 电子级',
+   hazards:['毒性','腐蚀性','禁水'],ghs:'急性毒性（吸入）类别2；皮肤腐蚀类别1A；遇湿剧烈水解产 HCl',idlh:'25 ppm（参考同族腐蚀性卤化物；HCl IDLH 50 ppm）',twa:'0.7 ppm（AIHA WEEL / 厂商推荐，严于 HCl 2 ppm）',stel:'2 ppm（Ceiling 参考）',lel:'不可燃',uel:'—',
+   incompat:'水、潮湿空气（剧烈放热反应生成 HCl 气体与硼酸固体堵塞管路！）、氨气、醇类、胺类、有机溶剂。',decomp:'氯化氢（HCl）浓白酸雾、硼酸（H₃BO₃）白色结晶盐垢',
+   processes:['proc_etch','proc_imp'],supply:['钢瓶（常配低温伴热防再液化）'],supplyEq:['GC','VMB'],pressure:'20°C 饱和蒸气压仅约 0.13 MPa（低压液化，极易在冷管段冷凝）',
+   detect:['电化学','纸带'],systems:['sys_gds'],interference:'HCl、Cl₂、HBr 等酸性卤化物探头可交叉触发（BCl₃ 水解产物即 HCl）',response:'电化学 T90 < 45 s',
+   alarms:[{site:'A 厂',area:'Etch 特气区',hi:1.0,hihi:2.0,unit:'ppm',note:'多采用 HCl/酸性气体探头换算或专用 BCl₃ 探头',_prov:pv(['std_semi_s2'],'SEMI S2 / 厂规','金属蚀刻（Al Etch）特气柜','标准推荐')}],
+   erg:'125',ppe:'A 级',ppeNote:'遇空气湿度即发浓白烟并剧烈腐蚀皮肤黏膜，热区抢险必须 A 级气密防化服 + SCBA。',
+   isoS:'60 m',protS:'白天 0.4 km / 夜间 1.6 km（ERG 绿页 TIH）',isoL:'300 m',protL:'白天 1.8 km / 夜间 4.5 km',
+   leak:'【严禁直接喷水！】BCl₃ 遇水瞬间剧烈放热生成大量 HCl 酸雾并飞溅；优先远程关断气柜阀门并切断钢瓶加热带，仅可在远离泄漏口的下风向用细雾水幕沉降已扩散的稀酸雾（绝不可让水进入泄漏口或钢瓶）。',
+   fire:'本身不燃，但受热钢瓶极易超压破裂；周边灭火严禁水流接触泄漏钢瓶，须远程冷却未破损容器并切气。',
+   exposure:'【黄金 3 分钟急救红线】1) 迅速移至上风向，脱除污染衣物；2) 皮肤/眼部接触先用干布轻拭可见液滴（若无大量液态残留则直接用大量流水持续冲洗 ≥ 20 分钟）；3) 吸入者保持半卧位吸氧并紧急送医监测喉头水肿与化学性肺炎。',
+   standards:['std_erg','std_semi_s2','std_gbz21'],tags:['金属蚀刻','遇水产HCl浓烟','绿页TIH','低压液化'],
+   _prov:{hazard:pv(['std_erg'],'ERG 2024 指南125 + 绿页 Table 1','Al 金属干法蚀刻','法规强制'),emergency:pv(['std_erg'],'ERG 2024 指南125','BCl₃ 禁水处置与急救','标准推荐')}}),
+
+  R('chem_sif4','chem',{nameZh:'四氟化硅',nameEn:'Silicon Tetrafluoride',alias:['SiF4','氟化硅'],formula:'SiF₄',cas:'7783-61-1',un:'UN1859',mw:104.08,phase:'压缩气体',bp:'-86 °C（升华）',density:'3.57（空气=1，极重）',odor:'极强窒息性酸味，遇空气水汽立即发浓白烟',grade:'电子级',
+   hazards:['毒性','腐蚀性','禁水'],ghs:'急性毒性（吸入）类别2；皮肤腐蚀类别1A；遇水生成 HF 与氟硅酸',idlh:'25 ppm（按氟化物及 HF 水解危害从严管控）',twa:'0.5 ppm（按 HF 折算） / 2.5 mg/m³（按 F 计）',stel:'2 ppm',lel:'不可燃',uel:'—',
+   incompat:'水（水解生成剧毒 HF、氟硅酸 H₂SiF₆ 与 SiO₂ 胶体堵管）、强碱、玻璃湿表面、活泼金属。',decomp:'氟化氢（HF）、氟硅酸（H₂SiF₆）、二氧化硅白色烟尘',
+   processes:['proc_cvd','proc_etch','proc_imp'],supply:['高压钢瓶'],supplyEq:['GC','VMB'],pressure:'高压气瓶约 10–13 MPa，需两级减压与 RFO 限流孔板',
+   detect:['电化学','FTIR'],systems:['sys_gds'],interference:'HF、HCl、F₂ 对电化学探头均有交叉响应',response:'T90 < 45 s',
+   alarms:[{site:'A 厂',area:'CVD / Implant 特气房',hi:1.0,hihi:2.0,unit:'ppm',note:'按 HF 等效限值联锁切气',_prov:pv(['std_semi_s2'],'SEMI S2 / ACGIH','HDP-CVD 与离子注入气柜','标准推荐')}],
+   erg:'125',ppe:'A 级',ppeNote:'A 级气密防化服 + 正压 SCBA，防 HF 水解酸雾经皮渗透。',
+   isoS:'60 m',protS:'白天 0.5 km / 夜间 1.9 km（ERG 绿页 TIH）',isoL:'300 m',protL:'白天 2.2 km / 夜间 5.4 km',
+   leak:'远程 ESD 切断钢瓶主阀，严禁向泄漏点直接喷水（生成 HF 与二氧化硅白烟并剧烈放热）；维持酸排风与湿式洗涤塔（需防 SiO₂ 结垢堵塞）运行。',
+   fire:'不燃，但高压钢瓶遇火极易物理爆炸并释放剧毒氟化物烟雾；严禁水接触漏口，仅可远距冷却完好钢瓶。',
+   exposure:'【黄金 3 分钟急救红线】水解直接产生 HF！皮肤/眼部接触立即使用六氟灵或大量流动清水冲洗 ≥ 20 分钟并涂抹 2.5% 葡萄糖酸钙凝胶；吸入者立即吸氧并急诊监测肺水肿与血钙。',
+   standards:['std_erg','std_semi_s2','std_gbz21'],tags:['HDP-CVD','遇水产HF','绿页TIH','氟化物急救'],
+   _prov:{hazard:pv(['std_erg'],'ERG 2024 指南125 + 绿页 Table 1','CVD/Implant 特气房','法规强制'),emergency:pv(['std_erg'],'ERG 2024 指南125','SiF₄ 泄漏与 HF 急救','标准推荐')}}),
+
+  R('chem_geh4','chem',{nameZh:'锗烷',nameEn:'Germane',alias:['GeH4','四氢化锗'],formula:'GeH₄',cas:'7782-65-2',un:'UN2192',mw:76.64,phase:'压缩气体',bp:'-88.5 °C',density:'2.65（空气=1）',odor:'微弱刺激性/类大蒜味（不可依赖嗅觉）',grade:'5N 电子级（纯品或 H₂ 稀释混气）',
+   hazards:['毒性','自燃','可燃'],ghs:'急性毒性（吸入）类别2（溶血毒素）；极易燃/自燃气体；可爆炸性分解',idlh:'20 ppm（按氢化物溶血毒性从严；LC50 约 622 ppm/1h）',twa:'0.2 ppm（ACGIH TLV-TWA）',stel:'0.6 ppm（参考）',lel:2.0,uel:98,autoign:'接触空气可自燃或受热 > 280°C 爆炸性分解为 Ge 与 H₂',
+   incompat:'空气、氧气、卤素、氧化剂、明火高温。',decomp:'二氧化锗（GeO₂）粉尘、氢气（H₂）',
+   processes:['proc_epi','proc_cvd','proc_imp'],supply:['钢瓶（常以 1%–10% H₂ 稀释降低风险）'],supplyEq:['GC','VMB'],pressure:'气柜配置 UV/IR 火焰探头、双套管负压抽气与 RFO 限流孔板',
+   detect:['纸带','电化学'],systems:['sys_gds'],interference:'AsH₃、PH₃、SiH₄、B₂H₆ 对氢化物纸带均有交叉响应',response:'纸带 T90 < 30 s',
+   alarms:[{site:'A 厂',area:'Epi / 先进节点特气区',hi:0.1,hihi:0.2,unit:'ppm',note:'0.5× / 1× ACGIH TLV (0.2 ppm) 联动切气',_prov:pv(['std_semi_s2'],'SEMI S2 / ACGIH','SiGe 外延（Epi）特气柜','标准推荐')}],
+   erg:'119',ppe:'A 级',ppeNote:'兼顾剧毒溶血与自燃爆燃风险：接近需阻燃防护 + 正压 SCBA（未燃高浓度泄漏须 A 级气密）。',
+   isoS:'60 m',protS:'白天 0.4 km / 夜间 1.5 km（ERG 绿页 TIH）',isoL:'300 m',protL:'白天 1.8 km / 夜间 4.6 km',
+   leak:'与硅烷/砷烷类似兼具自燃与溶血剧毒！第一时间远程 ESD 切气，禁止盲目靠近；确认 Local Scrubber 正常破坏尾气，严防低洼处积聚（比空气重 2.65 倍）。',
+   fire:'【灭火铁律】未切断气源前绝不扑灭火焰，防止未燃 GeH₄ 积聚引发二次爆燃及剧毒气体扩散；使用水雾冷却相邻钢瓶并远程切气。',
+   exposure:'【黄金 3 分钟急救红线】与 AsH₃ 同属强溶血性氢化物！吸入后可致急性溶血、血红蛋白尿与急性肾损伤（潜伏期数小时）；立即脱离现场、高流量吸氧并强制住院监测血常规与肾功。',
+   standards:['std_erg','std_semi_s2'],tags:['SiGe外延','自燃剧毒','溶血毒素','绿页TIH'],
+   _prov:{hazard:pv(['std_erg'],'ACGIH / ERG 2024 指南119','SiGe 外延制程','法规强制'),emergency:pv(['std_erg'],'ERG 2024 指南119','GeH₄ 自燃与溶血急救','标准推荐')}}),
+
+  R('chem_n2o','chem',{nameZh:'氧化亚氮（笑气）',nameEn:'Nitrous Oxide',alias:['N2O','一氧化二氮','笑气'],formula:'N₂O',cas:'10024-97-2',un:'UN1070',mw:44.01,phase:'液化气体',bp:'-88.5 °C',density:'1.53（空气=1）',odor:'微甜味（具麻醉欣快感，极易麻痹人员警觉！）',grade:'电子级（BSGS 大宗特气或 ISO 槽车）',
+   hazards:['氧化性','窒息'],ghs:'氧化性气体类别1；加压气体；特定靶器官毒性（中枢麻醉/生殖毒性）',idlh:'按高浓度麻醉缺氧及助燃爆炸管控（> 50% 致麻醉意识丧失）',twa:'50 ppm（ACGIH TLV-TWA）；NIOSH REL 25 ppm',lel:'不可燃（但强助燃！> 650°C 放热自持分解为 N₂ + O₂，曾致多次槽车/管路热分解爆炸）',uel:'—',
+   incompat:'油脂、有机物、氢气、硅烷（SiH₄ + N₂O 为极高能氧化还原组合，严禁在腔外混合！）、高温绝热压缩。',decomp:'氮气、氧气、剧毒氮氧化物（NO / NO₂）',
+   processes:['proc_cvd','proc_diff'],supply:['BSGS 大宗特气','ISO 槽车','Y-Cylinder'],supplyEq:['BSGS','VMB'],pressure:'常温液化饱和压力约 5.1 MPa，严禁快速开关阀门引发绝热压缩放热分解',
+   detect:['红外(IR)','FTIR','电化学'],systems:['sys_gds'],interference:'CO₂ 对普通 NDIR 红外 N₂O 探头有轻微波段干扰，需选窄带滤光片',response:'IR T90 < 30 s',
+   alarms:[{site:'A 厂',area:'BSGS 特气站 / CVD 区',hi:25,hihi:50,unit:'ppm',note:'按 NIOSH REL / ACGIH TLV 设定，联动通风与切气',_prov:pv(['std_gbz21','std_semi_s2'],'ACGIH / NIOSH','BSGS N₂O 站房与 CVD Gas Box','标准推荐')}],
+   erg:'122',ppe:'B 级',ppeNote:'防低温液化冻伤（低温手套）+ 正压 SCBA（防麻醉缺氧及火场 NOx）；绝对禁油工具。',
+   isoS:'30 m（槽车或火场受热扩至 100–800 m 防热分解爆炸！）',protS:'严禁明火与油脂接触',isoL:'100 m',protL:'火场受热储罐全区撤离并远程冷却',
+   leak:'切断源头阀门，严禁使用含油工具或产生静电火花；N₂O 比空气重 1.53 倍，会在下夹层积聚导致人员麻醉头晕甚至无预警窒息，进入必须佩戴 SCBA。',
+   fire:'【热分解爆炸红线】N₂O 储罐或管路受外部火焰烘烤或绝热压缩时，会发生放热链式分解（N₂O → N₂ + ½O₂ + 热量），引发灾难性爆炸！火场须远距离大量喷水冷却罐体，若安全阀啸叫或罐体变色立即全员撤至 800 m 外。',
+   exposure:'【黄金 3 分钟急救红线】1) 吸入麻醉/头晕者立即撤离至新鲜空气并吸氧（勿让其独自站立防跌伤）；2) 液态喷溅冻伤用 38–42°C 温水复温，严禁干搓或火烤。',
+   standards:['std_erg','std_semi_s2','std_nfpa318'],tags:['强氧化剂','BSGS大宗特气','热分解爆炸','麻醉窒息'],
+   _prov:{hazard:pv(['std_erg'],'NIOSH / ACGIH / ERG 2024','BSGS 与 PECVD 氧化硅沉积','法规强制'),emergency:pv(['std_erg'],'ERG 2024 指南122','N₂O 泄漏与受热防爆','标准推荐')}}),
+
+  R('chem_o3','chem',{nameZh:'臭氧（气体 / 臭氧超纯水 DIO₃）',nameEn:'Ozone (Gas / Ozonated DI Water)',alias:['O3','臭氧','DIO3'],formula:'O₃',cas:'10028-15-6',un:'UN1072（现场制取，无钢瓶运输）',mw:48.00,phase:'气体 / 水溶液',bp:'-111.9 °C',density:'1.66（空气=1）',odor:'极强电火花/腥臭味（0.01–0.02 ppm 即极明显，但很快嗅觉疲劳！）',grade:'现场臭氧发生器（O₂ 源）直供 ALD / Wet Clean',
+   hazards:['毒性','氧化性'],ghs:'氧化性气体类别1；急性毒性（吸入）类别2；严重眼损伤与呼吸道刺激',idlh:'5 ppm（NIOSH IDLH，极低！）',twa:'0.05–0.10 ppm（ACGIH 视劳动强度；GBZ 2.1 MAC 0.3 mg/m³ ≈ 0.15 ppm）',stel:'0.2 ppm（短期接触红线）',lel:'不可燃（强氧化剂；高浓度液态或 > 10% wt 气态 O₃ 具自爆分解风险）',uel:'—',
+   incompat:'有机物（光刻胶、IPA、橡胶密封圈极易老化开裂）、油脂、NO、还原剂、可燃气体（如 H₂/TEOS 混管可爆）。',decomp:'氧气（O₂，放热分解）',
+   processes:['proc_ald','proc_wet','proc_cvd'],supply:['现场臭氧发生器（O₃ Generator）直供'],supplyEq:['VMB'],pressure:'发生器出口通常 0.1–0.2 MPa，配尾气催化破坏器（O₃ Destruct Unit）',
+   detect:['电化学','UV 光度法'],systems:['sys_gds'],interference:'Cl₂、F₂、NO₂ 对电化学 O₃ 探头有强交叉响应；UV 吸收法选择性最佳',response:'T90 < 30 s',
+   alarms:[{site:'A 厂',area:'ALD / Wet Clean 臭氧发生器区',hi:0.05,hihi:0.10,unit:'ppm',note:'HIHI 联锁直接切断臭氧发生器高压电源（从源头停止产生！）',_prov:pv(['std_gbz21'],'GBZ 2.1 / ACGIH','ALD 与湿法 DIO₃ 制程区','法规强制')}],
+   erg:'122',ppe:'B 级',ppeNote:'进入高浓度区须正压 SCBA；不可依赖嗅觉（高浓度迅速麻痹嗅觉神经）。',
+   isoS:'15 m（关闭发生器电源后迅速衰减）',protS:'强排风并确认破坏器温度正常',isoL:'30 m',protL:'排查 DIO₃ 管路渗漏与湿法台排风',
+   leak:'【独特处置优势】FAB 臭氧均为现场通电制取，无高压储罐！一旦报警，第一时间远程切断臭氧发生器电源与 O₂ 进气阀，即可彻底止源，随后保持排风吹扫 10–15 分钟复测至 < 0.05 ppm。',
+   fire:'强氧化剂剧烈助燃！立即断电停机并切断上游纯氧（O₂）供气阀，周边火势按对应可燃物灭火。',
+   exposure:'【黄金 3 分钟急救红线】1) 迅速撤离至新鲜空气处安静休息（减少耗氧），必要时吸氧；2) 暴露于 > 1 ppm 或出现胸闷/剧咳者须留医观察 24 小时，防范迟发性肺水肿。',
+   standards:['std_gbz21','std_semi_s2'],tags:['现场制取','断电即止源','IDLH极低5ppm','ALD/湿法清洗'],
+   _prov:{hazard:pv(['std_gbz21'],'NIOSH IDLH 5ppm / GBZ 2.1','ALD 与 Wet Clean 臭氧区','法规强制'),emergency:pv(['std_semi_s2'],'SEMI S2 / 厂内 SOP','O₃ 泄漏断电止源流程','标准推荐')}}),
+
+  R('chem_nh4oh','chem',{nameZh:'氨水 / SC-1 清洗混液',nameEn:'Ammonium Hydroxide (29% NH₄OH) / SC-1 Mix',alias:['NH4OH','SC-1','APM','氨水双氧水清洗液'],formula:'NH₄OH (+ H₂O₂ + H₂O)',cas:'1336-21-6',un:'UN2672',mw:35.05,phase:'液体',bp:'27–38 °C（29% 浓氨水极易挥发 NH₃ 气体！）',density:'0.90（水=1）',odor:'极强刺鼻氨臭（易引发全区异味与眼泪刺激）',grade:'29% 电子级 / SC-1 (NH₄OH:H₂O₂:H₂O = 1:1:5 @ 65–80°C)',
+   hazards:['腐蚀性','毒性'],ghs:'皮肤腐蚀类别1B；严重眼损伤类别1；呼吸道刺激；SC-1 混液具热分解产氧超压风险',idlh:'300 ppm（按挥发 NH₃ 计）',twa:'25 ppm（NH₃ ACGIH）/ PC-TWA 20 mg/m³（GBZ 2.1）',stel:'35 ppm（NH₃）',lel:'挥发 NH₃ LEL 15%（密闭空间高浓度可燃）',uel:'28%',
+   incompat:'强酸（H₂SO₄/HCl/HNO₃ 剧烈中和放热喷溅！）、卤素/次氯酸钠（产剧毒氯胺）、重金属离子（催化 SC-1 中 H₂O₂ 剧烈分解产氧爆槽！）、铜/锌/铝。',decomp:'氨气（NH₃）、SC-1 过热或受金属污染时剧烈释放 O₂ 与热蒸汽',
+   processes:['proc_wet','proc_cmp'],supply:['CCSS 管道供应','200L 桶装'],supplyEq:['CCSS','CDS','VMB'],pressure:'CDS 供液 0.2–0.35 MPa；SC-1 槽必须保持排风与温度联锁（< 80°C）',
+   detect:['电化学','纸带'],systems:['sys_lds','sys_gds'],interference:'胺类、TMAH 挥发雾对电化学 NH₃ 探头有交叉响应',response:'T90 < 45 s',
+   alarms:[{site:'A 厂',area:'CDS / Wet Clean',hi:25,hihi:50,unit:'ppm',note:'按 NH₃ 挥发浓度监测 + 槽底 LDS 漏液联锁',_prov:pv(['std_gbz21'],'GBZ 2.1 / ACGIH','CDS 氨水间与 Wet Bench','法规强制')}],
+   erg:'154',ppe:'B 级',ppeNote:'防碱防化服 + 丁基/氯丁橡胶手套 + 全面罩防氨滤罐（低浓度）或 SCBA（高浓度/密闭间）。',
+   isoS:'25 m',protS:'强排风稀释并防止酸碱废液混排',isoL:'50 m',protL:'排查碱排风（Alkaline Exhaust）与废液分流',
+   leak:'切断供液泵与阀门，使用耐碱吸附棉围堵收容并排入碱废液（Alkaline Drain）；严禁排入强酸地沟（剧烈放热产白烟）！若 SC-1 槽冒大量气泡升温，立即停加热器并开启槽体排风降温。',
+   fire:'氨水不燃，但受热挥发大量有毒氨气且 SC-1 中 H₂O₂ 助燃产氧；周边火势用雾状水冷却容器并防废液混入酸槽。',
+   exposure:'【黄金 3 分钟急救红线】强碱及氨雾对眼角膜穿透极快！1) 眼部/皮肤溅及须在 10 秒内冲淋洗眼 ≥ 20–30 分钟（撑开眼睑彻底冲洗）；2) 吸入致呛咳/呼吸困难者立即脱离现场吸氧送医。',
+   standards:['std_erg','std_gbz21'],tags:['RCA清洗','SC-1放热分解','强碱灼眼','酸碱禁混'],
+   _prov:{hazard:pv(['std_gbz21','std_erg'],'GBZ 2.1 / ERG 2024','Wet Clean 与 CDS','法规强制'),emergency:pv(['std_erg'],'ERG 2024 指南154','氨水与 SC-1 异常处置','标准推荐')}}),
+
+  R('chem_nmp','chem',{nameZh:'光刻胶剥离液（NMP / DMSO / Stripper）',nameEn:'Photoresist Stripper (NMP / DMSO / Amine Mix)',alias:['NMP','N-甲基吡咯烷酮','DMSO','二甲基亚砜','去胶液'],formula:'C₅H₉NO (NMP) / C₂H₆OS (DMSO)',cas:'872-50-4 / 67-68-5',un:'UN1993 / UN2810（依配方闪点与胺组分）',mw:99.13,phase:'液体',bp:'NMP 202°C / DMSO 189°C',density:'1.03–1.10（水=1）',odor:'微弱胺味或大蒜/洋葱味（DMSO 经皮吸收后口腔会迅速出现大蒜味！）',grade:'电子级复配剥离液（常含 MEA/羟胺/TMAH 助剂）',
+   hazards:['可燃','毒性'],ghs:'生殖毒性类别1B（NMP 致畸风险）；严重眼刺激；高温可燃液体（闪点 85–95°C，但机台常加热至 60–90°C 逼近闪点！）',idlh:'未定（按高温蒸气吸入与经皮系统毒性从严）',twa:'NMP 15 ppm（ACGIH）/ 欧盟 10 ppm；DMSO 250 ppm（AIHA WEEL）',stel:'NMP 30 ppm（标注 Skin 经皮吸收！）',lel:1.3,uel:9.5,autoign:'NMP 245°C / DMSO 215°C（含羟胺配方热失控温度更低！）',
+   incompat:'强氧化剂（H₂O₂、HNO₃、SPM 剧烈放热起火甚至爆炸！）、强酸、酰氯；DMSO 极强促渗作用会携带溶解的毒物穿透普通手套与皮肤！',decomp:'一氧化碳、氮氧化物（NOx）、二氧化硫（SO₂，DMSO 分解）',
+   processes:['proc_litho','proc_wet','proc_cowos'],supply:['CCSS 管道供应','200L 桶装'],supplyEq:['CCSS','CDS','VMB'],pressure:'湿法去胶槽常加温至 65–85°C，极其接近闭杯闪点（89–91°C），须配液位/超温/CO₂ 灭火联锁',
+   detect:['PID','催化燃烧(LEL)'],systems:['sys_lds','sys_fas'],interference:'PID 需按目标溶剂校正因子（NMP CF≈0.8–1.0）换算；加热槽内以火焰/感温与 LDS 漏液监测为主',response:'PID T90 < 15 s',
+   alarms:[{site:'A 厂',area:'Wet Strip / CoWoS 剥离区',hi:10,hihi:25,unit:'% LEL',note:'加热槽配双重超温切断与腔内 CO₂ 灭火联锁',_prov:pv(['std_nfpa318'],'NFPA 318 / FM 7-7','加热溶剂去胶槽','标准推荐')}],
+   erg:'128',ppe:'B 级',ppeNote:'【手套红线】NMP/DMSO 极易穿透普通丁腈/乳胶手套！必须选用重型丁基橡胶（Butyl）或氟橡胶/Silver Shield 层压手套；育龄女性严禁接触 NMP。',
+   isoS:'25 m',protS:'断加热电源并严控静电火源',isoL:'50 m',protL:'防排入氧化性废液管引发放热起火',
+   leak:'立即切断槽体加热电源与供液泵，消除火源；用溶剂吸附棉收容并排入专用有机废液（Solvent Drain），严禁与 H₂O₂/SPM/硝酸废液混排！',
+   fire:'使用 CO₂、抗溶泡沫（AR-AFFF）或干粉灭火；切勿用直流水柱扑救热溶剂槽（易沸溢飞溅扩大火势）；DMSO 燃烧产生刺鼻剧毒 SO₂，灭火须戴 SCBA。',
+   exposure:'【黄金 3 分钟急救红线】1) 立即脱除被浸透衣物与手套（DMSO 会在数秒内将溶质带入血液）；2) 流动清水彻底冲洗皮肤/眼部 ≥ 15 分钟；3) 若含羟胺/TMAH 复配组分，须同步按对应毒物送医监护。',
+   standards:['std_nfpa318','std_erg','std_gbz21'],tags:['加热溶剂槽','NMP生殖毒性','DMSO强促渗','禁普通手套'],
+   _prov:{hazard:pv(['std_nfpa318','std_erg'],'ACGIH / NFPA 318 / SDS','黄光去胶与先进封装剥离','法规强制'),emergency:pv(['std_erg'],'ERG 2024 指南128','热溶剂槽火灾与经皮暴露','标准推荐')}}),
+
+  R('chem_ln2','chem',{nameZh:'液氮 / 液氩（深冷液体）',nameEn:'Liquid Nitrogen (LN₂) / Liquid Argon (LAr)',alias:['LN2','LAr','液氮','液氩','深冷介质'],formula:'N₂ (l) / Ar (l)',cas:'7727-37-9 / 7440-37-1',un:'UN1977 / UN1951',mw:28.01,phase:'深冷液体',bp:'LN₂ -195.8 °C / LAr -185.9 °C',density:'液态 0.81 (LN₂) / 1.40 (LAr)；气化膨胀比：LN₂ 1:696、LAr 1:842！',odor:'无色无味（冷白雾仅为空气中水汽冷凝，无雾不代表无缺氧！）',grade:'大宗储罐（Bulk Tank）及杜瓦罐（Dewar）',
+   hazards:['窒息','低温'],ghs:'冷冻液化气体；严重低温冻伤；极速气化致密闭空间致命缺氧；容器密闭受热物理爆炸',idlh:'O₂ < 19.5% 警戒，< 16% 判断力丧失，< 12% 数秒昏迷死亡',twa:'单纯窒息剂（维持 O₂ ≥ 19.5%）',lel:'不可燃（但冷表面可冷凝空气中液氧产生富氧助燃风险！）',uel:'—',
+   incompat:'密闭无泄压管段（液封 Trap 气化产生数千大气压瞬间爆管！）、普通碳钢与塑料（低温脆断）、空气长期暴露冷凝富氧液滴。',decomp:'无毒化学分解；物理气化膨胀 696–842 倍',
+   processes:['fac_n2','eq_drypump'],supply:['大宗低温储罐','便携杜瓦罐（Dewar）'],supplyEq:['BSGS'],pressure:'储罐 0.6–1.2 MPa，必须设双重安全阀（PSV）与爆破片；绝不允许两阀之间无泄压口封闭液态管段',
+   detect:['氧浓度(O₂)'],systems:['sys_gds'],interference:'高湿/低温冷凝水可堵塞电化学 O₂ 传感器透气膜导致读数延迟',response:'O₂ T90 < 15–30 s',
+   alarms:[{site:'A 厂',area:'气站 / 冷泵再生间 / 电梯间',hi:19.5,hihi:18.0,unit:'% O₂',note:'严禁人员与杜瓦罐同乘密闭电梯！',_prov:pv(['std_gbz21','std_semi_s2'],'OSHA / SEMI S2','深冷储罐与杜瓦罐转运路线','法规强制')}],
+   erg:'120',ppe:'B 级',ppeNote:'防深冷低温手套（宽松易甩脱，严禁塞入袖口防液氮倒灌！）+ 全面罩 + 低温围裙；室内大量泄漏必须 SCBA。',
+   isoS:'25 m（白雾可见范围外再扩 10 m）',protS:'严禁人员进入白雾区或密闭地下室',isoL:'100 m（大宗储罐泄漏）',protL:'警戒下风向低洼与建筑进风口',
+   leak:'切勿徒手触碰低温结霜阀门（皮肤瞬间粘连撕脱）！远程关断紧急切断阀，疏散低洼及封闭房间人员；严禁向液氮池直接喷水（水剧烈加速沸腾气化使缺氧云团暴涨并伴蒸汽爆溅）！',
+   fire:'本身不燃，但周边火灾烘烤储罐可致超压物理爆炸（BLEVE 类似物）；保持安全阀畅通并远距冷却外壳（切勿对泄压阀喷水防结冰卡死）。',
+   exposure:'【黄金 3 分钟急救红线】1) 缺氧倒地者严禁无 SCBA 冲入施救（极易发生连锁多人死亡！），救出后立即吸氧/CPR；2) 低温冻伤立即用 38–42°C 温水持续浸泡复温 15–30 分钟，绝对禁止摩擦、涂雪或火烤，尽快送医。',
+   standards:['std_erg','std_semi_s2'],tags:['1比696暴涨','无预警窒息','深冷冻伤','禁乘电梯同载'],
+   _prov:{hazard:pv(['std_erg'],'OSHA / ERG 2024 指南120','气站与冷泵区','法规强制'),emergency:pv(['std_erg'],'ERG 2024 指南120','深冷泄漏与冻伤急救','标准推荐')}}),
+
+  R('chem_cmp_slurry','chem',{nameZh:'CMP 研磨液与铜电镀液',nameEn:'CMP Slurry & Copper Electroplating Bath',alias:['Slurry','研磨液','Cu电镀液','含氧化剂/氨/氟研磨液'],formula:'SiO₂/Al₂O₃/CeO₂ + H₂O₂ / NH₄OH / 酸 + CuSO₄/H₂SO₄',cas:'混合物（依制程：Oxide 碱性 / W-CMP 强酸性含 H₂O₂ / Cu-CMP 含 BTA 缓蚀剂）',un:'UN1760 / UN3264 / UN3266（依 pH 与组分）',mw:0,phase:'悬浮液 / 酸性电镀液',bp:'约 100 °C',density:'1.05–1.30（水=1）',odor:'碱性 Slurry 具氨味；酸性电镀液具酸雾味',grade:'电子级纳米颗粒悬浮液 / 高酸铜电镀液',
+   hazards:['腐蚀性','毒性'],ghs:'皮肤/眼腐蚀刺激；Cu 电镀液含重金属铜与强硫酸；W-CMP 含 H₂O₂/硝酸铁强氧化；干涸纳米硅粉具吸入危害',idlh:'依所含游离酸/碱/氨/过氧化氢组分判定',twa:'SiO₂ 无定形粉尘 8 mg/m³；NH₃ 25 ppm；H₂SO₄ 0.2 mg/m³',lel:'不可燃（但含 H₂O₂ 氧化型研磨液遇有机物助燃放热）',uel:'—',
+   incompat:'【混排致命红线】碱性 Oxide Slurry（含 NH₄OH/KOH）与酸性 W-CMP/电镀液（含 H₂SO₄/HNO₃/H₂O₂）混排会剧烈中和放热、瞬间凝胶结块堵死全厂管道，且含氰/硫化物添加剂遇酸可产剧毒气体！',decomp:'受热释放 NH₃、O₂、酸雾；干涸后形成极滑纳米颗粒膜或可吸入粉尘',
+   processes:['proc_cmp','proc_cowos'],supply:['Slurry 混配站（SDS）循环供液','桶装'],supplyEq:['CCSS','CDS'],pressure:'循环供液 0.2–0.3 MPa，须防管路沉积结块与酸碱管路错接',
+   detect:['漏液传感(LDS)','pH/电导率在线监测'],systems:['sys_lds'],interference:'高导电 Slurry 极易触发双线式漏液绳，需区分凝结水与 Slurry 渗漏',response:'LDS < 10 s',
+   alarms:[{site:'A 厂',area:'CMP / 电镀区与 SDS 供应室',hi:1,hihi:2,unit:'漏液信号',note:'防滑警示 + 分类废液（CMP Drain）专管收集',_prov:pv(['std_semi_s2'],'SEMI S2 / 厂内环保规程','CMP 供应室与机台区','厂区规定')}],
+   erg:'154',ppe:'C 级',ppeNote:'防化围裙/连体服 + 丁腈/氯丁橡胶手套 + 护目镜 + 防滑安全靴（Slurry 地面极度湿滑！）。',
+   isoS:'10 m（立即设立防滑隔离带）',protS:'严防流入雨水井或错排酸/有机废液管',isoL:'20 m',protL:'核查对应 SDS 确认 pH 与是否含 H₂O₂/HF',
+   leak:'切断供液循环泵，先查明是酸性还是碱性 Slurry 再选用对应吸附棉围堵；绝不直接用大量水冲入普通地沟（纳米磨料沉降会彻底堵死排水管并致环保重金属/浊度超标）；人员进场谨防极度湿滑摔伤。',
+   fire:'水溶液本身不燃，但含 H₂O₂ 氧化型研磨液干涸后接触有机物（纸箱/抹布）可自燃；周边按一般电气/化学火情处置。',
+   exposure:'【黄金 3 分钟急救红线】1) 眼部/皮肤溅及立即流水冲洗 ≥ 15 分钟（切勿揉眼！纳米磨料颗粒会严重划伤角膜）；2) 酸性电镀液/含酸 Slurry 按强酸灼伤送医。',
+   standards:['std_semi_s2','std_gbz21'],tags:['酸碱混排结块','极度湿滑','角膜磨料划伤','重金属铜环保'],
+   _prov:{hazard:pv(['std_semi_s2'],'SEMI S2 / 厂商 SDS','CMP 与电镀制程区','标准推荐'),emergency:pv(['std_erg'],'ERG 2024 指南154','Slurry 与电镀液泄漏处置','标准推荐')}}),
+
+  /* --- 02 FAB 制程与风险库（新增 11 项先进制程、机台、厂务与典型异常） --- */
+  R('proc_euv','process',{name:'EUV 极紫外光刻制程（13.5 nm）',parent:'proc_litho',category:'黄光微影（先进节点）',position:'7nm / 5nm / 3nm / 2nm 最关键光刻层（位于洁净室防微振基础区 + 专属 Sub-Fab 光源层）',
+   function:'利用高功率 CO₂ 脉冲激光轰击高速飞行的液态锡（Sn）微滴产生等离子体，辐射 13.5 nm 极紫外光并在高真空反射镜系统下完成纳米级图形曝光。',
+   flow:'锡液滴发生器（Droplet Generator）→ Class 4 高功率 CO₂ 驱动激光轰击产 EUV → 持续高纯 H₂ 吹扫保护多层反射镜（防止锡沉积）→ 高真空晶圆曝光 → 大流量真空干泵抽取含 H₂/SnH₄ 尾气至专用燃烧/稀释处理单元',
+   chems:['chem_h2','chem_n2','chem_pgmea'],byproducts:'氢气（H₂）大流量尾气、微量锡烷（SnH₄，剧毒不稳定氢化物）、锡（Sn）金属粉尘、臭氧（局部高能辐射副产）',
+   equipments:['eq_euv_scanner','eq_drypump','eq_track'],facilities:['fac_bsgs','fac_exh','fac_pcw','fac_cleanroom_hvac'],areas:['area_cr','area_euv_subfab'],abnormals:['abn_euv_h2','abn_drypump_fire'],
+   tags:['EUV','13.5nm','H2大流量吹扫','Class4激光','锡液滴']}),
+
+  R('proc_gaa','process',{name:'GAA / 3nm 先进节点高纵横比 ALD / ALE 制程',parent:'proc_thin',category:'薄膜与原子层蚀刻',position:'3nm / 2nm 全环绕栅极（GAA Nanosheet）沟道释放与高 k 金属栅极沉积',
+   function:'通过交替脉冲前驱体（TMA、HfCl₄、TiCl₄、WF₆、O₃、NH₃）与原子层蚀刻（ALE，使用 Cl₂/BCl₃/HF/C₄F₆）实现亚纳米级三维共形包覆与选择性横向掏空。',
+   flow:'前驱体高频脉冲（毫秒级）→ N₂/Ar 吹扫 → 反应气（O₃ / NH₃ / H₂ 等离子体）→ 二次吹扫循环数百次 → 高热负荷干泵与双级 Local Scrubber 连续处理未反应剧毒自燃尾气',
+   chems:['chem_tma','chem_o3','chem_wf6','chem_bcl3','chem_cf4','chem_geh4','chem_nh3'],byproducts:'高活性未反应金属有机前驱物残留、氯化铵/氟化铵盐垢、HF、HCl、易自燃纳米金属氧化物粉尘',
+   equipments:['eq_pecvd','eq_etcher','eq_drypump'],facilities:['fac_scrub','fac_exh','fac_bsgs'],areas:['area_cr','area_subfab'],abnormals:['abn_drypump_fire','abn_scrub_clog','abn_pm_gas'],
+   tags:['GAA/3nm','高频脉冲前驱体','禁水TMA','高盐垢堵管']}),
+
+  R('proc_cowos','process',{name:'先进封装 CoWoS / 2.5D 湿法电镀与临时键合剥离',parent:'proc_wet',category:'先进封装（Advanced Packaging）',position:'AI 芯片 2.5D 硅中介层（Interposer）、TSV 硅通孔电镀、RDL 重布线与晶圆临时键合/解键合',
+   function:'完成大尺寸中介层铜柱电镀（Cu/SnAg）、厚光刻胶涂布剥离、激光/化学临时键合解键合（Debonding）及高密度清洗。',
+   flow:'TSV 深硅蚀刻（SF₆/C₄F₈ Bosch 工艺）→ 铜种子层 PVD → 强酸性硫酸铜电镀槽电镀 → 大量溶剂型厚胶剥离（NMP/DMSO 加热槽）→ 化学/热机械解键合 → 清洗检测',
+   chems:['chem_cmp_slurry','chem_nmp','chem_h2so4','chem_hf','chem_ipa','chem_sf6','chem_cf4'],byproducts:'含重金属铜强酸废液、高温可燃有机剥离液蒸气、厚胶残渣、含氟废水',
+   equipments:['eq_wetbench','eq_etcher'],facilities:['fac_ccss','fac_awn','fac_exh'],areas:['area_cr','area_cds','area_wwt'],abnormals:['abn_wet_fire','abn_waste_mix'],
+   tags:['CoWoS','强酸铜电镀','加热NMP去胶','TSV深蚀刻']}),
+
+  R('eq_euv_scanner','equipment',{name:'EUV 极紫外光刻机与 CO₂ 驱动激光光源系统',model:'NXE / EXE 系列（Cleanroom 主机 + Sub-Fab 驱动激光器与真空柜）',processes:['proc_euv','proc_litho'],
+   structure:'由洁净室主机（光学投影腔、晶圆台、锡液滴真空光源腔）、Sub-Fab 高功率 Class 4 CO₂ 驱动激光放大链（输出达数十千瓦红外激光，经光束传输管道 BTD 射入上层主机）、大流量高纯 H₂ 供给模块与多组高抽速涡轮/干泵组成。',
+   aux:'超纯 H₂ 专用气柜与防爆排风、高纯冷却水（PCW）、大功率高压电源柜、Class 4 激光安全联锁回路（Beam Dump）',
+   interlock:'1) H₂ 侦测 HIHI（≥ 25% LEL）联锁立即切断 H₂ 供气并切入 N₂ 大流量惰化吹扫；2) 激光光路护罩/联锁门任一开启毫秒级触发 Beam Dump 闭锁（防不可见 10.6 μm 红外激光致盲与引燃）；3) 真空腔失真空或冷却水低流量急停。',
+   chems:['chem_h2','chem_n2'],risks:'【四大核心风险】① 大流量 H₂ 泄漏与隐形火焰爆燃；② Class 4 不可见 CO₂ 激光灼伤/失明与引燃非金属；③ 锡液滴高温舱（> 250°C）与锡烷（SnH₄）微毒残留；④ Sub-Fab 驱动激光高压电容残余电击。',
+   tags:['EUV光刻机','Class4不可见激光','H2吹扫联锁','高压残电']}),
+
+  R('eq_amhs_oht','equipment',{name:'AMHS 自动物料搬运系统（OHT 天车与 Stocker）',model:'洁净室顶部单轨吊挂 OHT（Overhead Hoist Transport）+ 立式储存塔 Stocker',processes:['proc_litho','proc_etch','proc_cvd','proc_wet'],
+   structure:'悬挂于洁净室天花板格栅（Ceiling Grid）下方的高速电动小车轨道网络（运行速度可达 3–5 m/s），通过非接触式感应供电（HID/CPS 高频高压滑触母线）驱动，配垂直升降皮带抓取 FOUP（前开式晶圆传送盒）至机台 Loadport。',
+   aux:'高频感应供电主柜（数千伏/高电流）、轨道防撞红外/激光雷达（OBS）、Stocker N₂ 充氮防氧化储位、洁净室高空检修车',
+   interlock:'1) 洁净室火警（FAS/VESDA 确认）或强震仪（> 设定 Gal 值）触发 AMHS 全区急停（EMO）防止天车高速追尾或掉盒砸伤疏散人员；2) OHT 障碍物传感器（OBS）防碰撞联锁；3) Stocker 检修门互锁停机械手。',
+   chems:['chem_n2'],risks:'① 天车急停/皮带断裂导致重达 8–10 kg 的 FOUP 从 3–4 m 高空坠落砸伤（及内含晶圆/残余溶剂破碎）；② 高空维修防坠落与轨道感应供电电弧触电；③ Stocker 充氮柜内低氧窒息。',
+   tags:['OHT天车','高空掉盒','感应供电','地震火警急停']}),
+
+  R('eq_drypump','equipment',{name:'Sub-Fab 真空干泵 / 低温冷泵（Dry Pump / Cryopump）',model:'螺杆/罗茨多级干式真空泵（配加热夹套与 N₂ 吹扫）及低温冷泵',processes:['proc_cvd','proc_etch','proc_ald','proc_euv','proc_imp'],
+   structure:'位于 Sub-Fab 层机台正下方，由前级隔离阀、加热温控泵体（100–160°C 防盐垢冷凝）、多级氮气稀释吹扫口（Ballast / Seal N₂）、排气止回阀及通往 Local Scrubber 的伴热排气管组成。',
+   aux:'工艺冷却水（PCW）、稀释氮气（Purge N₂）、排气背压传感器、电机电流/过温保护、油雾/气体侦测探头',
+   interlock:'1) 稀释 N₂ 低流量或中断联锁机台停工艺（防 SiH₄/H₂ 在泵腔超 LEL 爆炸）；2) 排气背压过高（> 设定 kPa，预示堵管）触发报警并切气；3) 泵体超温或电流过载跳脱。',
+   chems:['chem_sih4','chem_h2','chem_nh3','chem_dcs','chem_wf6','chem_ln2'],risks:'① 泵腔与排气弯头沉积非晶硅/SiH₄ 富氢粉尘，开管清灰接触空气瞬间自燃爆燃；② 稀释 N₂ 断流致可燃特气在高温泵腔内燃爆；③ 冷泵（Cryopump）再生解冻时释放大量富集 H₂/毒性气导致超压爆裂；④ 泵体外壳高温烫伤与电击。',
+   tags:['干泵着火','富氢硅粉自燃','稀释N2生命线','冷泵再生防爆']}),
+
+  R('fac_cleanroom_hvac','facility',{name:'洁净室正压梯度、FFU / MAU 新风与排烟防回流系统',kind:'暖通空调与防排烟（HVAC / Smoke Control）',
+   function:'通过外气空调箱（MAU）补充正压新风、顶部风机过滤单元（FFU）垂直层流下送、高架地板（Raised Floor）穿孔板下回风经回风夹层（Return Plenum）循环，维持洁净室（高正压）→ 走廊 → Sub-Fab（微负压）的严格气压梯度。',
+   risk:'高风速垂直层流（0.3–0.5 m/s）极易瞬间稀释火源烟雾导致普通点型烟感失灵，同时循环风会将单点微漏化学品异味或火灾浓烟在 2–3 分钟内扩散至整个洁净区（Bay）！',
+   failure:'MAU 跳脱失正压致室外湿热空气倒灌结露、排烟阀卡死致浓烟倒灌洁净室、VESDA 联锁误动停 FFU 致大面积产品报废。',
+   monitor:'各区微压差变送器（Pa）、VESDA 极早期吸气采样（回风夹层/吊顶/高架地板下）、风管感烟与防火阀位置回讯。',
+   systems:['sys_vesda','sys_fas','sys_scada'],
+   tags:['正压梯度','层流稀释','防烟气回流','回风夹层']}),
+
+  R('area_euv_subfab','area',{name:'EUV 下夹层光源与高压驱动激光区（EUV Sub-Fab）',zone:'Sub-Fab（特殊高危封闭区）',site:'A 厂',people:'仅限授权 EUV 工程师与经激光/高压培训的 ERC 人员进入',
+   hazards:['可燃','激光辐射','电击','低温'],chems:['chem_h2','chem_n2'],systems:['sys_gds','sys_fas','sys_vesda','sys_scada'],
+   access:'门禁（ACS）+ 激光运行红灯警示联锁；进入前必须确认激光处于 Safe/Locked 状态或佩戴对应 10.6 μm 防护镜。',
+   difficulty:'空间极其紧凑、管线密集、同时叠加 H₂ 隐形火焰、Class 4 不可见激光、大功率高压电容及高温干泵四重风险。',
+   scenarios:['sop_euv_h2','sop_drypump_fire'],tags:['EUV下夹层','四重叠加风险','门禁激光联锁']}),
+
+  R('abn_euv_h2','abnormal',{name:'EUV 光源室 H₂ 吹扫泄漏与真空泵尾气燃爆',processes:['proc_euv'],equipments:['eq_euv_scanner','eq_drypump'],chems:['chem_h2'],
+   symptom:'EUV Sub-Fab 顶棚 H₂ 催化燃烧/IR 探头飙升（≥ 10%–25% LEL）、尾气稀释 N₂ 低流量报警、或现场听到高频气流嘶鸣伴热浪（无可见火焰！）。',
+   cause:'H₂ 供气管接头松动、真空泵排气波纹管疲劳裂纹、稀释 N₂ 中断致泵后 H₂ 浓度突破 4% LEL、或 Scrubber 点火异常。',
+   consequence:'氢气点火能极低（0.019 mJ，静电即燃）且火焰近乎无色透明，极易在 Sub-Fab 顶棚积聚发生爆燃并波及高价值 EUV 光源与激光模块。',
+   detection:'顶棚高位 H₂ GDS 探头（H₂ 密度仅空气 0.07 倍，瞬间上升贴顶！）+ UV/IR 火焰探测器 + 热成像仪（TIC）确认隐形火焰。',
+   prevent:'维持 H₂ 管路双层套管抽气、严格锁定稀释 N₂ 联锁禁止 Bypass、抢险前必须用 TIC 扫描确认是否存在隐形火炬。',
+   tags:['EUV','H2隐形火焰','贴顶积聚','TIC扫描']}),
+
+  R('abn_drypump_fire','abnormal',{name:'Sub-Fab 干泵 / Local Scrubber 粉尘积聚自燃与水封击穿',processes:['proc_cvd','proc_ald','proc_gaa'],equipments:['eq_drypump'],chems:['chem_sih4','chem_dcs','chem_tma','chem_h2'],
+   symptom:'干泵排气背压异常升高、Scrubber 燃烧室回火放炮、水洗塔水封被吹穿冒出大量白烟/黑烟与刺鼻酸臭，或 PM 拆管清灰时突然爆出亮白火球。',
+   cause:'SiH₄/DCS/TMA 未完全反应在冷管段沉积富氢无定形硅粉与氯化铵盐垢；拆管接触湿空气或机械刮擦产生火花瞬间自燃；或 Scrubber 排水堵塞/水位过低致水封击穿尾气倒灌。',
+   consequence:'剧烈闪燃烧伤维保人员、引燃周边电缆桥架、释放大量 HCl/HF/SiO₂ 烟雾触发全区 VESDA 与撤离。',
+   detection:'排气背压变送器、Scrubber 温度/水位联锁、周边 GDS 与 VESDA 极早期吸气探测。',
+   prevent:'拆管前必须执行 ≥ 30 次 N₂ Cycle Purge 并充氮钝化；湿式刮除前确认无禁水物质（TMA 严禁沾水！）；定期巡检水封液位与伴热温度。',
+   tags:['富氢硅粉爆燃','水封击穿','背压预警','拆管清灰']}),
+
+  R('abn_oht_drop','abnormal',{name:'AMHS OHT 天车急停、FOUP 掉盒与高空维护防坠风险',processes:['proc_litho','proc_etch'],equipments:['eq_amhs_oht'],chems:['chem_n2','chem_pgmea'],
+   symptom:'洁净室主通道顶部警报闪烁、OHT 小车异常停滞或升降皮带歪斜、FOUP 坠地破碎伴晶圆碎片飞溅（偶有微弱光刻胶溶剂异味）。',
+   cause:'轨道定位码脏污、急停急刹致抓取夹爪松脱、升降皮带老化断裂、或维保人员未挂双钩安全带违规跨轨道作业。',
+   consequence:'高空重物（8–10 kg）坠落致人员颅脑砸伤、高纯晶圆碎屑割伤、或维保人员触碰高频感应母线触电坠落。',
+   detection:'AMHS 中控台异常告警、区域 CCTV 监控、地震/火警联动急停回讯。',
+   prevent:'严禁在 OHT 运行轨道正下方长时间滞留或违规跨越警示线；高空维修必须断电挂牌（LOTO）并强制使用全身式防坠安全带与下方警戒围挡。',
+   tags:['OHT天车','FOUP坠落','高空LOTO','主通道防砸']})
+ ];
+}
+
+/* ===== V7.0 深化增强既有 V6 的 23 项危化品（补齐全部缺失的定量参数、交叉干扰物、黄金3分钟急救红线与灭火禁忌） ===== */
+function enrichV6ChemsV7(map){
+ const patches={
+  chem_cl2:{lel:'不可燃（强氧化性助燃，可与 H₂/有机物形成爆炸性混合物）',uel:'—',interference:'Br₂、F₂、O₃、ClO₂、HCl（高浓度）对电化学 Cl₂ 探头有显著正交叉响应；H₂S 可致部分探头中毒',exposure:'【黄金 3 分钟急救红线】1) 迅速撤至上风向，禁止奔跑减少耗氧；2) 立即高流量吸氧，保持半卧位；3) 眼/皮肤接触用大量流动清水冲洗 ≥ 15 分钟；4) 即使初期仅轻微呛咳也须强制留医监护 24–48 小时严防迟发性化学性肺水肿！'},
+  chem_sih4:{interference:'PH₃、AsH₃、B₂H₆、H₂S 对氢化物纸带均有显色交叉；高浓度 H₂ 可对电化学硅烷探头产生轻度交叉响应',fire:'【灭火铁律与禁忌】未切断钢瓶主阀前绝不可扑灭硅烷火炬！盲目灭火会导致未燃 SiH₄ 持续泄漏积聚，随时发生毁灭性二次滞后爆燃（Delayed Detonation）！严禁使用水枪直冲燃烧口，仅可远距喷雾冷却相邻钢瓶并优先远程 ESD 切源。'},
+  chem_nh3:{interference:'胺类（MEA/TMAH 蒸气）、肼类、高浓度 H₂S 对电化学 NH₃ 探头有交叉干扰；高湿凝露可致基线漂移',exposure:'【黄金 3 分钟急救红线】氨气遇湿即生成强腐蚀性氨水！1) 眼部接触须在 10 秒内撑开眼睑用大量流水冲洗 ≥ 20–30 分钟（角膜碱烧伤可致失明）；2) 皮肤冲淋 ≥ 15 分钟；3) 吸入者立即吸氧并警惕喉头痉挛窒息。'},
+  chem_hf:{lel:'不可燃（但接触金属生成易燃 H₂ 气体！）',uel:'—',fire:'【灭火与中和禁忌】本身不燃，但严禁使用含硅砂土/玻璃纤维/普通吸油棉吸附（HF 与 SiO₂ 剧烈反应生成剧毒 SiF₄ 气体！）；严禁使用强碱直倒中和（剧烈放热飞溅大量 HF 酸雾），须用专用耐酸聚丙烯吸附棉或专用中和剂（如碳酸钙/专用氟化物中和粉）在防护下收容。'},
+  chem_dhf:{density:'1.01–1.05（水=1）',lel:'不可燃（接触金属产 H₂）',uel:'—',interference:'HCl、HBr、HNO₃ 酸性蒸气对电化学 HF 探头有交叉干扰',exposure:'【黄金 3 分钟急救红线】< 20% 稀 HF 具有极强欺骗性——初期完全无痛、无红斑，6–24 小时后氟离子深达骨膜爆发剧痛与低血钙！一旦疑似接触，1 分钟内用六氟灵或大量流水冲洗 15–30 分钟，厚涂 2.5% 葡萄糖酸钙凝胶并送医监测心电图与血钙！'},
+  chem_b2h6:{interference:'AsH₃、PH₃、SiH₄、GeH₄ 对氢化物纸带均有同族显色交叉；潮湿空气水解产硼酸易堵塞采样管滤芯',fire:'【灭火禁忌】遇水剧烈放热生成氢气与硼酸，严禁用水或泡沫灭火！未切气前勿灭火焰，周边仅可使用干粉（或 CO₂ 控周边）并立即远程切断气源。'},
+  chem_nf3:{lel:'不可燃（但为强氧化剂，高温/等离子体下极易助燃甚至引燃不锈钢管路！）',uel:'—',interference:'F₂、HF、O₃ 对电化学探头交叉；IR/FTIR 需防 CF₄/SF₆ 波段重叠',fire:'【灭火禁忌】NF₃ 虽室温惰性，但在火场高温下是极强氧化剂且分解产剧毒 HF/NOx！严禁接触油脂，火场须远距喷水冷却钢瓶并佩戴 SCBA。'},
+  chem_wf6:{lel:'不可燃（但遇水瞬间剧烈水解产生大量剧毒 HF 酸雾与氢气风险！）',uel:'—',interference:'HF、HCl、F₂ 探头对 WF₆ 水解产物均有极强交叉响应',fire:'【禁水铁律】绝对禁止向 WF₆ 泄漏点直接喷水（遇水剧烈反应生成大量 HF 浓烟与蓝色氧化钨沉淀）！仅可在远离漏口的下风向用细雾沉降稀酸雾，人员须按 HF 暴露规程备好六氟灵与葡萄糖酸钙凝胶。'},
+  chem_hcl:{twa:'2 ppm（ACGIH Ceiling）/ MAC 7.5 mg/m³（GBZ 2.1）',lel:'不可燃（遇金属产 H₂）',uel:'—',interference:'HBr、HF、Cl₂、BCl₃ 对电化学 HCl 探头均有强交叉响应',exposure:'【黄金 3 分钟急救红线】1) 立即撤至上风向吸氧；2) 皮肤/眼部大量清水冲洗 ≥ 20 分钟；3) 出现声音嘶哑/喘鸣立即急诊处置防喉头水肿。'},
+  chem_hbr:{twa:'2 ppm（ACGIH Ceiling）/ MAC 10 mg/m³（GBZ 2.1）',lel:'不可燃（遇金属产 H₂）',uel:'—',interference:'HCl、HF、Cl₂、BCl₃ 对电化学 HBr 探头有强交叉响应'},
+  chem_h2:{twa:'单纯窒息剂（无毒，核心按 LEL 4% 爆燃红线管控）',interference:'CO、SiH₄、IPA/乙醇蒸气对催化燃烧（LEL）与部分半导体型 H₂ 探头均有交叉响应；含硅蒸气（如 TEOS/HMDS）会使催化燃烧珠永久中毒失效！',fire:'【隐形火焰红线】纯氢火焰在白光下几乎完全不可见！接近疑似漏点必须使用热成像仪（TIC）或扫帚探火测试；未切断气源前绝不扑灭火焰，防积聚爆燃！'},
+  chem_n2:{twa:'单纯窒息剂（无毒，核心维持 O₂ ≥ 19.5%）',lel:'不可燃',uel:'—',interference:'电化学 O₂ 传感器受高湿冷凝水膜堵塞或寿命末期铅阳极耗尽会导致读数偏低误报',exposure:'【黄金 3 分钟急救红线】O₂ < 12% 时吸两口气即无预警昏迷！严禁无 SCBA 盲目冲入密闭间施救（FAB 历史致死率最高的次生伤亡原因）；救出后立即高流量吸氧并启动 CPR。'},
+  chem_tmah:{lel:'2.38% 水溶液不可燃；25% 浓缩液具轻微可燃性（不含燃爆主风险，核心为神经剧毒！）',uel:'—',interference:'氨水（NH₃）、胺类溶剂可交叉触发碱性蒸气监测；主要依赖 LDS 漏液与目视/pH 确认',exposure:'【黄金 3 分钟急救红线 — 致命神经阻断剂！】25% TMAH 经皮吸收仅需 7% 体表面积即可在 15–30 分钟内引起呼吸肌麻痹心跳骤停（类似箭毒）！1) 10 秒内脱衣并持续大流量冲淋 ≥ 30 分钟（若有敌腐特灵 Diphoterine 优先使用）；2) 切勿等待症状出现，现场立即呼叫 120 并备好人工呼吸/AED，全程严密监护呼吸频率！'},
+  chem_h2o2:{lel:'不可燃（但为强氧化剂，遇有机物/IPA/丙酮极易自燃或爆炸！）',uel:'—',interference:'O₃、Cl₂、过氧乙酸蒸气对电化学 H₂O₂ 探头有交叉响应',fire:'【中和与灭火禁忌】严禁使用普通木屑、纸巾、普通有机吸油棉擦拭 31% H₂O₂（极易催化放热自燃！）必须用大量清水稀释或专用无机惰性吸附材料；绝不可与 IPA/丙酮/氨水混排。'},
+  chem_h2so4:{lel:'不可燃（但遇水剧烈放热沸腾爆溅，遇金属产 H₂！）',uel:'—',interference:'SO₂、HCl、HNO₃ 酸雾对酸性气体探头有交叉响应',fire:'【绝对禁水直冲红线】98% 浓硫酸/热 SPM 泄漏严禁直接用水枪冲洗（瞬间水合放热致酸液沸腾爆溅伤人并产生大量 SO₃ 浓白酸雾）！须用耐酸聚丙烯吸附棉或干燥碳酸氢钠/石灰粉（缓慢少量分次，防剧烈产气）围堵中和。'},
+  chem_dcs:{interference:'SiH₄、HCl、NH₃ 均会对对应电化学/纸带探头交叉触发；与 NH₃ 混管低温结晶生成 NH₄Cl 堵管',fire:'【灭火禁忌】DCS 遇水剧烈水解产 HCl 与硅氧烷并伴剧烈放热自燃！严禁用水或泡沫直接扑救，未切气前勿灭火焰，远距冷却相邻钢瓶并优先远程切源。'},
+  chem_teos:{interference:'IPA、PGMEA、丙酮等 VOC 溶剂对 PID/LEL 探头均有强交叉响应；且 TEOS 含硅蒸气会迅速毒化催化燃烧（LEL）传感器使其彻底失灵！',fire:'使用 CO₂、干粉或抗溶泡沫灭火，严禁水流直冲高温伴热源瓶；切断加热带电源防热解产乙醇蒸气爆燃。'},
+  chem_tma:{lel:'空气中瞬间自燃（无需点火源，Pyrophoric）',uel:'—',interference:'遇空气瞬间生成白色氧化铝烟雾与甲烷（CH₄），可触发 VESDA 烟雾及 CH₄/LEL 探头',fire:'【绝对禁水与禁 CO₂/卤代烷红线】TMA 遇水、泡沫、甚至 CO₂（高温下反应）均会发生剧烈爆炸性燃烧！唯一允许的灭火方式：立即远程切气 + 使用专用 D 类金属干粉灭火器（Met-L-X / 干燥蛭石 / 干砂）完全覆盖隔绝空气！'},
+  chem_pgmea:{interference:'IPA、丙酮、HMDS、光刻胶挥发物对 PID 均有交叉响应（需查 PID 校正因子 CF）；HMDS 遇湿水解产 NH₃ 会同时触发氨气探头并毒化催化燃烧传感器！',fire:'使用抗溶泡沫、干粉或 CO₂ 灭火；HMDS 遇水反应释放氨气与易燃蒸气，切勿用大量水柱直冲 HMDS 桶。'}
+ };
+ for(const[id,patch]of Object.entries(patches)){
+  const r=map.get(id);
+  if(r&&r.data)Object.assign(r.data,patch);
+ }
+}
+
+/* ===== V7.0 深化知识包 (Part 2: 03 LSM +8 / 04 ICS+SOP+双语广播 +9 / 05 技能装备 +6 / 06 工作实务 +6 / 07 法规标准 +6 / 08 事故案例 +6) ===== */
+function seedPackV7Part2(){
+ const t=Date.now(),pv=(src,ver,cond,basis='标准推荐',st='已核实',rev='2026-12-25',next='2027-12-25')=>({src,ver,cond,basis,state:st,reviewed:rev,nextReview:next});
+ const R=(id,type,data)=>({id,type,createdAt:t,updatedAt:t,data:{security:'公开',...data}});
+ return[
+  /* --- 03 LSM 生命安全系统库（+8 项） --- */
+  R('sys_gds_tech','system',{name:'GDS 气体侦测五大传感器技术原理对照矩阵',category:'气体侦测（GMS / GDS）',site:'全厂通用',
+   arch:'电化学（EC） / 催化燃烧（Catalytic Bead） / 非分散红外（NDIR） / 化学纸带（Chemcassette） / 傅里叶红外（FTIR）五类核心原理分层布防。',
+   principle:'① 电化学（EC）：检测毒性气体（Cl₂/HF/HCl/NH₃/O₂/CO），检出限 ppm 级，T90 约 30–60 s，寿命 1–2 年；交叉干扰强（同族酸气/卤素互扰），干燥或结露均影响寿命。\n② 催化燃烧（LEL）：检测可燃气（H₂/CH₄/IPA），量程 0–100% LEL，T90 < 15–30 s；【致命弱点】必须有 O₂ ≥ 10% 才能工作（富 N₂ 环境中读数偏低甚至归零！），且遇含硅化合物（TEOS/HMDS/SiH₄ 硅油）、含硫/含磷/卤素气体会永久中毒失效！\n③ 红外（NDIR）：检测烃类/N₂O/SF₆/CO₂/C₄F₆，无需氧气即可在惰性环境中工作，绝不中毒，T90 < 30 s；【盲区】无法检测双原子对称分子（H₂、O₂、Cl₂、F₂、N₂ 均无红外吸收！）。\n④ 化学纸带（Chemcassette）：检测剧毒氢化物（AsH₃/PH₃/B₂H₆/GeH₄/SiH₄）与光气/Cl₂，检出限低至 ppb 级，光学比色抗干扰强，T90 约 30–45 s；需防采样管凝露堵滤芯与定期换纸带。\n⑤ 傅里叶红外（FTIR）：多组分同时定性定量分析（CF₄/C₄F₆/NF₃/SiF₄/HF/NH₃），抗交叉干扰最佳，适合多气种混用区与尾气穿透监测，但造价高且需干燥载气与定期光路校准。',
+   hardware:'现场变送器（Transmitter）、采样泵与 1/4" PFA 采样管（严禁超长折弯致延迟）、粉尘/防潮过滤器、中控 PLC 冗余机柜。',
+   levels:[{level:'Lo (Warning)',cond:'0.5× TLV 或 10% LEL',action:'中控室声光预警，ERC 携独立原理便携仪表到场复测核查',_prov:pv(['std_semi_s2'],'SEMI S2 / 厂规','全厂 GDS 监测点')},{level:'HiHi (Alarm)',cond:'1× TLV 或 25% LEL',action:'联锁切断特气柜 ESV / 启动排风与现场声光疏散警报',_prov:pv(['std_semi_s2'],'SEMI S2 / 厂规','全厂 GDS 联锁点')}],
+   falseAlarms:'1) PM 擦拭 IPA/丙酮触发催化燃烧或 PID；2) 硅烷/HMDS 毒化催化珠致失灵（危险假阴性！）；3) 纸带采样管进水或酸雾凝露误触发。',
+   judge:'先查传感器原理是否与该区介质匹配、是否处于 PM 吹扫/擦拭窗口，再用不同原理的便携仪表（如比色管或独立电化学/PID）交叉复测，绝不单凭单点读数贸然复位！',
+   maint:'每 3–6 个月标准气标定（Bump Test + Calibration），电化学每 1–2 年强制更换，催化珠接触含硅气体后必须立即零点/量程复测。',
+   tags:['五大传感器原理','催化珠硅中毒','IR盲区H2','纸带ppb']}),
+
+  R('sys_vesda_cr','system',{name:'高风速洁净室 VESDA 采样管压差设计与回风夹层布点',category:'极早期烟雾侦测（VESDA）',site:'A 厂洁净室 & Sub-Fab',
+   arch:'激光腔体主动吸气式探测（灵敏度 0.005–20% obs/m），覆盖高风速洁净室、回风夹层（Return Plenum）、高架地板下及电缆桥架上方。',
+   principle:'洁净室 FFU 垂直层流风速高达 0.3–0.5 m/s（每小时换气 300–600 次），微小暗火烟雾在天花板处瞬间被稀释吹走，普通点型烟感完全无法在早期动作！VESDA 通过计算好孔径梯度的 PVC/ABS 采样管主动抽气，在烟雾随回风进入高架地板下或回风竖井（Return Air Shaft）汇聚处提前 10–30 分钟捕获极微弱热解气溶胶。',
+   hardware:'VESDA-E VEP/VLP 主机、双级滤网、超声波流量传感器、分级钻孔采样管（末孔加端帽保持压差均衡）、激光探测腔。',
+   levels:[{level:'Alert',cond:'0.02–0.05% obs/m',action:'早期趋势观察，核查烟雾曲线斜率与作业票',_prov:pv(['std_nfpa318'],'NFPA 318','洁净室与回风夹层')},{level:'Action',cond:'0.10% obs/m',action:'ERC 立即携热成像仪（TIC）逆回风方向溯源排查暗火',_prov:pv(['std_nfpa318'],'NFPA 318','洁净室与回风夹层')},{level:'Fire-1',cond:'0.20% obs/m',action:'中控室声光确认火警，ERT 集结待命',_prov:pv(['std_nfpa318'],'NFPA 318','洁净室与回风夹层')},{level:'Fire-2',cond:'0.50%–1.0% obs/m',action:'延时确认后联动排烟阀、MAU/FFU 切风防回流与 AMHS 急停',_prov:pv(['std_nfpa318'],'NFPA 318','洁净室与回风夹层')}],
+   falseAlarms:'1) 回风夹层包商无票打磨/电焊灰尘；2) 加湿器水雾或液氮冷雾被误判为烟气；3) 采样管脱落或滤网堵塞引发 Airflow Fault（需防低流量漏报）。',
+   judge:'收到 Alert/Action 立即看主机烟雾趋势曲线（缓慢攀升=暗火/电缆过热；陡升陡降=粉尘/雾气瞬态），携带热成像仪（TIC）按回风上游逐排排查桥架、配电箱与机台背板。',
+   maint:'每季度校验传输时间（Transport Time，NFPA 318 要求通常 ≤ 60–120 s）与各支管压差流量；每半年更换空气过滤网并清洁激光腔。',
+   tags:['高风速稀释','回风夹层布点','传输时间','四级告警']}),
+
+  R('sys_coaxial_rfo','system',{name:'特气柜 / VMB / VMP 双层套管（Coaxial）负压抽气与 RFO 限流孔板',category:'本质安全工程防护',site:'特气房 / Sub-Fab / 洁净室管廊',
+   arch:'剧毒/自燃特气从钢瓶出口 → 限流孔板（RFO）→ 双层不锈钢同轴套管（Coaxial Tubing）→ 负压排风监测口的全链路物理隔离屏障。',
+   principle:'① RFO（Restrictive Flow Orifice，限流孔板）：装在钢瓶阀出口（通常孔径 0.006"–0.010"，约 0.15–0.25 mm），将高压钢瓶全破裂时的最大泄漏流量物理限制在排风与 Scrubber 可安全稀释的临界值以下！\n② 双层套管（Coaxial Tubing）：内管走特气（EP 级 316L 不锈钢全自动轨道焊），外管套管保持微负压抽气或充 N₂ 监控；一旦内管微漏，泄漏气体被完全限制在夹层内并被抽至末端 GDS 探头报警切气，绝不外泄至洁净室呼吸区。',
+   hardware:'RFO 孔板（查验钢瓶出厂证书）、双层套管、VMB（阀箱，一进多出）/ VMP（阀盘）、过流开关（EFS）、气动紧急切断阀（ESV，失电/失气自动关闭 Fail-Close）。',
+   levels:[{level:'负压低告警',cond:'气柜/VMB 排风差压 < 50 Pa',action:'禁止开柜与换瓶，厂务核查排风支管阀与风机',_prov:pv(['std_semi_s2'],'SEMI S2','特气柜与 VMB')},{level:'夹层 GDS HIHI',cond:'双套管夹层检出剧毒/可燃气',action:'毫秒级联锁关闭上游钢瓶气动主阀（ESV Fail-Close）',_prov:pv(['std_semi_s2'],'SEMI S2','双层套管监测点')}],
+   falseAlarms:'外管排风支管阀误关引发负压低报警；换瓶时误拆或漏装 RFO 会造成灾难性超大流量泄漏（绝不允许！）。',
+   judge:'现场核查 VMB/气柜排风差压表（Magnehelic Gauge，通常要求 ≥ 50–125 Pa 负压）与面风速（≥ 0.5–1.0 m/s），任何负压丧失必须立即限制开柜与切气。',
+   maint:'管路动火/改管后必须做氦质谱检漏（< 1×10⁻⁹ atm·cc/s）及保压衰减测试（Rate-of-Rise）。',
+   tags:['RFO限流孔板','双层套管','Fail-Close','本质安全']}),
+
+  R('sys_ups_edg','system',{name:'厂务 UPS 与应急柴油发电机（EDG）切换及 LSM 失电降级处置矩阵',category:'应急供电与生命安全保电',site:'全厂配电室 / 中控室 ERC',
+   arch:'双路市电（161kV/22.8kV）→ 在线式双变换 UPS（零毫秒切换，续航 15–30 分钟）→ 应急柴油发电机（EDG，10–30 秒内自启并网），分级保障生命安全系统（LSM）绝不失盲。',
+   principle:'全厂市电中断或电压骤降（Voltage Sag）时，所有生命安全系统（GDS、FAS、VESDA、EBS/PA 广播、门禁消防释放、应急照明、中控室 SCADA）必须挂接在最高优先级的 UPS+EDG 双重应急母线上；同时关键特气气动切断阀（ESV）与危化品气动阀设计为失电/失气自动关闭（Fail-Close），但关键排风风机与 Scrubber 需由 EDG 优先带载防尾气倒灌。',
+   hardware:'LSM 专用 UPS 电池组、ATS 自动转换开关、EDG 柴油机组（日用油箱储备 ≥ 24–72 h）、SCADA 电源状态监控点。',
+   levels:[{level:'市电晃电/失电',cond:'UPS 切电池、EDG 10–30 s 自启',action:'置顶核查排风负压、Scrubber、GDS 与电梯困人四大生命线',_prov:pv(['std_nfpa318'],'厂务应急规程','全厂配电与中控')},{level:'UPS 低电量 (<30%)',cond:'EDG 故障未并网且电池逼近耗尽',action:'强制停止全厂高危作业、执行特气总切源（ESD）与人工哨兵值守',_prov:pv(['std_nfpa318'],'厂务应急规程','LSM 失电降级红线')}],
+   falseAlarms:'单路市电晃电触发海量机台故障刷屏（Alarm Flood），极易淹没真实 GDS/排风跳脱报警！',
+   judge:'【LSM 失电降级处置矩阵】\n• 阶段 1（市电断、UPS/EDG 正常）：立即在 SCADA 筛选「排风风机 / Scrubber / GDS 通信状态」，派员复核关键排风变频器是否因晃电跳脱未自启。\n• 阶段 2（EDG 未启动、仅靠 UPS 支撑）：立刻通知全厂停止所有换瓶、断管、开腔 PM 与高危化学作业，ERC 全员携便携四合一/单一毒气仪进驻特气房与 CDS 人工值守。\n• 阶段 3（UPS 即将耗尽、LSM 局部失盲）：按红线强制执行特气房/CDS 远程总切源（ESD），并启动人员预防性撤离与对讲机人工哨兵戒备！',
+   maint:'每月 EDG 带载测试、每季度 UPS 电池内阻与放电巡检、每半年核对 LSM 关键负载清单防私接非关键设备。',
+   tags:['UPS/EDG','失电降级矩阵','AlarmFlood','Fail-Close']}),
+
+  R('il_hvac_smoke','interlock',{name:'洁净室 VESDA / 烟感触发 MAU / FFU 排烟防回流联锁',trigger:'sys_vesda',level:'VESDA Fire-2 或双回路感烟确认火警',area:'area_cr',site:'A 厂',
+   condition:'洁净室回风夹层或特定 Bay 达到 Fire-2 烟雾阈值且经中控室确认（或延时 60–120 s 未被人工中止）',
+   actions:'1) 自动切换对应防火分区 MAU 停止循环回风或转入 100% 全新风/机械排烟模式；2) 关闭受影响分区防火排烟风阀（FSD）防止浓烟经回风夹层串入相邻无火区；3) 联动打开屋顶排烟风机，保持疏散楼梯间正压送风；4) 同步触发 AMHS OHT 急停防高空掉盒。',
+   tags:['防烟气串区','MAU/FFU联锁','楼梯间正压']}),
+
+  R('il_euv_h2_cut','interlock',{name:'EUV 光源区 H₂ GDS HIHI 切气与 CO₂ 激光安全互锁',trigger:'sys_gds',level:'H₂ ≥ 25% LEL 或激光光路罩门开启',area:'area_euv_subfab',site:'A 厂',
+   condition:'EUV Sub-Fab 顶棚/气柜 H₂ 探头达 HIHI（25% LEL）或真空尾气稀释 N₂ 流量跌破安全下限',
+   actions:'1) 毫秒级触发光路 Beam Dump 闭锁 Class 4 CO₂ 驱动激光输出；2) 关闭上游 H₂ 气动主阀（ESV）并强制开启大流量 N₂ 惰化吹扫；3) 维持防爆排风全速运行；4) 现场声光蜂鸣并禁止非穿戴阻燃+SCBA 人员入内。',
+   tags:['EUV联锁','BeamDump','H2切气惰化']}),
+
+  R('il_ups_degrade','interlock',{name:'全厂失电 / 晃电期间 LSM 关键保电与 Fail-Safe 切气联锁',trigger:'sys_ups_edg',level:'双路市电中断且排风失压 / 仪用气失压',area:'area_subfab',site:'A 厂',
+   condition:'工艺排风主风机因电压骤降跳脱导致总管负压低于临界值持续 > 15–30 s，或仪用压缩空气（CDA）压力跌破气动阀保持下限',
+   actions:'1) 全厂特气柜（GC）与 VMB 气动切断阀（Fail-Close）自动关闭切断 SiH₄/AsH₃/PH₃/Cl₂/NH₃ 供气；2) 化学品供应系统（CCSS）停泵闭阀；3) 中控室弹出排风失压最高优先级告警（置顶防被机台告警淹没）。',
+   tags:['晃电保厂','排风低负压切气','Fail-Safe']}),
+
+  R('il_oht_emo','interlock',{name:'火警 / 地震触发 AMHS OHT 天车全区急停与防撞联锁',trigger:'sys_fas',level:'洁净室确认火警或地震仪 ≥ 设定 Gal 值',area:'area_cr',site:'A 厂',
+   condition:'洁净室 FAS 火灾确认信号或厂区强震仪触发二级以上地震信号',
+   actions:'1) 向 AMHS 主控发出全区安全减速急停指令（避免急刹甩出 FOUP）；2) 禁止所有天车在疏散主通道上方执行升降抓取动作；3) 震后须由工程部逐段巡检轨道错位与皮带状态后方可分段复归。',
+   tags:['AMHS急停','防掉盒','地震火警联动']}),
+
+  /* --- 04 紧急应变与 ICS 库（+9 项：5 套深度 SOP + 4 套中英双语标准广播模板） --- */
+  R('sop_euv_h2','scenario',{title:'EUV 氢气（H₂）泄漏与隐形火焰应急处置 SOP',eventType:'特气泄漏',sub:'EUV 光源与 Sub-Fab 高纯 H₂ 系统',
+   trigger:'EUV Sub-Fab 顶棚 H₂ GDS 达 Lo (10% LEL) / HiHi (25% LEL)，或 UV/IR 火焰探测报警、或现场闻异响热浪',
+   flow:'1. 确认激光安全状态（要求 EUV 工程部确认 Class 4 CO₂ 激光已 Beam Dump 闭锁，严禁激光运行中贸然开罩入内！）\n2. 远程核实 H₂ ESV 已关断且 N₂ 惰化吹扫已介入，维持防爆排风全速运行\n3. ERT 两人一组穿阻燃灭火服 + 正压 SCBA，携带【热成像仪（TIC）+ 防爆可燃气监测仪】从上风向低姿侦检（H₂ 极轻贴顶积聚，同时扫测顶棚与热源！）\n4. 若 TIC 发现隐形火炬：切勿扑灭火焰！立即确认切源状态，远距保护相邻设备待其自行燃尽\n5. 若未燃且浓度 > 25% LEL：立即撤至安全距离外，严禁操作任何非防爆开关/对讲机，持续强排风至全区复测 < 10% LEL 且查明漏点挂牌锁死后方可解除。',
+   checklist:[{role:'ERC',item:'核实 EUV 激光已闭锁（Beam Dump Safe）且 H₂ 气动主阀已关闭'},{role:'ERC',item:'确认 EUV Sub-Fab 防爆排风与 N₂ 稀释吹扫运行正常'},{role:'ERT',item:'穿戴阻燃防护 + 正压 SCBA，必须携带热成像仪（TIC）排查隐形火焰'},{role:'ERT',item:'监测顶棚高位 H₂ %LEL，超 25% LEL 严禁人员滞留与触碰电气开关'},{role:'IC',item:'未完全切源前严禁扑灭 H₂ 火炬，防止滞后爆燃'}],
+   chems:['chem_h2','chem_n2'],systems:['sys_gds','sys_fas','il_euv_h2_cut'],icsRoles:['ics_ic','ics_so','ics_ops'],skills:['sk_tic_ops','sk_scba_calc'],equips:['eq_tic_camera'],
+   restore:'全区顶棚与机柜内复测 H₂ = 0% LEL 持续 15 分钟、漏点完成 LOTO 隔离并经设备原厂/厂务共同签认后恢复非受影响区。',
+   tags:['EUV','H2隐形火焰','激光闭锁','TIC必备']}),
+
+  R('sop_drypump_fire','scenario',{title:'Sub-Fab 干泵着火与副产物粉尘爆燃应急处置 SOP',eventType:'火警',sub:'Sub-Fab 干泵 / Local Scrubber 尾气链路',
+   trigger:'Sub-Fab 干泵区 VESDA/烟感/温感报警、泵体冒白烟/明火、Scrubber 回火放炮或 PM 拆管清灰闪燃',
+   flow:'1. 立即确认对应上层机台制程已紧急停机（EMO），并远程关闭该机台所有自燃/剧毒特气（SiH₄/DCS/TMA/H₂/AsH₃）供给阀\n2. 严禁盲目停掉稀释 N₂ 与工艺排风（停风停氮会导致热管内残留硅烷瞬间超 LEL 爆炸！）\n3. 查明机台前驱体类型：【若含 TMA/TMGa/金属有机源，绝对禁止用水/泡沫/CO₂，必须使用 D 类特种干粉或干砂覆盖！】；普通硅烷/电缆外火在确认切源后可用 CO₂ 控周边火势\n4. ERT 佩戴正压 SCBA + 阻燃战斗服（防范 HCl/HF/As₂O₃ 剧毒燃烧烟尘），用热成像仪监测泵体与排气管热点温度直至完全降温\n5. 彻底排查相邻电缆桥架与回风竖井防止暗火复燃，废灰按危废防自燃密封处置。',
+   checklist:[{role:'ERC',item:'查清该干泵对应的上层机台号及所通特气/前驱体清单（是否含 TMA/SiH₄/AsH₃）'},{role:'ERC',item:'联动机台 EMO 并确认特气主阀关闭，保持排风与稀释 N₂ 运行'},{role:'ERT',item:'穿阻燃服 + SCBA 进场，携 TIC 监测泵体与排气弯头温度'},{role:'ERT',item:'确认灭火介质禁忌：含 TMA 严禁用水与 CO₂，仅用 D 类干粉/干砂'},{role:'SO',item:'监测现场 HCl/HF/CO 与烟雾浓度，防有毒粉尘吸入及暗火复燃'}],
+   chems:['chem_sih4','chem_dcs','chem_tma','chem_h2'],systems:['sys_vesda','sys_gds','sys_fas'],icsRoles:['ics_ic','ics_ops','ics_so'],skills:['sk_fire','sk_tic_ops'],equips:['eq_tic_camera'],
+   restore:'干泵断电冷却至室温、确认无残留自燃粉尘、尾气管路重新保压检漏且 VESDA/GDS 归零后方可复归。',
+   tags:['干泵着火','TMA禁水禁CO2','不断稀释N2','粉尘防复燃']}),
+
+  R('sop_chem_mix','scenario',{title:'化学槽 / 废液桶误混放热冒烟（如 IPA 误入 SPM / 酸碱混排）处置 SOP',eventType:'化学品泄漏',sub:'Wet Bench / Sub-Fab 废液暂存与管道混排',
+   trigger:'槽体或废液桶剧烈沸腾、大量刺鼻白烟/红棕色烟雾（NOx）喷涌、容器鼓胀发烫、LDS/GDS 连锁报警',
+   flow:'1. 【黄金 10 秒保命铁律】一旦发现容器鼓胀、剧烈冒泡发烫或喷出红棕/浓白烟，立即撤离并清空 15–30 m 范围，严禁强行拧紧桶盖（否则瞬间物理化学爆炸！）\n2. 立即远程切断相关化学槽加热电源与供液泵，维持最高档酸/有机排风，严禁向混酸/热 SPM 槽直接浇水！\n3. 查清误混的两种介质（如 IPA+H₂O₂/SPM 产剧烈放热爆沸与过氧化物爆炸；酸+碱产热喷溅；酸+次氯酸钠产剧毒 Cl₂；酸+硫化物产剧毒 H₂S）\n4. 佩戴正压 SCBA + 耐酸碱防化服，用热成像仪（TIC）远距监测槽体/桶壁温度变化曲线，待剧烈反应放热完全平稳降温至 < 40°C 后方可审慎处置\n5. 若已溢流：按主危害选用专用防化吸附棉（强氧化剂 H₂O₂/SPM 严禁用木屑/纸巾/普通有机棉！）围堵防流入错误废液管。',
+   checklist:[{role:'现场人员',item:'发现废液桶鼓胀发热立即撤离，严禁封盖拧紧或近距离俯身查看'},{role:'ERC',item:'立即切断机台加热电源与 CDS 供液，维持排风全速运行'},{role:'SO',item:'调用「化学品混存/混排禁忌矩阵」核实副产毒气（Cl₂/NOx/H₂S/HF）'},{role:'ERT',item:'穿对应等级防护服 + SCBA，用 TIC 远距监控降温趋势，绝不盲目浇水'},{role:'环保/厂务',item:'封堵雨水与错误废液地漏，反应彻底平稳后再分批安全转运'}],
+   chems:['chem_h2so4','chem_h2o2','chem_ipa','chem_nh4oh','chem_hf'],systems:['sys_lds','sys_gds','sys_vesda'],icsRoles:['ics_ic','ics_so','ics_ops'],skills:['sk_spill','sk_tic_ops'],equips:['eq_absorbent_kit','eq_tic_camera'],
+   restore:'反应物完全冷却稳定并安全移出、周边酸雾/VOC 复测合格、废液管路冲洗验证无残留风险后解除警戒。',
+   tags:['严禁封盖防爆','IPA误入SPM','TIC监控降温','禁有机棉擦氧化剂']}),
+
+  R('sop_power_dip','scenario',{title:'全厂电压骤降 / 停电与厂务 CDA / 冰水中断保厂应变 SOP',eventType:'厂务异常',sub:'晃电（Voltage Sag）/ 市电失电 / CDA 或 PCW 中断',
+   trigger:'全厂灯光闪烁、SCADA 瞬间涌入数百条机台/变频器告警（Alarm Flood）、CDA 压力骤降或排风变频器批量跳脱',
+   flow:'1. 【第 1 分钟防失盲】中控室立即过滤非生命安全机台告警，置顶核查四大生命线：① 全厂工艺排风（Acid/Scrubber/Solvent Exhaust）负压；② Local Scrubber 运行状态；③ GDS/VESDA/FAS 通信与 UPS 电量；④ 电梯是否困人\n2. 核实 EDG 应急柴油发电机是否在 30 秒内正常自启并网，如排风风机跳脱未自启立即通知厂务现场复位启动\n3. 【CDA 失压红线】仪用压缩空气（CDA）跌破临界值将导致全厂气动阀进入 Fail-Safe 关闭状态，但部分弹簧失效阀门可能卡在半开位，须派员重点巡检特气房、BSGS 与 CDS 关键总阀\n4. 【PCW/冰水中断红线】立即通知制程部门按清单紧急停掉高热负荷炉管、干泵与激光器，严防加热器干烧或泵体超温起火\n5. 若确认 15 分钟内无法恢复排风与照明，果断启动预防性局部或全厂有序撤离。',
+   checklist:[{role:'ERC',item:'屏蔽机台刷屏告警，优先核查四大生命线（排风负压、Scrubber、GDS/UPS、电梯困人）'},{role:'厂务',item:'确认 EDG 并网状态及排风变频器复位运行，监控 CDA 储罐压力下降斜率'},{role:'ERT',item:'携便携四合一与照明手电，兵分两路巡检特气房/CDS 及解救电梯被困人员'},{role:'制程/设备',item:'PCW 中断时优先切断高功率加热炉管、射频源与干泵防过热起火'},{role:'IC',item:'评估 UPS 剩余续航，超红线提前下达特气总切源与人员预防性撤离'}],
+   chems:['chem_sih4','chem_h2','chem_n2'],systems:['sys_ups_edg','il_ups_degrade','sys_scada'],icsRoles:['ics_ic','ics_ops','ics_log'],skills:['sk_gas_meter'],equips:[],
+   restore:'双路供电与 EDG 恢复正常、排风/CDA/PCW 压力稳定、逐区复测无积聚毒气/可燃气并解除电梯困人后有序复机。',
+   tags:['晃电保厂','四大生命线','防AlarmFlood','CDA/PCW中断']}),
+
+  R('sop_mustering_decon','scenario',{title:'大规模人员集结清点（Mustering）与二阶洗消（Decon）作业 SOP',eventType:'综合应急',sub:'全厂/分区疏散清点与危化品沾染洗消',
+   trigger:'确认二级以上特气/危化品泄漏或火警下达分区/全厂疏散指令，或有人员疑似沾染 HF/TMAH/强酸碱撤出热区',
+   flow:'1. 【动态选址】安全官（SO）与集结组确认实时风向，确保紧急集结点（Assembly Point）位于事故点绝对上风向 ≥ 100 m，若风向突变立即广播切换备用集结点\n2. 【精准清点】利用门禁刷卡统计（ACS Mustering Report）+ 各部门清点官（Floor Warden）纸质/移动端双核对，10 分钟内上报「实到 / 缺员 / 最后已知位置」\n3. 【严禁私自折返】疏散通道安排保安与引导员把守，绝对禁止任何员工折返取手机、工牌或晶圆！\n4. 【两级洗消（Decon）】在热区/暖区交界上风向搭设洗消走廊：① 紧急粗洗（Emergency Gross Decon，脱除污染外衣 + 15–30 分钟大量冲淋，HF 优先六氟灵+钙凝胶、TMAH 持续冲淋并监护呼吸）；② 技术洗消（Technical Decon，ERT 队员卸装前刷洗与围堰收集洗消废水防流入雨水井）\n5. 【医疗转运交接】向 120 急救车提供中英文 SDS 摘要、暴露物质浓度/时长及已施用特效急救药（如葡萄糖酸钙凝胶时间与剂量）。',
+   checklist:[{role:'SO',item:'核实实时风向，确认主集结点处于绝对上风向安全区'},{role:'清点组',item:'结合门禁（ACS）在场名单与部门清点官，10 分钟内汇总缺员名单'},{role:'洗消组',item:'在热/暖区交界上风向建立洗消通道并铺设洗消废水收集围堰'},{role:'救护组',item:'对 HF/TMAH 疑似沾染者立即启动特效急救并随车移交 SDS 摘要'},{role:'IC',item:'缺员未核实清零前，严禁撤离搜救待命小组（RIT）'}],
+   chems:['chem_hf','chem_tmah','chem_h2so4','chem_cl2'],systems:['sys_scada'],icsRoles:['ics_ic','ics_so','ics_ops','ics_log'],skills:['sk_med','sk_ppe_heat'],equips:['eq_absorbent_kit'],
+   restore:'全员清点 100% 吻合、伤员妥善转运、洗消废水交环保合规处置、事故区经复测合格后由 IC 广播解除疏散。',
+   tags:['集结清点','门禁比对','两级洗消','防二次污染']}),
+
+  R('notice_bi_fire_confirm','notice',{name:'中英双语广播：火警确认与局部撤离指令',kind:'厂区广播（PA）',eventType:'火警',targets:'受影响楼层/洁净区全体员工与驻厂包商',
+   content:'确认火警后用于快速有序引导局部楼层人员撤离至上风向集结点，强调禁乘电梯、防折返与服从引导。',
+   template:'【中文】各位同仁请注意，各位同仁请注意！[区域/楼层] 已确认发生火警异常，应急应变小组正在现场处置。请 [撤离区域] 全体人员立即停止作业，保持冷静，切勿搭乘电梯，沿就近安全疏散通道迅速撤离至 [集结点名称] 集合清点。其他区域人员请原地待命，随时留意后续广播。重复一遍……\n\n【English】Attention please, attention please! A confirmed fire alarm has occurred at [Area/Floor]. Our Emergency Response Team is currently responding on site. All personnel in [Evacuation Zone] please stop work immediately, remain calm, do NOT use elevators, and evacuate via the nearest emergency exit to [Assembly Point] for headcount. Personnel in other areas please stand by for further instructions. Repeating...'}),
+
+  R('notice_bi_false_clear','notice',{name:'中英双语广播：误报核实解除与恢复正常通报',kind:'厂区广播（PA）',eventType:'综合应急',targets:'全厂区人员',
+   content:'经 ERC 现场双仪器复测与设备核查确认为误报后发布，迅速安抚人员情绪并恢复生产秩序。',
+   template:'【中文】各位同仁请注意！稍早 [区域/楼层] 触发的 [火警/气体] 警报，经应急应变中心（ERC）现场多点复测与设备查核，已确认为系统误报，现场安全无虞。警报现已解除，请各位同仁安心返回岗位继续正常作业。感谢大家的配合！\n\n【English】Attention please! The earlier [Fire / Gas] alarm at [Area/Floor] has been verified by the Emergency Response Center through on-site multi-point inspection as a false alarm. The area is completely safe and the alarm has been cleared. Please resume normal operations. Thank you for your cooperation!'}),
+
+  R('notice_bi_evac_all','notice',{name:'中英双语广播：全厂区紧急疏散与集结清点指令',kind:'厂区广播（PA）',eventType:'特气泄漏',targets:'全厂区所有员工、访客及承揽商',
+   content:'发生二级以上剧毒特气泄漏、失控火情或强烈有感地震时发布全厂撤离指令，明确上风向路线。',
+   template:'【中文】紧急通知，全厂紧急疏散！厂区 [区域] 发生紧急异常，为确保全体人员安全，现启动全厂紧急疏散！请所有楼层人员立即放下手头工作，切勿折返取物，切勿使用电梯，遵循现场引导员指示，向上风向迅速撤离至 [主集结点名称]，并向各部门清点官报到！\n\n【English】EMERGENCY EVACUATION! An emergency situation has occurred at [Area]. For everyone’s safety, a full-site evacuation is now in effect! All personnel please leave the building immediately via the nearest emergency exit. Do NOT return for personal belongings and do NOT use elevators. Move upwind to [Assembly Point] and report to your department warden for headcount!'}),
+
+  R('notice_bi_resume','notice',{name:'中英双语广播：事故解除、复测合格与有序恢复作业通报',kind:'厂区广播（PA）',eventType:'综合应急',targets:'集结点全体人员与各部门主管',
+   content:'真实事件处置完毕、环境复测合格且经 IC 签认后发布，指导人员有序返岗并提示隔离区禁入。',
+   template:'【中文】各位同仁请注意！[区域] 异常事件已由应急应变小组彻底处置完毕，经环境气体与安全复测全部合格，总指挥官现宣布解除紧急疏散状态。除 [封锁隔离区] 仍维持警戒禁止进入外，其余区域请按部门引导有序返回厂区恢复作业。感谢大家的冷静配合！\n\n【English】Attention please! The incident at [Area] has been fully resolved by the Emergency Response Team, and all environmental safety checks have passed. The Incident Commander hereby announces the ALL CLEAR. Except for the cordoned-off area at [Restricted Zone], all personnel may return to the facility in an orderly manner under supervisor guidance. Thank you for your cooperation!'}),
+
+  /* --- 05 技能装备库（+6 项） --- */
+  R('sk_scba_calc','skill',{name:'SCBA 耗气量评估、55 bar 残压撤离红线与同伴互助供气实操',category:'呼吸防护与个人生存',
+   requirement:'所有 ERT 进场队员与安全官（SO）必须掌握基于气瓶容积、初始压力与劳动强度的精确时间推算，严守「55 bar 哨响即刻撤离」与「双人同进同出」铁律。',
+   steps:'1. 战前检查（30 秒内完成）：查气瓶压力 ≥ 270 bar（300 bar 瓶）、开瓶听哨声自检、闭瓶保压 1 分钟压降 ≤ 20 bar、戴面罩深吸气测负压气密。\n2. 精准算时：可用气量 = 气瓶容积(L) × (初始压力 - 55 bar 撤离残压)；例如 6.8 L × (280 - 55) = 1,530 L。轻度侦检（35–40 L/min）约 38 min；中度操作（50 L/min）约 30 min；重度破拆/抢救（65–80 L/min）仅 19–23 min！\n3. 撤离红线：入场前按最低压力队员设定「预计撤离时间（Turnaround Time）」；任一队员压力降至 100 bar 须向安全官报告，到达 55–60 bar 低压报警哨响时【整组必须无条件立即撤离】。\n4. 紧急互助：若同伴供气阀故障，迅速接通备用快速接头（Buddy Breather / RIC 接口）共享气源并同步直线撤出。',
+   mistakes:'高估剩余时间（按静止 30 L/min 算却干着 75 L/min 的重活）、忽略进场前紧张喘息导致的初期高耗气、单人脱队或哨响后贪恋收尾。',
+   safety:'在热区绝对禁止摘下面罩通话或擦汗；胡须/眼镜腿会破坏面罩密封导致剧毒气体内漏，须使用专用面罩内配镜架。',
+   standards:['std_osha_psm'],tags:['55bar撤离红线','耗气量计算','双人同进同出','气密测试']}),
+
+  R('sk_ppe_heat','skill',{name:'A/B/C/D 级防护服选型、气密测试与高温热应激轮换制度',category:'化学防护与队员健康管理',
+   requirement:'安全官（SO）与医疗救护组须严格把控防护等级升级/降级逻辑，并在穿戴 A/B 级全封闭防化服时强制执行生命体征监测与热应激（Heat Stress）轮换。',
+   steps:'1. 选型口诀：未知浓度/剧毒经皮/自燃高危气密防蒸汽（AsH₃/PH₃/HF 酸雾/Cl₂/F₂/BCl₃）→ A 级全封闭气密服 + SCBA；已知浓度需高呼吸防护但无致命皮肤气态渗透（低氧/CO/一般酸碱液喷溅）→ B 级连体防化服 + SCBA；已知低浓度且 O₂ ≥ 19.5%、明确滤毒罐适用 → C 级；无化学危害 → D 级。\n2. A 级服战前气密检查：检查拉链咬合、视窗透明度、排气阀完好及手套环密封，必要时配防冻/防割外手套。\n3. 高温热应激轮换：穿戴全封闭 A/B 级服在 > 25°C 环境下，单次连续作业严禁超过 20–30 分钟（与 SCBA 单瓶时间匹配）；每次出热区后必须测心率（> 110 bpm 或口腔体温 > 38°C 禁止再次入场！）并强制补充电解质水与降温休息 ≥ 15–20 分钟。',
+   mistakes:'在缺氧或 CO/H₂/SiH₄ 现场误穿 C 级滤毒罐（致命错误！）、忽视 NMP/DMSO/HF 穿透普通丁腈手套、让同一组队员连换两瓶气不休整引发热射病昏厥。',
+   safety:'任何不明物质或气味源在未定性前，一律按「宁高勿低」原则默认佩戴正压 SCBA。',
+   standards:['std_osha_psm'],tags:['ABCD分级','热应激轮换','心率红线110','宁高勿低']}),
+
+  R('sk_gas_meter','skill',{name:'便携四合一 / PID / 比色管（Dräger Tube）检测盲区与校正因子（CF）实操',category:'现场侦检与仪器判读',
+   requirement:'侦检人员必须深刻理解每种便携仪表的检测上限、交叉干扰与致命盲区，避免「仪器显示 0 却中毒/爆燃」的假阴性陷阱。',
+   steps:'1. 四合一气体仪（O₂ / LEL / CO / H₂S）三大盲区：① 催化燃烧 LEL 传感器在缺氧区（O₂ < 10%，如氮气吹扫腔体/密闭阀箱）读数会严重偏低甚至归零；② 接触 TEOS/HMDS/硅油蒸气后传感器中毒失灵；③ 无法检测 HF/HCl/NH₃/Cl₂/AsH₃ 等半导体核心毒气！\n2. PID（光离子化检测仪，10.6 eV 灯）：对 VOC（IPA/PGMEA/丙酮/NMP）及部分磷烷/砷烷灵敏，但无法检测电离能 > 10.6 eV 的气体（如 CH₄、CO、H₂、HF、HCl、N₂、O₂）；实测浓度 = 仪表读数 × 目标物校正因子（CF，例如 IPA CF≈6.0，直接看异丁烯读数会低估 6 倍！）。\n3. 比色管（Dräger / Gastec Tube）：适合单一毒气（HF/HCl/NH₃/Cl₂/AsH₃/PH₃）快速半定量确证，抽气前必查管身效期与抽气次数（n），并用泵气密性测试确保无漏气。',
+   mistakes:'拿普通四合一进特气房查 Cl₂/HF 泄漏并报告「无异常」、用 PID 测 IPA 未乘校正因子 CF 导致严重低估爆炸与毒性风险、进场前未在洁净区做新鲜空气调零（Zeroing）。',
+   safety:'所有便携仪表进入易燃易爆区（H₂/IPA/SiH₄）前必须确认具本安防爆认证（Ex ia / Class I Div 1），严禁在热区更换电池或插拔探头！',
+   standards:['std_semi_s2'],tags:['四合一盲区','PID校正因子CF','比色管确证','本安防爆']}),
+
+  R('sk_tic_ops','skill',{name:'消防热成像仪（TIC）查暗火、危化品液位与伴热带过热实操',category:'侦检搜救与暗火排查',
+   requirement:'熟练运用红外热成像仪穿透浓烟搜救、识别 H₂ 隐形火焰、定位洁净室电缆暗火与槽体/储罐异常温升。',
+   steps:'1. 三大半导体高频实战用途：① 排查 H₂/IPA 隐形火焰（白光不可见但热像仪清晰呈现高温羽流）；② VESDA 早期告警时快速扫描回风夹层电缆桥架、配电母线槽、干泵排气弯头及 TEOS/BCl₃ 伴热带（Heat Tape）过热热点；③ 废液桶误混放热或储罐受热时，远距离读取罐体表面温度趋势与液位分界线（液体与气相热容不同呈现清晰水平线）。\n2. 判读防错（发射率陷阱）：高抛光不锈钢机台外壳、洁净室玻璃门与镜面会像镜子一样反射人体或灯光热量，切勿将反射热影误判为内部着火！须变换角度多方位观察并结合局部温度标尺（白热/铁红模式）核实。',
+   mistakes:'被不锈钢管路热反射欺骗、忽略低灵敏度/高量程切换导致细节丢失、隔着玻璃门试图穿透测温（红外线无法穿透普通玻璃！）。',
+   safety:'热成像仪绝不能替代正压 SCBA 与气体侦检仪，且严禁在防爆等级不符的 0 区高浓度可燃气内使用非防爆型号。',
+   equips:['eq_tic_camera'],tags:['TIC热成像','发射率陷阱','查H2隐形火','查伴热带过热']}),
+
+  R('eq_absorbent_kit','equip',{name:'特种化学品吸附棉与防爆堵漏工具箱',category:'泄漏围堵与洗消装备',model:'分区色标化围堵箱（黄/粉-危化酸碱、灰-通用、白-疏水吸油、HF 专用无硅吸附中和包）',vendor:'3M / Brady / Ansell 等工业级',
+   spec:'含耐酸碱聚丙烯（PP）吸附枕/围堤、HF 专用无硅中和吸附剂、防爆无火花铜铍合金工具、化学防渗围堰、pH 试纸与耐酸碱危废密封桶。',
+   scope:'适用于 200 L 以下液体化学品（HF/H₂SO₄/HCl/NH₄OH/TMAH/IPA/NMP/Slurry）初期泄漏的围堵、导流与防入地漏处置。',
+   limits:'【四大吸附红线禁忌】① HF 绝对禁止使用含硅砂土、硅藻土、蛭石或玻璃纤维棉（反应生成剧毒 SiF₄！）；② 31% H₂O₂ / SPM / 浓硝酸强氧化剂绝对禁止使用木屑、纸巾或普通纤维素吸油棉（易自燃爆炸！）；③ 浓硫酸严禁直接泼水或大量干粉剧烈中和；④ 金属有机发火源 TMA 严禁沾水，须用干砂或 D 类干粉。',
+   compat:'聚丙烯（PP）化学吸附棉兼容绝大多数酸碱与溶剂；强氧化剂须确认产品标注「惰性耐强氧化」。',
+   selection:'按泄漏介质属性（HF / 强氧化剂 / 一般酸碱 / 有机溶剂 / 碱性 Slurry）对应取用，并优先保护周边雨水井与错误废液地漏。',
+   ops:'先筑围堤封堵地漏（防污染扩大）→ 再由外向内铺设吸附棉 → 饱和吸附棉用防爆铲装入双层耐化密封桶并贴明介质与日期标签。',
+   checks:'每月点检围堵箱铅封、吸附棉数量、防爆工具完整性及 pH 试纸/HF 专用中和剂效期。',
+   tags:['HF禁硅砂','氧化剂禁有机棉','封堵地漏','色标管理']}),
+
+  R('eq_tic_camera','equip',{name:'防爆型消防红外热成像仪（TIC）',category:'侦检与暗火排查装备',model:'FLIR K 系列 / MSA Evolution / Bullard 防爆消防热成像仪',vendor:'FLIR / MSA / Bullard',
+   spec:'分辨率 ≥ 320×240，测温范围 -20°C 至 +650°C（双量程自动切换），防爆等级 Ex ib / NFPA 1801 认证，IP67 防水防尘，续航 ≥ 4 小时。',
+   scope:'洁净室 VESDA 暗火溯源、H₂ 隐形火焰探测、Sub-Fab 干泵/伴热带过热排查、误混化学槽温度监控及浓烟搜救。',
+   limits:'红外线无法穿透玻璃、有机玻璃（亚克力机台视窗）及水幕；高光洁度不锈钢表面存在强烈热反射伪影。',
+   ops:'开机等待自检 10 秒 → 选择对应场景模式（查暗火用高灵敏白热/铁红模式，火场用标准 NFPA 消防模式）→ 多角度核验消除金属反光误判。',
+   checks:'每班交接检查主机与备用电池电量（≥ 80%）、红外锗镜头洁净度（仅用专用镜头布轻拭）及按键灵敏度。',
+   tags:['防爆TIC','暗火定位','穿透浓烟','不可穿玻璃']}),
+
+  /* --- 06 工作实务库（+6 项） --- */
+  R('prac_five_permits','practice',{title:'五大高危作业（动火/高空/受限空间/带电/断管）ERC 旁站核查清单',category:'高危作业许可与旁站监督',
+   content:'半导体厂承揽商事故占历史工安事故 70% 以上。ERC 对五大高危作业必须执行「无票禁入、前置隔离核验、现场气体连续监测、完工清场留守」闭环管控。',
+   checklist:[
+    {role:'动火作业',item:'核查 11 m（35 ft）内无 IPA/溶剂/纸箱/FM 4910 易燃风管；下夹层下方设防火毯接火花；备妥灭火器与专人看火（Fire Watch）；完工后强制留守复查 ≥ 30–60 分钟并用 TIC 扫测无暗火！'},
+    {role:'受限空间',item:'执行「先通风、再检测、后作业」：实测 O₂ 19.5%–23.5%、LEL < 10%、有毒气 < TLV；外部必须设专职监护人且严禁兼职；备妥三脚架/救援绳与正压 SCBA 待命，绝不盲目入内施救！'},
+    {role:'断管 Line Break',item:'核验双阀隔离/盲板与上锁挂牌（LOTO）；确认已完成 ≥ 30 次 N₂ 吹扫并泄压排空；打开第一颗法兰螺栓须从远离身体侧（背风向）缓松防残液喷溅；穿戴对应全套 PPE！'},
+    {role:'带电作业',item:'非必要严禁带电作业！必须带电测试时核查 NFPA 70E 电弧闪光 PPE 等级、绝缘手套/绝缘垫效期、双人监护与绝缘救援钩在位！'},
+    {role:'高空作业',item:'≥ 1.8 m（或 2 m 依厂规）必须佩戴全身式双钩安全带（高挂低用）；洁净室 OHT 轨道与天花板格栅作业必须先 LOTO 停天车并设下方禁行警戒！'}
+   ],
+   experience:'最常见的致命违规是「动火看火员玩手机提前撤离」与「断管认为管内已空仅戴普通眼镜拆法兰」。ERC 巡检发现任何红线违规有权立即签发停工令（Stop Work Authority）。',
+   tags:['五大高危作业','看火留守60分','先通风再检测','断管背身缓松']}),
+
+  R('prac_ror_leak','practice',{title:'特气换瓶保压检漏（Rate-of-Rise / 氦检）标准确认流程',category:'特气安全与日常稽核',
+   content:'换瓶接头（CGA / DISS 垫片）是特气房发生泄漏与自燃火球的第一大高发点。必须严格按「吹扫 → 真空衰减（Rate-of-Rise）→ 压力保压 → 氦检/便携侦检」四步走，杜绝垫片偏心或残气外泄。',
+   checklist:[
+    {role:'换瓶前',item:'核对新瓶标签、气体名称、CGA/DISS 接头型号与 RFO 孔板规格；确认气柜排风负压正常、UV/IR 与 GDS 均未 Bypass'},
+    {role:'吹扫置换',item:'旧瓶关阀后执行自动或程序化 ≥ 30 次 Cycle Pump Purge（抽真空+高纯 N₂ 充放），确保猪尾管残气浓度低于检出限'},
+    {role:'垫片安装',item:'每次拆装必须更换全新一次性金属垫片（Ni/SS），严禁重复使用旧垫片；使用扭力扳手按规定力矩紧固'},
+    {role:'保压与 RoR',item:'先用高纯 N₂ 充压至工作压力保压 5–10 分钟（压降 = 0），再抽真空做 Rate-of-Rise 衰减测试（如 5 分钟内升压 < 设定 Torr/Pa 红线）'},
+    {role:'开瓶复测',item:'穿戴对应 PPE，点动微开钢瓶阀（Crack Open）后迅速关闭，观察压力表稳压并用便携仪表复测接头无漏后方可全开投入运行'}
+   ],
+   experience:'严禁跳过 Cycle Purge 次数或凭手感目测拧紧接头；TMA、SiH₄、AsH₃ 换瓶必须双人复核且现场备妥对应灭火与急救装备（TMA 旁必配 D 类干粉！）。',
+   tags:['换瓶四步法','Rate-of-Rise','一次性垫片','点动开瓶']}),
+
+  R('prac_bypass_gov','practice',{title:'安全系统 Bypass 屏蔽分级审批、补偿措施与超时升级红线',category:'LSM 屏蔽治理实务',
+   content:'安全系统（GDS / FAS / VESDA / LDS / Interlock）临时屏蔽若失控，等同于让全厂「蒙眼裸奔」。必须建立严格的分级审批、时长红线与补偿措施清单，并登记在「09 屏蔽与异常追踪台账」。',
+   checklist:[
+    {role:'1 级（≤ 4 小时）',item:'单点传感器标定/换探头：需由 ERC 值班主管审批，现场须有等效便携仪表连续监测或专人旁站'},
+    {role:'2 级（4–24 小时）',item:'区域回路或单台设备联锁屏蔽：需由 EHS 经理 + 厂务/设备经理双签，必须书面落实人工巡检（每 1–2 小时记录一次）与临时隔离措施'},
+    {role:'3 级（> 24 小时 / 跨日）',item:'严禁默认延续！必须升级至厂长/EHS 总监每日签核复评，原则上须停止该区域所有动火、换瓶与高危化学 PM 作业'},
+    {role:'复归闭环',item:'作业结束恢复屏蔽后，必须由 ERC 与维保方共同确认中控室无隐藏故障、读数正常回传且测试联锁链路正常方可销项'}
+   ],
+   experience:'严禁在无补偿措施下同时屏蔽同一区域的两重防护（例如同时 Bypass VESDA 与自动喷淋，或同时 Bypass 气柜 GDS 与排风低负压联锁）。',
+   tags:['Bypass分级审批','防双重失盲','超时升级红线','复归测试']}),
+
+  R('prac_ttx_blind','practice',{title:'桌面推演（TTX）与无脚本盲演设计及 AAR 复盘评分标准',category:'应急演练与能力建设',
+   content:'避免「照本宣科演戏式演练」，通过高拟真桌面推演（Tabletop Exercise）与夜间无脚本盲演（Unannounced Blind Drill）真实暴露指挥、通信、装备与联锁短板。',
+   checklist:[
+    {role:'脚本注入（Injects）',item:'预设 3–4 个突发变量（如：风向突变、主干道封堵、1 名队员 SCBA 报低压、EDG 延迟启动），检验 IC 与 SO 动态调整能力'},
+    {role:'量化计时指标',item:'记录 T+0 接警 → 2 min 内初判切源 → 5 min 内 ERT 着装集结 → 8 min 内入场侦检 → 10 min 内全员清点上报五大关键时间桩'},
+    {role:'安全控制官（Controller）',item:'盲演必须设专职演练安全官佩戴醒目背心，明确口令「REAL EMERGENCY（真实紧急暂停）」以防假戏真做或演练中发生真实伤害'},
+    {role:'AAR 闭环',item:'演练后 48 小时内完成热复盘（Hotwash）与 AAR 报告，将发现项直接推送至「04 SOP 修订草稿」并追踪整改至销项'}
+   ],
+   experience:'把演练放在凌晨 2:00 夜班或节假日，才能测出真实最少人力配置下的应急韧性；复盘坚持「对事不对人（No-Blame Culture）」才能挖出真实卡点。',
+   tags:['无脚本盲演','五大时间桩','突发Injects','AAR闭环']}),
+
+  R('drill_blind_sih4','drill',{title:'夜间无脚本盲演：Sub-Fab 特气房 SiH₄ 换瓶接头着火与联动处置演练',kind:'无脚本盲演（夜班）',date:'2026-11-18',scenario:'sop_fire',
+   script:'模拟凌晨 02:15 夜班期间，Sub-Fab 1 号特气房 SiH₄ 气柜在维护后突发接头微漏自燃，触发气柜 UV/IR 火焰探头及排风管 GDS HIHI 报警；演练中途注入变量「1 名虚拟操作员吸入烟雾倒地」及「风向偏南逼近东侧门岗」。',
+   eval:'总响应时间：接警到远程核实 ESV 切气 1 分 40 秒（优）；ERT 6 人着装携 TIC 到场 5 分 20 秒（良）；ICS 指挥站建立与三区划定 6 分 50 秒（优）；伤员转移与全员清点 9 分 45 秒（达标）。',
+   findings:[
+    {finding:'夜班首波 ERT 到达特气房外时，因未提前确认该气柜是否已完成远程切源，险些直接拿 CO₂ 灭火器冲进火炬区',suggest:'在 04 火警与特气 SOP 首页加粗前置红线：「SiH₄/H₂ 火炬未切源严禁灭火」，并在气柜外门贴设切源状态指示灯核查步骤'},
+    {finding:'备用热成像仪（TIC）在交接班柜内电量仅剩 22%，演练 8 分钟后低电告警',suggest:'将 TIC 电量 ≥ 80% 强制纳入每日值班交接装备点检必填项'}
+   ],
+   improves:['sop_fire','sop_euv_h2'],tags:['夜班盲演','硅烷火炬','TIC电量短板']}),
+
+  R('prac_shift_audit','practice',{title:'ERC 交接班高风险点位巡检与 LSM 异常闭环追踪实务',category:'日常值班与交接管理',
+   content:'规范每日早/晚交接班 15 分钟标准化流程，确保未恢复 Bypass、高危施工票、装备完好率与特气/化学品高危点位状态零遗漏传递。',
+   checklist:[
+    {role:'中控室屏检',item:'逐一核对 SCADA / GDS / FAS / VESDA / LDS 故障（Fault）、隔离（Disable/Bypass）及屏蔽台账超期红牌项'},
+    {role:'高危施工交接',item:'清点当班尚未收票的动火、受限空间、断管与带电作业，核实看火留守结束时间'},
+    {role:'抢险装备点检',item:'抽查 SCBA 气瓶压力（≥ 270 bar）、便携四合一/PID 电量与标定效期、TIC 电量（≥ 80%）、HF 葡萄糖酸钙凝胶效期及 D 类灭火器压力表'},
+    {role:'重点区域巡检',item:'实走特气房（核查气柜负压差压表）、CDS 供酸间（核查地沟干爽与洗眼冲淋水压）、消防泵房（稳压压力与控制柜处于 AUTO 自动档）'}
+   ],
+   experience:'消防泵控制柜被维保人员切到「手动（Manual）」忘记切回「自动（Auto）」是工业消防最经典的致命隐患，每班必查！',
+   tags:['交接班标准化','消防泵Auto必查','装备点检','零遗漏传递']}),
+
+  /* --- 07 法规标准库（+6 项） --- */
+  R('std_nfpa70e','standard',{code:'NFPA 70E',name:'工作场所电气安全与电弧闪光防护标准（Standard for Electrical Safety in the Workplace）',system:'NFPA',org:'美国国家消防协会（NFPA）',ver:'2024 Edition',status:'现行',effective:'2023-09-01',
+   scope:'适用于半导体厂配电室、UPS/EDG 机房、光刻/注入/射频高压机台带电测试与停电挂牌（LOTO）电气安全管理。',
+   summary:'确立「消除带电作业优先」原则；严格定义电击防护边界（有限接近/受限接近边界）与电弧闪光边界（Arc Flash Boundary，入射能量 1.2 cal/cm²）；规定 1–4 级电弧闪光 PPE（分别对应 4 / 8 / 25 / 40 cal/cm² 阻燃防电弧服）及停电后「检验验电器 → 验电 → 复验验电器（Live-Dead-Live）」强制流程。',
+   tags:['电气安全','电弧闪光PPE','Live-Dead-Live','LOTO']}),
+
+  R('std_fm77','standard',{code:'FM Global DS 7-7',name:'半导体制造设施防损标准（Semiconductor Fabrication Facilities）',system:'FM Global',org:'FM Global 保险工程',ver:'2024 Revision',status:'现行',effective:'2024-01-01',
+   scope:'全球顶级晶圆厂（含台积电/三星/英特尔等）保险核保与防损核心圣经，严于一般建筑消防规范。',
+   summary:'强制要求洁净室湿法台（Wet Bench）采用 FM 4910 认证低烟低燃材质（如阻燃 PVC-C/PVDF/PFA）并内置自动二氧化碳/细水雾灭火；规范排风风管内部自动喷淋保护（FM 4922 风管标准）；明确 Sub-Fab 电缆桥架防火封堵、极早期吸气探测（VESDA）及大宗特气与化学品储存防火分区隔离间距。',
+   tags:['FM4910材质','FM4922风管','湿法台内置灭火','晶圆厂防损圣经']}),
+
+  R('std_semi_s6','standard',{code:'SEMI S6 / S8 / S14 / S23',name:'半导体制造设备排风、人因、火灾风险与能耗安全标准簇',system:'SEMI',org:'国际半导体产业协会（SEMI）',ver:'现行合集',status:'现行',effective:'2022-01-01',
+   scope:'与 SEMI S2 配套构成晶圆厂新机台进厂（Buy-off / EHS Sign-off）强制评估体系。',
+   summary:'• SEMI S6：规定机台排风罩捕集效率测试（SF₆ 示踪气体法要求泄露率 < 1% 或职业接触限值 1/100）；\n• SEMI S8：机台人因工程（搬运重量、操作高度、急停按钮可达性）；\n• SEMI S14：机台火灾风险评估指南（识别加热器干烧、有机溶剂雾化、塑料燃烧蔓延）；\n• SEMI S23：半导体设备能耗与厂务介质节约指南。',
+   tags:['SEMI安全簇','S6示踪排风','S14火灾评估','机台Buy-off']}),
+
+  R('std_osha_psm','standard',{code:'OSHA 29 CFR 1910.119 & 1910.120',name:'高危化学品工艺安全管理（PSM）与危险废物/应急响应标准（HAZWOPER）',system:'OSHA',org:'美国职业安全健康管理局（OSHA）',ver:'现行联邦法规',status:'现行',effective:'1992-05-26',
+   scope:'适用于储存超过临界量（TQ）剧毒/易燃特气（如 Cl₂ 1,500 lb、AsH₃ 100 lb、PH₃ 100 lb、无水 HF 1,000 lb、NH₃ 10,000 lb）的晶圆厂及所有 ERT 应急队员资质训练。',
+   summary:'• 1910.119 (PSM) 14 大要素：工艺安全信息（PSI）、工艺危害分析（PHA/HAZOP）、变更管理（MOC）、机械完整性（MI）、启动前安全审查（PSSR）及应急预案；\n• 1910.120(q) (HAZWOPER) 应急人员五级培训：Awareness（认知级）→ Operations（操作防护级）→ Technician（24 h 堵漏处置技术员级，FAB ERT 核心）→ Specialist（专家级）→ On-Scene Incident Commander（现场指挥官 IC 级），每年必须复训！',
+   tags:['PSM14要素','HAZWOPER五级','MOC变更管理','ERT年审复训']}),
+
+  R('cl_nfpa318_exhaust','clause',{standard:'std_nfpa318',no:'Chapter 7 & 11（风管阻燃与湿法台防火）',
+   excerpt:'洁净室处理易燃/腐蚀性蒸气的非金属排风管道必须符合 FM 4922 阻燃低烟标准或加装管内自动喷淋；采用可燃液体或塑料槽体的加热湿法台（Wet Bench）必须配置经认证的腔内自动灭火系统、液位联锁、双重超温切断及 FM 4910 阻燃槽体材料。',
+   interpret:'洁净室单台塑料湿法台一旦干烧起火，会产生极具腐蚀性的氯化氢/氟化氢黑烟，几分钟内即可污染价值数十亿美元的光刻机光学镜片！因此 ERC 日常巡检必须紧盯湿法台 CO₂ 钢瓶压力、切换阀处于 AUTO 档、液位传感器严禁被生产人员短接。',
+   keywords:'NFPA 318, FM 4910, FM 4922, 湿法台, 排风喷淋, 干烧'}),
+
+  R('cl_nfpa70e_arc','clause',{standard:'std_nfpa70e',no:'Article 120 & 130（停电验证与电弧闪光 PPE 分级）',
+   excerpt:'建立电气安全工作状态必须执行「断电 → 上锁挂牌 → 检验验电器（测已知有电源）→ 验电（测目标回路无电）→ 复验验电器（再测已知有电源）」；在无法断电且位于电弧闪光边界（1.2 cal/cm²）内作业时，必须按计算入射能量穿戴对应 1–4 级阻燃防电弧服与面屏。',
+   interpret:'FAB 中高压配电柜、UPS 母线与离子注入/EUV 激光电源柜短路电弧温度可达 19,000°C！ERC 与厂务处理电气火警或触电救援时，未确认完全断电且泄放电容残压前，严禁徒手触碰伤员或向高压柜喷水。',
+   keywords:'NFPA 70E, Live-Dead-Live, 电弧闪光, 1.2 cal/cm², 电容残压'}),
+
+  R('cl_osha_hazwoper','clause',{standard:'std_osha_psm',no:'29 CFR 1910.120(q)(6)（HAZWOPER 五级应急资质与年度复训）',excerpt:'参与危险化学品泄漏堵漏与热区处置的企业 ERT 队员必须完成至少 24 小时 Technician（技术员级）实操培训并具备 SCBA、A/B 级防化服与便携侦检仪实操能力；现场总指挥（IC）须额外完成指挥架构与风险评估培训；所有级别每年必须完成年度复训（Annual Refresher）以维持资质有效。',interpret:'晶圆厂 ERT 不仅要会戴 SCBA，更须通过年度实战复训保持肌肉记忆；未取得 Technician 级资质或年度复训逾期人员严禁进入危化品热区执行堵漏作业。',keywords:'HAZWOPER, 1910.120, Technician, 24小时培训, 年度复训, ERT资质'}),
+
+  /* --- 08 事故案例库（+6 起深度脱敏 FAB 典型案例，全链路打通 04 SOP 修订建议） --- */
+  R('case_drypump_dust','case',{title:'Sub-Fab 干泵排气口硅烷沉积粉尘清灰爆燃事故（脱敏）',date:'2025-07-14',location:'某 12 吋晶圆厂 Sub-Fab CVD 干泵区',caseType:'火警',level:'二级事件',loss:'1 名承揽商维保人员面部与双手二级烧伤；周边 2 台干泵熏黑停机 36 小时',source:'行业安全通报脱敏改写',
+   areas:['area_subfab'],chems:['chem_sih4','chem_dcs','chem_h2'],processes:['proc_cvd'],equipments:['eq_drypump'],systems:['sys_vesda','sys_gds'],
+   timeline:[
+    {time:'14:10',event:'PECVD 机台因排气背压升高安排 PM 拆管清理干泵出口弯头白色沉积物'},
+    {time:'14:22',event:'维保人员仅做 5 次 N₂ 吹扫即拆开法兰，未佩戴阻燃服与全面罩，直接使用金属刮刀猛力刮除管壁厚层粉尘'},
+    {time:'14:25',event:'刮擦火花引燃未完全氧化的富氢无定形硅（a-Si:H）沉积粉尘，管口瞬间喷出约 1.5 m 亮白火球致人员烧伤'},
+    {time:'14:26',event:'VESDA Fire-1 报警，ERC 1 分钟内到场确认上层机台已切气，使用干砂与 CO₂ 扑灭周边被引燃的塑料护套并送医'}
+   ],
+   narrative:'CVD 硅烷制程排气冷管段长期沉积富含未反应 Si-H 键的非晶硅粉末，遇空气湿度与机械摩擦极易自燃爆燃。因赶工缩减吹扫次数且违规使用金属工具干刮酿成爆燃。',
+   direct:'吹扫钝化不足且使用易产生火花的金属工具干刮富氢硅烷沉积粉尘。',
+   root:'1) 缺漏「干泵拆管 ≥ 30 次 N₂ Cycle Purge + 缓慢充空气钝化」硬性检查点；2) 承揽商未按规佩戴阻燃头套/护面罩与防爆无火花铜铍工具；3) 伴热带故障导致局部冷点加速粉尘沉积未及时修复。',
+   response:'ERC 迅速核实未涉及上游特气持续泄漏，果断控火并完成伤员烧伤冷疗转运，未引发洁净室烟雾污染。',
+   gaps:'PM 作业票审批流未将「干泵排气口硅烷粉尘清灰」列为特级燃爆高危项进行 ERC 旁站确认。',
+   improve:'1. 修订《Sub-Fab 干泵着火与 PM 清灰 SOP》，强制规定硅烷/DCS 管路拆洗须执行 ≥ 30 次 N₂ 吹扫并慢速通气钝化；2. 严禁使用普通钢制刮刀干刮，须用防爆无火花工具并全员穿戴阻燃防护服与面屏；3. 将伴热带温度异常纳入干泵预防性维护（PM）红线。',
+   improves:['sop_drypump_fire','sop_fire'],tags:['富氢硅粉爆燃','干泵清灰','无火花工具','吹扫不足']}),
+
+  R('case_ipa_spm','case',{title:'湿法台 IPA 异丙醇误倒入热 SPM（硫酸+双氧水）槽剧烈喷溅事故（脱敏）',date:'2025-09-03',location:'某晶圆厂洁净室 Wet Clean 区',caseType:'化学品泄漏',level:'二级事件',loss:'机台腔体熏损、1 名作业员手臂轻微酸灼伤、所在 Bay 疏散 2 小时',source:'行业事故通报脱敏整理',
+   areas:['area_cr'],chems:['chem_ipa','chem_h2so4','chem_h2o2'],processes:['proc_wet'],equipments:['eq_wetbench'],systems:['sys_lds','sys_vesda'],
+   timeline:[
+    {time:'10:05',event:'湿法台工程师做手工槽补液测试，随手拿起工作台旁未贴标准标签的透明量杯（内为上班遗留约 300 mL IPA）误作去离子水倒入 120°C 热 SPM 槽'},
+    {time:'10:05:05',event:'IPA 与高温强氧化性硫酸+双氧水瞬间发生剧烈氧化放热反应，槽内酸液剧烈沸腾喷溅出白色浓雾并伴爆裂声，溅及作业员前臂'},
+    {time:'10:06',event:'槽体 LDS 与区域 VESDA 动作，作业员立即冲向 5 m 外紧急冲淋器持续冲洗，ERC 同步切断机台加热并广播局部撤离'},
+    {time:'10:18',event:'ERT 穿 B 级防酸服 + SCBA 携 TIC 确认槽体温度由 138°C 缓降至 65°C，使用耐酸聚丙烯吸附棉完成围堵收容'}
+   ],
+   narrative:'热 SPM（浓硫酸 + 31% H₂O₂，又称 Piranha 食人鱼洗液）是半导体厂氧化性最强的混合液，与任何微量有机溶剂（IPA/丙酮/光刻胶）接触都会瞬间剧烈放热沸腾，甚至生成爆炸性有机过氧化物（如丙酮过氧化物 TATP 类似物）。',
+   direct:'无标签透明容器混放导致将 IPA 误作 DIW 倒入高温 SPM 槽。',
+   root:'1) 洁净室违规使用无色标、无标签分装容器且未落实「有机溶剂与强氧化酸物理分区隔离」；2) 缺乏双人核对与防错加液接头设计；3) 新进人员对 SPM 遇有机物爆炸性放热机理培训深度不足。',
+   response:'紧急冲淋器就在 5 m 内且水压正常，作业员 10 秒内即冲淋大幅减轻灼伤；ERT 全程未盲目向热酸槽浇水，用 TIC 监控降温后安全收容。',
+   gaps:'机台区手工作业缺少物理防错与分装容器清场稽核。',
+   improve:'1. 在全厂 Wet Clean 与实验室强制推行「溶剂/酸/碱三色防错容器」并严禁任何无标签分装液留置台面；2. 将《化学品混存/混排禁忌矩阵》张贴于各湿法间与废液暂存区；3. 修订《化学槽误混放热 SOP》，强化 TIC 远距降温监测与禁水直冲红线。',
+   improves:['sop_chem_mix','sop_chem'],tags:['IPA误入SPM','食人鱼洗液','无标签分装','紧急冲淋']}),
+
+  R('case_plenum_cable','case',{title:'洁净室回风夹层电缆桥架暗火与 VESDA 极早期预警成功处置案例（脱敏）',date:'2025-11-22',location:'某晶圆厂 2F 洁净室东侧回风夹层（Return Plenum）',caseType:'火警',level:'一级事件（成功遏制）',loss:'仅烧毁 1.2 m 电缆护套，零人员伤亡、零晶圆报废、未触发全厂疏散',source:'厂内正面复盘案例脱敏',
+   areas:['area_cr'],chems:[],processes:['proc_litho'],equipments:[],systems:['sys_vesda','sys_fas','fac_cleanroom_hvac'],
+   timeline:[
+    {time:'03:41',event:'回风夹层 VESDA-07 触发 Alert（0.03% obs/m），中控室观察曲线呈持续缓慢线性攀升（排除瞬态粉尘误报！）'},
+    {time:'03:44',event:'值班 ERC 2 人携防爆热成像仪（TIC）与 CO₂ 灭火器进入回风夹层，按回风上游方向逐段扫描桥架'},
+    {time:'03:48',event:'TIC 在 B-14 柱上方电缆桥架锁定一处 185°C 异常热点并伴极微弱焦糊味（此时现场肉眼几乎无可见明火与浓烟，普通点型烟感尚未动作！）'},
+    {time:'03:50',event:'联动厂务立即切断该条动力分支断路器，使用 CO₂ 局部降温熄灭阴燃绝缘层，全程未触发 Fire-2 停风联锁，成功保住价值数亿元洁净室产线'}
+   ],
+   narrative:'本案是 VESDA 极早期吸气探测与热成像仪（TIC）协同作战的教科书式正面典范：在阴燃阶段提前 20 分钟精准掐灭暗火，避免演变为毁灭性洁净室烟雾灾难。',
+   direct:'电缆中间压接端子松动氧化导致长期过热碳化阴燃。',
+   root:'1) 桥架内强弱电混敷且隐蔽接点未纳入年度红外热成像预防性巡检；2) 幸亏 VESDA 采样管压差均衡且维护良好，以及 ERC 对 Alert 曲线高度警觉未草率消音。',
+   response:'中控室未将夜间 Alert 误作误报直接消音，而是 3 分钟内携 TIC 登高溯源，果断断电熄灭，堪称满分响应。',
+   gaps:'回风夹层部分高架区照明不足、爬梯定位标识不够醒目，寻点耗时约 4 分钟可进一步缩短。',
+   improve:'1. 在全厂回风夹层增设荧光柱号定位牌，缩短 TIC 寻点时间至 2 分钟内；2. 固化「VESDA Alert 线性爬升曲线必带 TIC 现场复核、严禁盲目消音」铁律入 04 火警 SOP；3. 将所有电缆桥架隐蔽接头纳入季度红外测温点检。',
+   improves:['sop_fire'],tags:['VESDA立功','TIC查暗火','正面典范','严禁盲目消音']}),
+
+  R('case_n2_confined','case',{title:'氮气吹扫后受限空间盲目探身入腔急性缺氧窒息险情（脱敏）',date:'2026-01-19',location:'某晶圆厂 Sub-Fab 大型真空工艺腔体检修间',caseType:'缺氧窒息',level:'二级险兆（Near Miss）',loss:'1 名作业员短暂昏迷经抢救苏醒无后遗症；停工整顿 3 天',source:'行业工安警示脱敏',
+   areas:['area_subfab'],chems:['chem_n2'],processes:['proc_diff','proc_cvd'],equipments:['eq_furnace'],systems:['sys_gds'],
+   timeline:[
+    {time:'16:05',event:'设备 PM 完成腔体 N₂ 吹扫并打开顶部检修人孔盖，作业员以为开盖 5 分钟空气已自然流通，未挂受限空间票且未测 O₂'},
+    {time:'16:12',event:'作业员为捡拾掉入腔底的垫片，未戴 SCBA 探身将头部伸入腔体内部，仅呼吸 2 口即瞬间失去意识向前倾倒卡在人孔边缘'},
+    {time:'16:13',event:'旁站同事险些直接探身拉人，及时反应按响就近急停与求助铃，随后戴上走廊应急逃生呼吸器将其拖出并呼叫 ERC'},
+    {time:'16:16',event:'ERC 赶到立即给予高流量吸氧，事后便携仪表伸入腔底测得 O₂ 仅 6.8%！'}
+   ],
+   narrative:'氮气无色无味，在封闭腔体或深坑内靠自然对流几乎无法快速置换！O₂ 低于 10% 时人体无任何憋气预警（驱动呼吸的是 CO₂ 升高而非缺氧），吸两口气即瞬间昏厥！',
+   direct:'氮气吹扫后未做强制机械通风与氧浓度实测，违规将头部探入受限空间。',
+   root:'1) 普遍存在「仅伸头进去拿个东西不算进入受限空间」的致命误区（OSHA 定义：只要头部越过平面即构成受限空间进入！）；2) 未强制要求 PM 人员标配个人佩戴式单气体 O₂ 报警仪；3) 腔体 N₂ 吹扫阀未物理隔离盲断存在微漏。',
+   response:'旁站同事克制了「无防护盲目冲入」的本能，避免演变为两人双亡悲剧，ERC 吸氧处置及时。',
+   gaps:'机台 PM 拆腔作业与受限空间许可之间存在管理灰色地带。',
+   improve:'1. 在 04 缺氧 SOP 与 06 受限空间清单中加粗红线：「头部越过腔口即算入内！必须先强制抽风、再实测 O₂ ≥ 19.5%」；2. 为所有 Sub-Fab 炉管/腔体 PM 人员标配个人便携 O₂ 报警仪；3. N₂ 吹扫管在人员作业前必须物理断开快插接头（Air Gap）。',
+   improves:['sop_o2'],tags:['探头入腔即入内','O2仅6.8%','无预警昏迷','避免连锁施救伤亡']}),
+
+  R('case_litho_odor','case',{title:'黄光区微漏异味经回风多点扩散溯源与防误疏散复盘（脱敏）',date:'2026-03-08',location:'某晶圆厂 3F 黄光微影区（Litho Bay 3–5）',caseType:'异味异常',level:'一级事件',loss:'3 个相邻 Bay 短暂暂停进片 45 分钟，无人员中毒，成功避免全厂盲目大疏散',source:'厂内演练与实案复盘脱敏',
+   areas:['area_cr'],chems:['chem_pgmea','chem_ipa','chem_nh3'],processes:['proc_litho'],equipments:['eq_track'],systems:['sys_gds','fac_cleanroom_hvac'],
+   timeline:[
+    {time:'09:18',event:'Bay 4 员工报告闻到类似「指甲油/酯类」刺鼻异味，2 分钟后 Bay 3 与 Bay 5 陆续也有员工报告同类异味，现场情绪开始紧张'},
+    {time:'09:21',event:'中控室核查所有剧毒特气（AsH₃/PH₃/Cl₂/HF/F₂）GDS 读数全为 0，初步排除剧毒特气泄漏；ERC 立即携 PID 与比色管分组进场溯源'},
+    {time:'09:26',event:'监测发现三个 Bay 空气中 VOC 仅 1.5–3 ppm（远低于 PGMEA TLV 50 ppm），但 Bay 4 下方 Sub-Fab 一台废光刻胶暂存桶呼吸阀松脱且排风支管阀误半关，导致 PGMEA 蒸气被洁净室循环回风抽吸扩散至三个 Bay'},
+    {time:'09:33',event:'拧紧废液桶盖、全开排风支管阀并加大 MAU 新风换气比例，12 分钟后异味彻底消散，广播向全区透明通报原因安抚人心'}
+   ],
+   narrative:'洁净室高比例循环回风会像「扩音器」一样把极其微弱的溶剂异味（人类对 PGMEA/HMDS/氨的嗅觉阈值极低，往往 < 1 ppm 就能闻到）放大并迅速传遍多个 Bay，若指挥官未核查真实浓度就贸然全厂疏散，反而易在撤离中发生踩踏与巨额停产损失。',
+   direct:'Sub-Fab 废光刻胶收集桶盖未旋紧叠加排风支管开度不足，微漏溶剂蒸气被回风夹层卷吸扩散。',
+   root:'1) 废液换桶后缺少排风压差与密封盖点检；2) 缺乏「先核实剧毒 GDS 为零 + PID 定量读数 + 顺回风风路反推溯源」的标准化异味处置节奏。',
+   response:'ERC 冷静利用 PID 排除剧毒高浓度风险，顺着回风竖井精准定位 Sub-Fab 源头，15 分钟内平息恐慌。',
+   gaps:'初期各 Bay 员工不知真相时信息真空长达 6 分钟，易滋生谣言。',
+   improve:'1. 在 04 异味 SOP 中明确「5 分钟内发布安抚性初报广播（说明剧毒监测正常、正在溯源）」机制；2. 绘制洁净室各 Bay 回风循环分区对照图挂置于中控室；3. 将 Sub-Fab 废液桶密封与支管排风开度纳入日常巡检。',
+   improves:['sop_odor'],tags:['回风放大异味','嗅觉阈值低','PID定量溯源','透明广播安抚']}),
+
+  R('case_vmb_gasket','case',{title:'VMB 气动阀垫片偏心微漏触发 GDS 二级切气联锁复盘（脱敏）',date:'2026-05-11',location:'某晶圆厂 Sub-Fab Etch VMB-12 阀箱',caseType:'特气泄漏',level:'一级事件',loss:'4 台蚀刻机联锁停机报废部分在制品，零人员暴露、零外泄至洁净室',source:'厂务与 ERC 联合复盘脱敏',
+   areas:['area_subfab'],chems:['chem_cl2','chem_bcl3'],processes:['proc_etch'],equipments:['eq_etcher'],systems:['sys_gds','sys_coaxial_rfo','il_gds_gc'],
+   timeline:[
+    {time:'21:08',event:'VMB-12 排风出口 Cl₂ 电化学探头由 0 跳升至 0.6 ppm（Lo）并在 18 秒内飙升至 1.8 ppm（HiHi）'},
+    {time:'21:08:20',event:'GDS HiHi 自动触发上游特气房 Cl₂ 气柜 ESV 紧急关断，4 台下游蚀刻机收到 Interlock 信号安全停机'},
+    {time:'21:12',event:'ERT 穿 B 级防护 + SCBA 携便携 Cl₂/HCl 侦检仪确认 VMB 外部呼吸区 0 ppm（负压箱体成功兜住全部泄漏！）'},
+    {time:'21:35',event:'经 N₂ 彻底吹扫后开箱检漏，发现日班刚更换的一颗支路 VCR 垫片安装偏心压痕不均导致微漏'}
+   ],
+   narrative:'本案完整验证了「负压箱体 + 高灵敏 GDS + Fail-Close 紧急切断阀」三道工程防线的威力：虽然发生活体 Cl₂ 泄漏，但被完全锁死在 VMB 负压箱体内未伤及一人。',
+   direct:'VCR 金属垫片安装时偏心压偏，且日班换件后仅做了 1 分钟简易保压未做标准 Rate-of-Rise 真空衰减与氦检。',
+   root:'1) 换件赶产跳过标准保压衰减与氦质谱检漏程序；2) VMB 联锁正常动作避免了灾情，但部分产线主管初期误以为探头误报曾试图催促 ERC 强行复位（被 ERC 严词拒绝！）。',
+   response:'ERC 坚守「未查明原因与双仪器复测归零前绝不强行复位切气联锁」的底线，避免了二次大量毒气外泄。',
+   gaps:'需进一步强化「换件保压检漏（RoR）签核」与「严禁产线施压要求违规复位」的制度刚性。',
+   improve:'1. 在 06 换瓶/换件保压流程中强制留存 Rate-of-Rise 曲线截图供 QA/EHS 抽查；2. 在 04 特气泄漏 SOP 中明确「联锁切气后仅 IC 与安全官有权在确认源头修复后授权复归」；3. 将本案纳入新进 ERC 抗压决策培训案例。',
+   improves:['sop_gas'],tags:['VCR垫片偏心','三道防线立功','拒绝违规复位','RoR检漏']})
+ ];
+}
+
+/* ===== V7.0 Core Integration: Seed Merge, Cmd+K, Chemical Incompatibility Matrix, O2 Depletion Calc, Live SCBA Timers, Print Polish ===== */
+
+function seedPackV7(){return[...seedPackV7Part1(),...seedPackV7Part2()];}
+const v6SeedRecords=seedRecords;
+seedRecords=function(){
+ const map=new Map();
+ for(const r of v6SeedRecords())map.set(r.id,r);
+ for(const r of seedPackV7())map.set(r.id,r);
+ enrichV6ChemsV7(map);
+ return[...map.values()];
+};
+
+/* --- 注册 09 专业工具箱 V7 新增工具：化学品混存/混排禁忌矩阵 --- */
+TOOLS.incompat='混存/混排禁忌矩阵';
+(function(){
+ const m09=MODULES.find(m=>m.id==='09');
+ if(m09&&!m09.tabs.includes('t:incompat')){
+  const idx=m09.tabs.indexOf('t:ppe');
+  m09.tabs.splice(idx>=0?idx+1:m09.tabs.length-1,0,'t:incompat');
+ }
+})();
+
+/* ============================================================================
+   1. 化学品混存 / 混排禁忌矩阵速查器 (t:incompat)
+   ============================================================================ */
+const INCOMPAT_CHEMS=[
+ {id:'hf',name:'HF (氢氟酸)',cat:'强酸/含氟',rec:'chem_hf'},
+ {id:'h2so4',name:'H₂SO₄ / SPM (浓硫酸)',cat:'强酸/氧化',rec:'chem_h2so4'},
+ {id:'ipa',name:'IPA (异丙醇/有机溶剂)',cat:'易燃溶剂',rec:'chem_ipa'},
+ {id:'nh4oh',name:'NH₄OH (氨水)',cat:'强碱',rec:'chem_nh4oh'},
+ {id:'h2o2',name:'H₂O₂ (31% 双氧水)',cat:'强氧化剂',rec:'chem_h2o2'},
+ {id:'tma',name:'TMA (三甲基铝)',cat:'自燃禁水',rec:'chem_tma'},
+ {id:'sih4',name:'SiH₄ (硅烷)',cat:'自燃特气',rec:'chem_sih4'},
+ {id:'cl2',name:'Cl₂ (氯气)',cat:'剧毒氧化',rec:'chem_cl2'},
+ {id:'nh3',name:'NH₃ (无水氨气)',cat:'碱性毒气',rec:'chem_nh3'},
+ {id:'tmah',name:'NaOH / TMAH (强碱显影)',cat:'强碱/神经毒',rec:'chem_tmah'},
+ {id:'hno3',name:'HNO₃ (浓硝酸)',cat:'强氧化酸',rec:''},
+ {id:'hcl',name:'HCl (氯化氢/盐酸)',cat:'强酸',rec:'chem_hcl'},
+ {id:'wf6',name:'WF₆ (六氟化钨)',cat:'腐蚀禁水',rec:'chem_wf6'},
+ {id:'teos',name:'TEOS (硅酸乙酯)',cat:'可燃源液',rec:'chem_teos'}
+];
+
+const INCOMPAT_RULES={
+ 'h2so4|ipa':['fatal','剧烈氧化放热沸腾与过氧化物爆炸风险','高热酸雾、SO₂、丙酮/有机过氧化物喷溅','立即停加热与撤离，严禁封盖与用水直冲！使用 TIC 远距监控降温后再用耐酸聚丙烯棉围堵。'],
+ 'h2o2|ipa':['fatal','强氧化剂与易燃溶剂剧烈放热，可形成爆炸性有机过氧化物并自燃爆桶','O₂ 暴涨超压、火焰、过氧化物爆炸','绝不拧紧废液桶盖！清空 15–30 m，严禁用木屑/普通棉擦拭，待反应平稳后按高危氧化废液处置。'],
+ 'h2so4|h2o2':['caution','制程 SPM 配方需严格控温控比；若混入微量有机物或金属杂质会瞬间剧烈放热沸腾','高热硫酸雾、大量 O₂ 气泡','保持槽体强排风与温控联锁，绝对禁止任何 IPA/光刻胶/抹布掉入 SPM 槽！'],
+ 'hf|nh4oh':['toxic','强酸与浓氨水剧烈中和放热并挥发大量刺激性酸氨白烟','NH₄F 白烟、HF 与 NH₃ 有毒蒸气','严禁排入同一地沟！维持双路分流排风，人员穿防酸碱服 + SCBA 处置。'],
+ 'hf|tmah':['fatal','剧烈酸碱放热喷溅，且同时叠加 HF 低血钙致死与 TMAH 神经呼吸麻痹双重经皮剧毒！','大量热气溶胶（HF + TMAH 双重致命经皮渗透）','最高等级 A/B 级防化服 + SCBA！一旦沾染立即 10 秒内大流量冲淋并同步备好葡萄糖酸钙凝胶与呼吸急救！'],
+ 'hf|h2so4':['caution','同属强酸可共存于部分蚀刻工艺，但浓硫酸强吸水放热会驱出剧毒气态 HF 酸雾','高浓度气态 HF 剧毒酸雾','须独立分管排放（HF 必须进专用含氟废水系统除氟，严禁混入一般酸废液）！'],
+ 'hf|wf6':['caution','WF₆ 遇水本身即水解产 HF；同属含氟腐蚀体系','HF 酸雾、氟化物烟尘','保持绝对干燥无水环境，按 HF 最高防护标准与专用含氟尾气/废液处理。'],
+ 'h2so4|nh4oh':['fatal','浓硫酸与氨水剧烈放热沸腾爆溅，瞬间产生大量窒息性酸氨浓白烟','SO₃/硫酸雾、NH₃、(NH₄)₂SO₄ 盐垢','严禁酸碱混排！切断供液，远离热区，待降温后分别用对应吸附棉处置。'],
+ 'h2so4|tmah':['fatal','浓硫酸与强碱 TMAH 剧烈中和放热飞溅，大幅加速 TMAH 经皮神经剧毒吸收','热酸碱飞溅气溶胶、TMAH 雾滴','严禁混排！溅及皮肤立即冲淋 ≥ 30 分钟并紧急送医监护呼吸功能。'],
+ 'h2so4|nh3':['fatal','剧烈中和放热反应并生成大量硫酸铵盐垢堵管与高温飞溅','大量 NH₃/SO₃ 白烟与堵塞结垢','严禁在排风或废液系统共用管段！'],
+ 'h2so4|hcl':['toxic','浓硫酸强脱水作用会将盐酸中的 HCl 瞬间剧烈驱出形成窒息性高浓度 HCl 气体云！','大量氯化氢（HCl）剧毒腐蚀性气体','禁止混存混排；开启酸排风全速抽排并佩戴 SCBA。'],
+ 'h2o2|nh4oh':['caution','制程 SC-1 清洗液，但受热（> 80°C）或微量重金属污染会剧烈催化分解产氧超压爆槽！','大量 O₂、NH₃ 热蒸气与碱雾','严格控制槽温与槽体泄压排风，严禁将 SC-1 废液密闭装桶封死！'],
+ 'h2o2|tmah':['toxic','强氧化剂与碱性有机铵反应放热并加速 H₂O₂ 分解产氧超压','O₂ 鼓胀超压、胺类刺激蒸气','独立分流排放，废液桶必须配呼吸泄压阀且禁止混装。'],
+ 'h2o2|hno3':['caution','同为强氧化体系，但高浓度混存遇任何有机物/金属即剧烈放热产剧毒红棕色 NOx 烟雾','NO₂ 剧毒红棕烟、O₂','远离一切有机溶剂与还原剂，独立防泄漏托盘存放。'],
+ 'hno3|ipa':['fatal','浓硝酸与异丙醇剧烈氧化放热反应，可迅速引发起火爆炸并释放大量剧毒红棕色 NO₂ 气体！','剧毒 NO₂ 红棕烟、CO、爆炸火焰','立即全区撤离！严禁拧紧容器盖，佩戴 SCBA 并用 TIC 远距监控降温。'],
+ 'hno3|hcl':['fatal','混和形成强腐蚀「王水（Aqua Regia）」，持续剧烈分解释放剧毒氯气（Cl₂）与氯化亚硝酰（NOCl），密闭容器必爆！','Cl₂ 剧毒黄绿气、NOCl、NOx 红棕烟','绝不可在废液桶中混排硝酸与盐酸！已混排鼓胀立即撤离 30 m 并启动强排风。'],
+ 'hno3|nh4oh':['fatal','剧烈中和放热生成硝酸铵（受热具爆炸性）并释放大量有毒氮氧化物与氨雾','NH₄NO₃、NOx、NH₃','严格酸碱隔离，禁止共用管路与地沟。'],
+ 'hno3|tmah':['fatal','强氧化强酸与强碱神经毒剧烈放热喷溅，同时产 NOx 毒烟与 TMAH 飞溅','NO₂ 红棕烟、TMAH 气溶胶','立即撤离并穿 A/B 级防化服 + SCBA 处置，伤员按 TMAH 紧急冲淋监护。'],
+ 'cl2|nh3':['fatal','极剧烈放热反应，可瞬间生成极易爆炸的三氯化氮（NCl₃）及浓密氯化铵白烟！','爆炸性 NCl₃、HCl、NH₄Cl 浓白烟','特气房与排风管必须严格分路隔离（严禁氯气与氨气进入同一未处理支管），远程切气并按绿页疏散！'],
+ 'cl2|sih4':['fatal','剧烈爆炸性自燃反应！硅烷与氯气接触瞬间发生爆炸并生成剧毒腐蚀性 SiCl₄ 与 HCl 浓烟','爆炸冲击波、HCl/SiCl₄ 浓白酸雾','绝对物理分区隔离气柜与尾气链路！发生泄漏立即远程 ESD 双切气并全区撤离。'],
+ 'cl2|ipa':['fatal','强氧化性氯气与易燃有机溶剂剧烈放热着火爆炸并生成氯化有机物与 HCl 毒气','火焰爆炸、HCl、光气类似物','严禁在氯气房存放任何 IPA 擦拭瓶或有机溶剂！'],
+ 'cl2|tma':['fatal','自燃有机金属与强氧化氯气接触发生剧烈爆炸！','剧烈爆燃、AlCl₃/HCl 毒烟','严禁靠近或共用任何排风支路，仅可用 D 类干粉控 TMA 余火并远程切 Cl₂。'],
+ 'cl2|nh4oh':['fatal','生成剧毒氯胺（NH₂Cl/NHCl₂）及爆炸性三氯化氮（NCl₃）！','剧毒氯胺气体、爆炸性 NCl₃','严禁任何含氯气体/次氯酸钠接触氨水！全员佩戴 SCBA 撤离热区。'],
+ 'cl2|tmah':['toxic','强氧化氯气与有机胺碱剧烈放热反应并产氯化胺有毒刺激物','放热喷溅、有毒氯化胺烟雾','严格分室隔离存放与排放。'],
+ 'sih4|h2o2':['fatal','自燃硅烷与强氧化剂接触瞬间剧烈爆燃！','爆燃火球、SiO₂ 浓烟','严格特气与湿法氧化剂分区隔离。'],
+ 'sih4|hno3':['fatal','自燃硅烷遇强氧化硝酸剧烈爆炸！','爆燃、NOx 毒烟','严格物理隔离，禁止共区存放。'],
+ 'sih4|wf6':['fatal','剧烈放热氧化还原反应（制程仅在低压腔内受控反应，腔外混合瞬间爆燃产剧毒 HF！）','爆燃火焰、大量剧毒 HF 酸雾','严禁在腔外、VMB 或同一干泵前级未稀释混合！'],
+ 'nh3|hcl':['toxic','瞬间剧烈反应生成大量白色氯化铵（NH₄Cl）结晶盐垢，极易瞬间堵死排气管/Local Scrubber 造成剧毒背压倒灌！','浓密 NH₄Cl 白烟、放热、管道完全堵塞','严禁将 NH₃ 与 HCl/DCS 接入同一未加热低温支管！堵管清理须防残压酸氨喷出。'],
+ 'nh3|wf6':['toxic','剧烈放热并生成氟化铵/氮化钨固体盐垢堵管与腐蚀性烟雾','NH₄F 盐垢、HF/NH₃ 烟雾','独立尾气支路处理，避免低温冷段混合。'],
+ 'nh3|hno3':['fatal','剧烈反应生成易爆硝酸铵盐垢与大量热烟','NH₄NO₃ 结晶、NOx','严格隔离特气与硝酸区。'],
+ 'tma|hf':['fatal','自燃禁水 TMA 遇含水氢氟酸瞬间发生剧烈水反应爆炸并喷溅剧毒 HF 与高温氧化铝火球！','爆炸火球、CH₄ 爆燃、HF 剧毒酸雾','【绝对禁水红线】立即远程切源并撤离，仅可用 D 类特种干粉或干砂覆盖灭火！'],
+ 'tma|h2so4':['fatal','TMA 遇硫酸瞬间剧烈爆炸燃烧！','爆炸火球、SO₃/硫酸飞溅','绝对物理隔离！严禁用水或 CO₂，仅用 D 类金属干粉！'],
+ 'tma|h2o2':['fatal','自燃有机金属遇强氧化剂双氧水瞬间毁灭性爆炸！','爆炸火焰、剧烈放热','严格隔离，绝不可共室存放或共管排放！'],
+ 'tma|nh4oh':['fatal','TMA 遇氨水中的水分瞬间剧烈爆炸燃烧并释放大量甲烷与氨气！','爆炸火球、CH₄、NH₃','绝对禁水！仅用 D 类干粉/干砂处置。'],
+ 'tma|ipa':['fatal','TMA 与醇类（IPA 含羟基 -OH）发生极其剧烈的放热反应释放大量甲烷（CH₄）并立即起火爆炸！','CH₄ 爆燃火焰、IPA 溶剂大火','严禁使用 IPA 擦拭 TMA 接头或共区存放！仅用 D 类干粉灭火。'],
+ 'tma|tmah':['fatal','TMA 遇含水 TMAH 强碱溶液瞬间爆炸燃烧并雾化神经剧毒 TMAH！','爆炸火球 + TMAH 剧毒气溶胶','绝对物理隔离，严禁任何含水介质接近 TMA 源柜！'],
+ 'tma|hno3':['fatal','自燃 TMA 遇强氧化硝酸瞬间剧烈爆炸！','爆炸火球、NOx 毒烟','严格隔离，仅用 D 类干粉控火。'],
+ 'tma|hcl':['fatal','TMA 遇盐酸/HCl 剧烈爆炸并产大量甲烷与 HCl 毒烟！','爆燃、CH₄、HCl 浓烟','绝对隔离，严禁含水灭火剂。'],
+ 'tma|wf6':['fatal','强烈放热氧化还原反应，腔外混合即剧烈爆燃产 HF！','爆燃火焰、HF 剧毒烟雾','严禁腔外混合，独立尾气处理。'],
+ 'wf6|nh4oh':['fatal','WF₆ 遇水剧烈水解产 HF 再与氨水剧烈放热沸腾喷溅！','大量 HF/NH₃ 毒烟、氧化钨沉淀','绝对隔离禁水！'],
+ 'wf6|tmah':['fatal','WF₆ 遇含水 TMAH 剧烈水解放热产 HF 与神经毒雾！','HF + TMAH 双重剧毒飞溅','绝对隔离！'],
+ 'wf6|ipa':['toxic','WF₆ 与醇类剧烈反应放热生成剧毒 HF 气体并可引燃 IPA 蒸气！','HF 酸雾、易燃蒸气','严禁使用 IPA 清洁 WF₆ 管路或接头！'],
+ 'teos|h2o2':['fatal','可燃有机硅源遇强氧化剂双氧水易放热起火并生成 SiO₂ 堵塞凝胶！','火灾、SiO₂ 胶体堵塞','严禁混排至同一废液管！'],
+ 'teos|hno3':['fatal','浓硝酸与可燃 TEOS 剧烈氧化放热起火并产红棕色 NOx 毒烟！','火焰、NO₂ 毒烟','严格隔离氧化剂与可燃硅源。'],
+ 'teos|cl2':['toxic','氧化氯化放热反应产 HCl 与硅氧烷烟雾，且含硅蒸气会毒化催化燃烧探头','HCl 酸雾、放热','隔离存放与分流排风。'],
+ 'teos|hf':['toxic','反应水解生成乙醇（易燃）与剧毒四氟化硅（SiF₄）气体及硅酸凝胶！','SiF₄ 毒气、乙醇易燃蒸气','严禁混排至含氟废液管！'],
+ 'hcl|tmah':['toxic','强酸与强碱 TMAH 剧烈中和放热飞溅，加速 TMAH 经皮吸收！','热酸碱雾滴、TMAH 飞溅','严禁酸碱混排，沾染立即按 TMAH 冲淋送医。'],
+ 'hcl|nh4oh':['toxic','剧烈中和放热并生成大量浓密氯化铵白烟','NH₄Cl 白烟、HCl/NH₃ 刺激雾','严禁酸碱混排！'],
+ 'ipa|nh4oh':['caution','一般不剧烈放热，但混合后降低闪点并形成兼具易燃与腐蚀性的难处理混合废液','易燃有机氨蒸气','必须分流进入有机废液（Solvent）与碱废液（Alkaline），严禁混排。'],
+ 'ipa|tmah':['caution','不发生剧烈爆炸，但 IPA 极易破坏皮肤油脂屏障大幅加速 TMAH 神经毒素经皮吸收！','混合液经皮神经毒性倍增 + 易燃性','严禁混装！一旦皮肤接触须按高危 TMAH 冲淋 ≥ 30 分钟送医。'],
+ 'ipa|teos':['ok','两者均属有机可燃介质，无剧烈化学放热反应；但均具易燃性且 TEOS 遇湿会析出 SiO₂ 粉末堵管','火灾（高闪点/低闪点混合易燃）','须严控火源与静电接地，同属有机废液需确认环保焚烧兼容性。'],
+ 'nh4oh|tmah':['ok','同属碱性水溶液，混合无剧烈放热，但切勿淡化 TMAH 的致命经皮神经毒性','氨味挥发 + TMAH 经皮毒性','按 TMAH 最高毒性标准防护，排入专用碱/TMAH 回收系统。'],
+ 'nh3|nh4oh':['ok','氨水即氨气水溶液，化学兼容，但均具强刺激腐蚀性','高浓度 NH₃ 蒸气','保持碱排风与防氨呼吸防护。'],
+ 'hf|hcl':['ok','同属非氧化性无机强酸，无剧烈放热反应，但必须分流处理（含氟废水需加钙盐除氟）','酸性腐蚀雾（HF+HCl）','严禁将含氟酸混入普通酸废液导致废水站氟离子超标！']
+};
+
+function getIncompat(a,b){
+ if(a===b)return['ok','同种物质（无跨物质混存冲突）','保持该物质原有存储条件与单一介质红线','遵循该物质专属 SDS 与存储规范。'];
+ const k1=a+'|'+b,k2=b+'|'+a;
+ if(INCOMPAT_RULES[k1])return INCOMPAT_RULES[k1];
+ if(INCOMPAT_RULES[k2])return INCOMPAT_RULES[k2];
+ const ca=INCOMPAT_CHEMS.find(x=>x.id===a),cb=INCOMPAT_CHEMS.find(x=>x.id===b);
+ const cats=[ca?.cat||'',cb?.cat||''].join(' ');
+ if(/自燃/.test(cats)&&/氧化|酸|碱/.test(cats))return['fatal','自燃/禁水介质遇氧化剂或含水酸碱可发生剧烈爆燃！','火焰爆燃、剧毒腐蚀烟气','绝对物理隔离！严禁共区存放或共用排风支路。'];
+ if(/氧化/.test(cats)&&/易燃|可燃|自燃/.test(cats))return['fatal','强氧化剂与易燃/可燃介质混合具极高放热自燃与爆炸风险！','剧烈放热、火灾爆炸、有毒烟气','严格分区隔离存储与分管排放，严禁接触有机物。'];
+ if(/强酸/.test(cats)&&/强碱|碱性/.test(cats))return['toxic','强酸与强碱混合会剧烈中和放热、沸腾飞溅并产生腐蚀性烟雾与盐垢堵管！','热飞溅、腐蚀性酸碱雾、结晶堵管','严格落实酸/碱分流排风与分类废液管（Acid / Alkaline Drain）。'];
+ return['caution','未列入直接剧烈爆炸对，但半导体电子级化学品仍禁止混存或混排（防交叉污染、缓慢放热或环保处理失效）','潜在交叉反应、盐垢或废液系统超标','遵循「酸/碱/含氟/氧化/有机」五类严格分流隔离原则，核对两份原厂 SDS 第 10 节（稳定性和反应性）。'];
+}
+
+let incompatState={a:'ipa',b:'h2so4'};
+function incompatView(){
+ const res=getIncompat(incompatState.a,incompatState.b);
+ const ca=INCOMPAT_CHEMS.find(x=>x.id===incompatState.a),cb=INCOMPAT_CHEMS.find(x=>x.id===incompatState.b);
+ const lvlMeta={
+  fatal:{label:'☠️ 致命禁混（爆炸 / 自燃 / 剧毒）',cls:'sev-fatal'},
+  toxic:{label:'🔥 放热产毒（沸腾喷溅 / 毒烟堵管）',cls:'sev-high'},
+  caution:{label:'⚠️ 谨慎隔离（严禁混排 / 防污染）',cls:'sev-warn'},
+  ok:{label:'✅ 相对兼容（仍须遵守单一介质规范）',cls:'sev-ok'}
+ }[res[0]];
+ const opts=INCOMPAT_CHEMS.map(c=>'<option value="'+c.id+'">'+esc(c.name)+' · '+esc(c.cat)+'</option>').join('');
+ const shortN=c=>c.name.split(' ')[0];
+ const matrixRows=INCOMPAT_CHEMS.map(r=>'<tr><th class="mx-rh">'+esc(shortN(r))+'</th>'+INCOMPAT_CHEMS.map(c=>{
+  if(r.id===c.id)return'<td class="mx-c mx-self">—</td>';
+  const [lv]=getIncompat(r.id,c.id);
+  const sym={fatal:'☠',toxic:'▲',caution:'!',ok:'✓'}[lv];
+  const active=(incompatState.a===r.id&&incompatState.b===c.id)||(incompatState.a===c.id&&incompatState.b===r.id);
+  return'<td class="mx-c mx-'+lv+(active?' mx-on':'')+'" data-v7="mx-pick" data-a="'+r.id+'" data-b="'+c.id+'" title="'+esc(r.name)+' × '+esc(c.name)+'">'+sym+'</td>';
+ }).join('')+'</tr>').join('');
+ return '<div class="v7-tool-wrap">'+
+  '<section class="card">'+
+   '<div class="card-hr"><h2 class="card-h">化学品混存 / 混排禁忌矩阵速查器（14 种 FAB 核心介质）</h2>'+
+    '<div class="ph-act"><button class="btn sm" data-v7="mx-swap">⇄ 互换介质</button><button class="btn sm btn-primary" data-v7="mx-log">写入事件 Timeline</button></div>'+
+   '</div>'+
+   '<div class="fgrid">'+
+    '<div class="fld"><label class="lbl">介质 A（槽体 / 管道 / 泄漏源）</label><select class="inp" data-v7incompat="a">'+opts.replace('value="'+incompatState.a+'"','value="'+incompatState.a+'" selected')+'</select></div>'+
+    '<div class="fld"><label class="lbl">介质 B（误混入 / 相邻存储 / 废液管）</label><select class="inp" data-v7incompat="b">'+opts.replace('value="'+incompatState.b+'"','value="'+incompatState.b+'" selected')+'</select></div>'+
+   '</div>'+
+   '<div class="v7-verdict '+lvlMeta.cls+'" id="v7-incompat-card">'+
+    '<div class="v7-v-head"><strong>'+esc(ca.name)+'  ×  '+esc(cb.name)+'</strong><span class="sev-pill '+lvlMeta.cls+'">'+lvlMeta.label+'</span></div>'+
+    '<div class="v7-v-grid">'+
+     '<div><div class="v7-v-lbl">反应机理与风险</div><div>'+esc(res[1])+'</div></div>'+
+     '<div><div class="v7-v-lbl">主要危险副产物</div><div>'+esc(res[2])+'</div></div>'+
+     '<div class="wide"><div class="v7-v-lbl">现场处置与红线铁律</div><div><strong>'+esc(res[3])+'</strong></div></div>'+
+    '</div>'+
+    '<div class="ph-act" style="margin-top:10px">'+
+     (ca.rec?'<a class="btn sm" href="#/r/'+ca.rec+'">查看 '+esc(shortN(ca))+' 档案</a>':'')+
+     (cb.rec&&cb.rec!==ca.rec?'<a class="btn sm" href="#/r/'+cb.rec+'">查看 '+esc(shortN(cb))+' 档案</a>':'')+
+    '</div>'+
+   '</div>'+
+  '</section>'+
+  '<section class="card">'+
+   '<div class="card-hr"><h2 class="card-h">14 × 14 全景兼容性矩阵（点击任意格即时研判）</h2>'+
+    '<div class="mx-legend"><span class="mx-tag mx-fatal">☠ 致命禁混</span><span class="mx-tag mx-toxic">▲ 放热产毒</span><span class="mx-tag mx-caution">! 谨慎隔离</span><span class="mx-tag mx-ok">✓ 相对兼容</span></div>'+
+   '</div>'+
+   '<div class="tbl-wrap"><table class="mx-tbl"><thead><tr><th></th>'+INCOMPAT_CHEMS.map(c=>'<th title="'+esc(c.name)+'">'+esc(shortN(c))+'</th>').join('')+'</tr></thead><tbody>'+matrixRows+'</tbody></table></div>'+
+  '</section>'+
+ '</div>';
+}
+
+/* ============================================================================\n2. 惰性气体泄漏 / 密闭空间氧浓度（O₂%）下降计算器（嵌入 09 t:conv）
+   ============================================================================ */
+let o2CalcState={roomVol:60,medium:'n2_gas',mode:'total',amount:10,rateLpm:500,mins:10,initO2:20.9};
+const O2_MEDIA={
+ n2_gas:{label:'N₂ 氮气（气态 m³）',factor:1,unit:'m³ 气态'},
+ ar_gas:{label:'Ar 氩气（气态 m³ · 比空气重 1.38× 沉底！）',factor:1,unit:'m³ 气态'},
+ he_gas:{label:'He 氦气（气态 m³ · 极轻贴顶！）',factor:1,unit:'m³ 气态'},
+ ln2_liq:{label:'LN₂ 液氮（液态升 L · 1:696 气化膨胀！）',factor:0.696,unit:'L 液氮'},
+ lar_liq:{label:'LAr 液氩（液态升 L · 1:842 气化膨胀！）',factor:0.842,unit:'L 液氩'}
+};
+
+function o2OutHTML(){
+ const s=o2CalcState,m=O2_MEDIA[s.medium]||O2_MEDIA.n2_gas;
+ const Vr=Math.max(0.5,Number(s.roomVol)||60);
+ const initO2=Math.min(23.5,Math.max(15,Number(s.initO2)||20.9));
+ let Vgas=0;
+ if(s.mode==='total'){Vgas=Math.max(0,Number(s.amount)||0)*m.factor;}
+ else{Vgas=Math.max(0,Number(s.rateLpm)||0)*(Math.max(0,Number(s.mins)||0))/1000;}
+ const o2Mix=initO2*Math.exp(-Vgas/Vr);
+ const o2Dil=initO2*(Vr/(Vr+Vgas));
+ const o2Crit=Math.min(o2Mix,o2Dil);
+ let band={cls:'sev-ok',title:'✅ 正常安全范围（≥ 19.5%）',desc:'满足 OSHA / GBZ 2.1 正常呼吸含氧要求，但仍须持续监测是否存在局部低洼积聚（尤其 Ar/LN₂/SF₆）。'};
+ if(o2Crit<12){band={cls:'sev-fatal',title:'☠️ 致命极度缺氧（< 12.0%）— 吸 2 口即无预警昏迷！',desc:'绝对禁止任何人员无正压 SCBA 探身或入内施救！严防连锁多人窒息死亡，立即强排风并远程切源！'};}
+ else if(o2Crit<16){band={cls:'sev-high',title:'🚨 严重缺氧区（12.0%–16.0%）— 判断力丧失、虚脱晕厥！',desc:'人员脉搏加速、协调能力与判断力迅速丧失，随时昏倒！必须全员撤离并仅限佩戴正压 SCBA 人员双人进场！'};}
+ else if(o2Crit<19.5){band={cls:'sev-warn',title:'⚠️ 缺氧警戒区（16.0%–19.5%）— 必须佩戴正压 SCBA！',desc:'已跌破 19.5% 法定安全红线！绝对禁止佩戴普通滤毒罐（C 级无效！），立即开启强排风并排查漏源。'};}
+ let timeEst='';
+ if(s.mode==='rate'&&Number(s.rateLpm)>0){
+  const qM3m=Number(s.rateLpm)/1000;
+  const t195=Math.max(0,(Vr*Math.log(initO2/19.5))/qM3m);
+  const t160=Math.max(0,(Vr*Math.log(initO2/16.0))/qM3m);
+  const t120=Math.max(0,(Vr*Math.log(initO2/12.0))/qM3m);
+  timeEst='<div class="v7-o2-times"><span>跌破 19.5% 警戒：<strong>'+t195.toFixed(1)+' min</strong></span><span>跌破 16.0% 危急：<strong>'+t160.toFixed(1)+' min</strong></span><span>跌破 12.0% 致命：<strong>'+t120.toFixed(1)+' min</strong></span></div>';
+ }
+ const pct=Math.max(0,Math.min(100,(o2Crit/21)*100));
+ return '<div class="v7-verdict '+band.cls+'">'+
+  '<div class="v7-v-head"><span>估算密闭空间氧浓度（取保守下限）</span><span class="sev-pill '+band.cls+'">'+band.title+'</span></div>'+
+  '<div class="v7-o2-big"><strong>'+o2Crit.toFixed(2)+'%</strong><span class="muted">O₂（完全混合模型 '+o2Mix.toFixed(2)+'% ｜ 静态体积稀释 '+o2Dil.toFixed(2)+'% ｜ 释放气态总量 '+Vgas.toFixed(2)+' m³）</span></div>'+
+  '<div class="v7-o2-gauge">'+
+   '<div class="v7-o2-zones"><span style="width:57.1%;background:#dc2626">＜12% 致命</span><span style="width:19.1%;background:#ea580c">12–16%</span><span style="width:16.7%;background:#d97706">16–19.5%</span><span style="width:7.1%;background:#16a34a">≥19.5%</span></div>'+
+   '<div class="v7-o2-pin" style="left:'+pct.toFixed(1)+'%" title="'+o2Crit.toFixed(2)+'% O₂">▲</div>'+
+  '</div>'+
+  timeEst+
+  '<p style="margin:8px 0 0;font-size:13px">'+band.desc+'</p>'+
+ '</div>';
+}
+
+function o2CalcCardHTML(){
+ const s=o2CalcState,m=O2_MEDIA[s.medium]||O2_MEDIA.n2_gas;
+ const medOpts=Object.entries(O2_MEDIA).map(([k,v])=>'<option value="'+k+'"'+(k===s.medium?' selected':'')+'>'+esc(v.label)+'</option>').join('');
+ const modeFields=s.mode==='total'
+  ? '<div class="fld wide"><label class="lbl">泄漏总量（'+esc(m.unit)+'）</label><input class="inp" type="number" step="0.5" min="0" data-v7o2="amount" value="'+s.amount+'"></div>'
+  : '<div class="fld"><label class="lbl">气态泄漏速率（L/min）</label><input class="inp" type="number" step="10" min="0" data-v7o2="rateLpm" value="'+s.rateLpm+'"></div>'+
+    '<div class="fld"><label class="lbl">持续泄漏时间（分钟 min）</label><input class="inp" type="number" step="1" min="0" data-v7o2="mins" value="'+s.mins+'"></div>';
+ return '<section class="card" style="margin-top:16px">'+
+  '<div class="card-hr"><h2 class="card-h">惰性气体泄漏 / 密闭空间氧浓度（O₂%）下降计算器</h2>'+
+   '<button class="btn sm btn-primary" data-v7="o2-log">写入事件 Timeline</button>'+
+  '</div>'+
+  '<div class="fgrid">'+
+   '<div class="fld"><label class="lbl">密闭房间 / 阀箱间净容积（m³）</label><input class="inp" type="number" step="1" min="0.5" data-v7o2="roomVol" value="'+s.roomVol+'"></div>'+
+   '<div class="fld"><label class="lbl">泄漏惰性介质（含液氮 1:696 / 液氩 1:842 气化）</label><select class="inp" data-v7o2="medium">'+medOpts+'</select></div>'+
+   '<div class="fld"><label class="lbl">计算模式</label><select class="inp" data-v7o2="mode"><option value="total"'+(s.mode==='total'?' selected':'')+'>已知泄漏总量（如整瓶/杜瓦罐倾翻）</option><option value="rate"'+(s.mode==='rate'?' selected':'')+'>持续泄漏速率（L/min × 持续分钟）</option></select></div>'+
+   '<div class="fld"><label class="lbl">初始环境氧浓度（% O₂）</label><input class="inp" type="number" step="0.1" data-v7o2="initO2" value="'+s.initO2+'"></div>'+
+   modeFields+
+  '</div>'+
+  '<div id="v7-o2-out" style="margin-top:12px">'+o2OutHTML()+'</div>'+
+  '<p class="hint">注：本计算假设无机械排风置换（最不利保守情形）；实际 Ar / LN₂ 冷气密度大于空气，地面与地沟低洼处真实 O₂ 浓度会显著低于房间平均值，严禁凭估算替代便携 O₂ 仪实测。</p>'+
+ '</section>';
+}
+
+const v6ConvOrig=conv5;
+conv5=function(){
+ return v6ConvOrig()+o2CalcCardHTML();
+};
+
+/* ============================================================================\n3. 增强版 SCBA 人员管制 & 实时耗气倒计时（嵌入 09 t:scba）
+   ============================================================================ */
+let scbaFormV7={team:'侦检一组（2人）',vol:6.8,bar:285,reserve:55,rate:50};
+function getScbaTeams(){
+ if(!Array.isArray(work.scbaTimersV7))work.scbaTimersV7=[];
+ return work.scbaTimersV7;
+}
+function scbaTeamMetrics(tm){
+ const elapsedSec=tm.elapsedSec+(tm.running?Math.max(0,Math.floor((Date.now()-tm.startedAt)/1000)):0);
+ const V=Number(tm.vol)||6.8,P0=Number(tm.bar)||285,Res=Number(tm.reserve)||55,Q=Number(tm.rate)||50;
+ const totalAir=V*P0,workAir=Math.max(0,V*(P0-Res));
+ const usedAir=(Q/60)*elapsedSec;
+ const curBar=Math.max(0,P0-usedAir/V);
+ const workRemSec=Math.max(0,Math.floor(((workAir-usedAir)/Q)*60));
+ const totalRemSec=Math.max(0,Math.floor(((totalAir-usedAir)/Q)*60));
+ let st={cls:'sev-ok',txt:'安全作业'};
+ if(totalRemSec<=0)st={cls:'sev-fatal',txt:'☠️ 空气耗尽危急'};
+ else if(curBar<=Res)st={cls:'sev-fatal',txt:'🚨 55 bar 红线强制撤离'};
+ else if(workRemSec<=300)st={cls:'sev-warn',txt:'⚠️ 距撤离哨 ≤ 5 min'};
+ return{elapsedSec,curBar,workRemSec,totalRemSec,st,pct:Math.max(0,Math.min(100,(curBar/P0)*100))};
+}
+function fmtMMSS(sec){const m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+
+function scbaTimersCardHTML(){
+ const teams=getScbaTeams();
+ const rows=teams.length?teams.map(tm=>{
+  const x=scbaTeamMetrics(tm);
+  return '<div class="v7-scba-row '+x.st.cls+'" data-scba-id="'+tm.id+'">'+
+   '<div class="v7-scba-top">'+
+    '<div><strong>'+esc(tm.team)+'</strong> <span class="muted mono">'+tm.vol+'L · 初压 '+tm.bar+' bar · 耗气 '+tm.rate+' L/min</span></div>'+
+    '<span class="sev-pill '+x.st.cls+'" data-scba-st>'+x.st.txt+'</span>'+
+   '</div>'+
+   '<div class="v7-scba-nums">'+
+    '<div><span class="muted">已入场</span><strong class="mono" data-scba-el>'+fmtMMSS(x.elapsedSec)+'</strong></div>'+
+    '<div><span class="muted">估算残压</span><strong class="mono" data-scba-bar>'+x.curBar.toFixed(0)+' bar</strong></div>'+
+    '<div><span class="muted">距 '+tm.reserve+' bar 撤离哨</span><strong class="mono" data-scba-wrem>'+fmtMMSS(x.workRemSec)+'</strong></div>'+
+    '<div><span class="muted">极限总余时</span><strong class="mono" data-scba-trem>'+fmtMMSS(x.totalRemSec)+'</strong></div>'+
+   '</div>'+
+   '<div class="v7-scba-bar"><div style="width:'+x.pct.toFixed(1)+'%" data-scba-fill></div></div>'+
+   '<div class="ph-act" style="margin-top:8px">'+
+    '<button class="btn sm '+(tm.running?'':'btn-primary')+'" data-v7="scba-toggle" data-id="'+tm.id+'">'+(tm.running?'⏸ 暂停':'▶ 启动倒计时')+'</button>'+
+    '<button class="btn sm" data-v7="scba-reset" data-id="'+tm.id+'">↺ 重置</button>'+
+    '<button class="btn sm" data-v7="scba-log" data-id="'+tm.id+'">写入 Timeline</button>'+
+    '<button class="btn sm btn-danger" data-v7="scba-del" data-id="'+tm.id+'">撤离销项</button>'+
+   '</div>'+
+  '</div>';
+ }).join(''):'<p class="hint">尚无在场计时小组。上方填入进场小组参数并点击「新增进场倒计时」，支持多组并行实时秒表监控与 55 bar 红线自动告警。</p>';
+ return '<section class="card" id="v7-scba-panel" style="margin-bottom:16px">'+
+  '<div class="card-hr"><h2 class="card-h">SCBA 进场小组实时耗气倒计时面板（55 bar 强制撤离监控）</h2><span class="badge st-ok">V7.0 实时秒表</span></div>'+
+  '<div class="fgrid">'+
+   '<div class="fld"><label class="lbl">小组名称 / 队员（双人同进同出）</label><input class="inp" data-v7scba="team" value="'+esc(scbaFormV7.team)+'"></div>'+
+   '<div class="fld"><label class="lbl">气瓶容积</label><select class="inp" data-v7scba="vol"><option value="6.8"'+(scbaFormV7.vol==6.8?' selected':'')+'>6.8 L 碳纤维瓶（标准）</option><option value="9.0"'+(scbaFormV7.vol==9.0?' selected':'')+'>9.0 L 长效碳纤维瓶</option><option value="12.0"'+(scbaFormV7.vol==12.0?' selected':'')+'>12.0 L 双瓶/重型</option></select></div>'+
+   '<div class="fld"><label class="lbl">进场最低初始压力（bar，按组内较低者）</label><input class="inp" type="number" step="5" min="100" max="300" data-v7scba="bar" value="'+scbaFormV7.bar+'"></div>'+
+   '<div class="fld"><label class="lbl">劳动强度 / 耗气速率</label><select class="inp" data-v7scba="rate"><option value="35"'+(scbaFormV7.rate==35?' selected':'')+'>轻度侦检（35 L/min）</option><option value="50"'+(scbaFormV7.rate==50?' selected':'')+'>中度操作（50 L/min）</option><option value="65"'+(scbaFormV7.rate==65?' selected':'')+'>重度抢险（65 L/min）</option><option value="85"'+(scbaFormV7.rate==85?' selected':'')+'>极重度破拆/搬运伤员（85 L/min）</option></select></div>'+
+  '</div>'+
+  '<div class="ph-act" style="margin:10px 0 14px"><button class="btn btn-primary" data-v7="scba-add">＋ 新增进场倒计时并立即启动</button></div>'+
+  '<div id="v7-scba-list">'+rows+'</div>'+
+ '</section>';
+}
+
+setInterval(()=>{
+ const panel=$('#v7-scba-panel');if(!panel)return;
+ for(const tm of getScbaTeams()){
+  if(!tm.running)continue;
+  const row=panel.querySelector('[data-scba-id="'+tm.id+'"]');if(!row)continue;
+  const x=scbaTeamMetrics(tm);
+  row.className='v7-scba-row '+x.st.cls;
+  const q=s=>row.querySelector(s);
+  if(q('[data-scba-st]')){q('[data-scba-st]').className='sev-pill '+x.st.cls;q('[data-scba-st]').textContent=x.st.txt;}
+  if(q('[data-scba-el]'))q('[data-scba-el]').textContent=fmtMMSS(x.elapsedSec);
+  if(q('[data-scba-bar]'))q('[data-scba-bar]').textContent=x.curBar.toFixed(0)+' bar';
+  if(q('[data-scba-wrem]'))q('[data-scba-wrem]').textContent=fmtMMSS(x.workRemSec);
+  if(q('[data-scba-trem]'))q('[data-scba-trem]').textContent=fmtMMSS(x.totalRemSec);
+  if(q('[data-scba-fill]'))q('[data-scba-fill]').style.width=x.pct.toFixed(1)+'%';
+ }
+},1000);
+
+const v6RenderToolChain=renderTool;
+renderTool=function(k){
+ restoreActive();
+ if(k==='incompat')return incompatView();
+ if(k==='scba')return scbaTimersCardHTML()+v6RenderToolChain(k);
+ return v6RenderToolChain(k);
+};
+
+/* ============================================================================\n4. 全局命令面板（Ctrl/Cmd + K）
+   ============================================================================ */
+let cmdkOpen=false,cmdkIdx=0,cmdkItems=[];
+const CMDK_TOOLS=[
+ {k:'t:incompat',title:'化学品混存 / 混排禁忌矩阵速查器',sub:'09 工具 · 14×14 FAB 介质兼容性即时研判',href:'#/m/09/t:incompat'},
+ {k:'t:conv',title:'气体浓度换算 · MFC C.F. · 密闭空间 O₂% 下降计算',sub:'09 工具 · 惰性气体/液氮 1:696 缺氧计算',href:'#/m/09/t:conv'},
+ {k:'t:scba',title:'SCBA 人员管制与实时耗气倒计时',sub:'09 工具 · 多组秒表监控与 55 bar 撤离红线',href:'#/m/09/t:scba'},
+ {k:'t:erg',title:'ERG 2024 全量快速检索',sub:'09 工具 · 2,771 条 UN 编号/品名/绿页距离',href:'#/m/09/t:erg'},
+ {k:'t:triage',title:'报警真伪研判向导',sub:'09 工具 · 交叉干扰与系统误报核查',href:'#/m/09/t:triage'},
+ {k:'t:ppe',title:'PPE 防护选型速查',sub:'09 工具 · 物质 × 场景致命红线',href:'#/m/09/t:ppe'},
+ {k:'t:ics',title:'ICS 指挥白板与三区划定',sub:'09 工具 · 岗位指派与指挥简报',href:'#/m/09/t:ics'},
+ {k:'t:bypass',title:'屏蔽（Bypass）与异常追踪台账',sub:'09 工具 · 超期自动红牌告警',href:'#/m/09/t:bypass'},
+ {k:'t:quick',title:'事件记录、Timeline 与接警速报',sub:'09 工具 · 全过程记录与归档',href:'#/m/09/t:quick'},
+ {k:'t:broadcast',title:'中英双语厂区广播生成',sub:'09 工具 · PA 双语联播模板',href:'#/m/09/t:broadcast'},
+ {k:'t:checklist',title:'SOP / Checklist 核对与原件打点',sub:'09 工具 · 结构化 SOP 勾选',href:'#/m/09/t:checklist'},
+ {k:'t:report',title:'每日值班交接与事件报告生成',sub:'09 工具 · CSV 模板与报告存档',href:'#/m/09/t:report'}
+];
+
+function buildCmdkResults(q){
+ const ql=q.trim().toLowerCase(),out=[];
+ for(const tl of CMDK_TOOLS){
+  const hay=(tl.title+' '+tl.sub+' '+tl.k).toLowerCase();
+  if(!ql||hay.includes(ql))out.push({badge:'工具',bcls:'st-ok',title:tl.title,sub:tl.sub,href:tl.href,score:ql&&tl.title.toLowerCase().includes(ql)?20:10});
+ }
+ const recs=[...S.records.values()];
+ for(const r of recs){
+  const t=TYPES[r.type],nm=title(r),hay=searchText(r);
+  if(!ql){
+   if(out.length<24&&['chem','scenario','case'].includes(r.type))out.push({badge:t.name,bcls:'st-draft',title:nm,sub:[r.data.formula,r.data.un,r.data.eventType,r.data.category].filter(Boolean).join(' · ')||t.name,href:'#/r/'+r.id,score:5});
+   continue;
+  }
+  if(hay.includes(ql)){
+   const sc=nm.toLowerCase().includes(ql)?30:12;
+   out.push({badge:t.name,bcls:r.type==='chem'?'st-warn':r.type==='scenario'?'st-bad':'st-draft',title:nm,sub:[r.data.formula,r.data.cas,r.data.un,r.data.code,r.data.category].filter(Boolean).join(' · ')||t.name,href:'#/r/'+r.id,score:sc});
+  }
+ }
+ out.sort((a,b)=>b.score-a.score);
+ return out.slice(0,30);
+}
+
+function renderCmdkList(q){
+ cmdkItems=buildCmdkResults(q);
+ if(cmdkIdx>=cmdkItems.length)cmdkIdx=0;
+ const el=$('#cmdk-list');if(!el)return;
+ el.innerHTML=cmdkItems.length?cmdkItems.map((it,i)=>'<a class="cmdk-it'+(i===cmdkIdx?' on':'')+'" href="'+it.href+'" data-cmdk-i="'+i+'"><span class="badge '+it.bcls+'">'+esc(it.badge)+'</span><div class="cmdk-t"><strong>'+esc(it.title)+'</strong><div class="t-sub">'+esc(it.sub)+'</div></div><span class="cmdk-go">↵</span></a>').join(''):'<div class="cmdk-empty">未找到匹配条目，试试输入化学式（如 F2、HF、TMA）、UN 编号、SOP 或工具名。</div>';
+}
+
+function openCmdk(){
+ cmdkOpen=true;cmdkIdx=0;
+ const root=$('#cmdk-root');if(!root)return;
+ root.innerHTML='<div class="cmdk-overlay" data-v7="cmdk-close"><div class="cmdk-box" onclick="event.stopPropagation()">'+
+  '<div class="cmdk-head"><span class="cmdk-ico">⌘</span><input class="cmdk-inp" id="cmdk-inp" type="search" placeholder="输入关键字直达全部 '+S.records.size+' 条知识库、危化品、SOP、案例或现场工具…" autocomplete="off"><kbd class="cmdk-kbd">ESC</kbd></div>'+
+  '<div class="cmdk-list" id="cmdk-list"></div>'+
+  '<div class="cmdk-foot"><span>↑↓ 选择</span><span>Enter 跳转</span><span>Esc 关闭</span><span style="margin-left:auto">ERC 个人知识库 V7.0</span></div>'+
+ '</div></div>';
+ renderCmdkList('');
+ const inp=$('#cmdk-inp');if(inp)inp.focus();
+}
+
+function closeCmdk(){cmdkOpen=false;const root=$('#cmdk-root');if(root)root.innerHTML='';}
+
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdkOpen?closeCmdk():openCmdk();return;}
+ if(!cmdkOpen)return;
+ if(e.key==='Escape'){e.preventDefault();closeCmdk();return;}
+ if(e.key==='ArrowDown'){e.preventDefault();cmdkIdx=(cmdkIdx+1)%Math.max(1,cmdkItems.length);renderCmdkList($('#cmdk-inp')?.value||'');const on=$('#cmdk-list .on');if(on)on.scrollIntoView({block:'nearest'});return;}
+ if(e.key==='ArrowUp'){e.preventDefault();cmdkIdx=(cmdkIdx-1+Math.max(1,cmdkItems.length))%Math.max(1,cmdkItems.length);renderCmdkList($('#cmdk-inp')?.value||'');const on=$('#cmdk-list .on');if(on)on.scrollIntoView({block:'nearest'});return;}
+ if(e.key==='Enter'){
+  const it=cmdkItems[cmdkIdx];
+  if(it){e.preventDefault();closeCmdk();go(it.href);}
+ }
+});
+
+/* ============================================================================\n5. 记录详情页「打印速查卡」按钮 & 备份页/版本文案升级至 V7.0
+   ============================================================================ */
+const v6ViewRecordOrig=viewRecord;
+viewRecord=function(id){
+ v6ViewRecordOrig(id);
+ const act=$('#view .ph-act');
+ if(act&&!act.querySelector('[data-v7="print-card"]')){
+  act.insertAdjacentHTML('beforeend','<button class="btn sm" data-v7="print-card" title="打印当前知识速查卡（自动隐藏侧边栏与操作按钮）">🖨 打印速查卡</button>');
+ }
+};
+
+const v6RenderBackupV7=renderBackup;
+renderBackup=function(){
+ return v6RenderBackupV7()
+  .replace(/ERC_V6_源码纯净版\.zip/g,'ERC_V7_纯净版.zip')
+  .replace(/V6 纯净版 ZIP/g,'V7 纯净版 ZIP')
+  .replace(/增量补入 V6 深化知识包/g,'增量补入 V7.0 深化知识包');
+};
+
+const v6RenderSideOrig=renderSide;
+renderSide=function(){
+ v6RenderSideOrig();
+ const bs=$('#side .brand-s');
+ if(bs)bs.textContent='V7.0 · 235+ 半导体应急深化版';
+};
+
+/* ============================================================================
+   6. V7 事件委托（命令面板 / 禁忌矩阵 / O2 计算器 / SCBA 计时器 / 打印）
+   ============================================================================ */
+document.addEventListener('click',e=>{
+ const it=e.target.closest('[data-cmdk-i]');
+ if(it){closeCmdk();return;}
+ const b=e.target.closest('[data-v7]');if(!b)return;
+ const act=b.dataset.v7;
+ if(act==='cmdk-open'){e.preventDefault();openCmdk();return;}
+ if(act==='cmdk-close'){e.preventDefault();closeCmdk();return;}
+ if(act==='print-card'){e.preventDefault();window.print();return;}
+ if(act==='mx-pick'){
+  incompatState={a:b.dataset.a,b:b.dataset.b};rerender5();return;
+ }
+ if(act==='mx-swap'){
+  incompatState={a:incompatState.b,b:incompatState.a};rerender5();return;
+ }
+ if(act==='mx-log'){
+  const ca=INCOMPAT_CHEMS.find(x=>x.id===incompatState.a),cb=INCOMPAT_CHEMS.find(x=>x.id===incompatState.b);
+  const res=getIncompat(incompatState.a,incompatState.b);
+  const lbl=res[0]==='fatal'?'致命禁混':res[0]==='toxic'?'放热产毒':res[0]==='caution'?'谨慎隔离':'相对兼容';
+  addEvent('现场监测','化学品混存/混排研判：'+ca.name+' × '+cb.name+' → 【'+lbl+'】；机理：'+res[1]+'；红线：'+res[3],'安全官 SO','混存/混排禁忌矩阵','已确认');
+  toast('禁忌矩阵研判结果已写入事件 Timeline');return;
+ }
+ if(act==='o2-log'){
+  const card=$('#v7-o2-out');
+  if(card){addEvent('现场监测','密闭空间 O₂% 下降评估：'+card.textContent.replace(/\s+/g,' ').trim(),'安全官 SO','O₂ 下降计算器','已确认');toast('O₂% 评估已写入事件 Timeline');}
+  return;
+ }
+ if(act==='scba-add'){
+  const teams=getScbaTeams();
+  teams.unshift({id:v5uid(),team:scbaFormV7.team||'侦检小组',vol:Number(scbaFormV7.vol)||6.8,bar:Number(scbaFormV7.bar)||285,reserve:55,rate:Number(scbaFormV7.rate)||50,running:true,startedAt:Date.now(),elapsedSec:0});
+  localSave();toast('已启动 SCBA 进场实时倒计时');rerender5();return;
+ }
+ if(act==='scba-toggle'){
+  const tm=getScbaTeams().find(x=>x.id===b.dataset.id);if(!tm)return;
+  if(tm.running){tm.elapsedSec+=Math.max(0,Math.floor((Date.now()-tm.startedAt)/1000));tm.running=false;}
+  else{tm.startedAt=Date.now();tm.running=true;}
+  localSave();rerender5();return;
+ }
+ if(act==='scba-reset'){
+  const tm=getScbaTeams().find(x=>x.id===b.dataset.id);if(!tm)return;
+  tm.elapsedSec=0;tm.startedAt=Date.now();tm.running=false;localSave();rerender5();return;
+ }
+ if(act==='scba-del'){
+  work.scbaTimersV7=getScbaTeams().filter(x=>x.id!==b.dataset.id);localSave();toast('该小组已撤离销项');rerender5();return;
+ }
+ if(act==='scba-log'){
+  const tm=getScbaTeams().find(x=>x.id===b.dataset.id);if(!tm)return;
+  const x=scbaTeamMetrics(tm);
+  addEvent('人员管制','SCBA 小组【'+tm.team+'】('+tm.vol+'L/'+tm.bar+' bar/'+tm.rate+' L/min)：已入场 '+fmtMMSS(x.elapsedSec)+'，估算残压 '+x.curBar.toFixed(0)+' bar，距 55 bar 撤离哨剩余 '+fmtMMSS(x.workRemSec)+'（'+x.st.txt+'）','安全官 SO','SCBA 实时管制','已确认');
+  toast('SCBA 计时状态已写入事件 Timeline');return;
+ }
+});
+
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='cmdk-inp'){cmdkIdx=0;renderCmdkList(el.value);return;}
+ if(el.dataset.v7o2){
+  o2CalcState[el.dataset.v7o2]=el.value;
+  if(el.dataset.v7o2==='mode'||el.dataset.v7o2==='medium'){rerender5();return;}
+  const o=$('#v7-o2-out');if(o)o.innerHTML=o2OutHTML();return;
+ }
+ if(el.dataset.v7scba){
+  scbaFormV7[el.dataset.v7scba]=el.value;return;
+ }
+});
+
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.v7incompat){
+  incompatState[el.dataset.v7incompat]=el.value;rerender5();return;
+ }
+ if(el.dataset.v7o2){
+  o2CalcState[el.dataset.v7o2]=el.value;rerender5();return;
+ }
+ if(el.dataset.v7scba){
+  scbaFormV7[el.dataset.v7scba]=el.value;return;
+ }
+});
+
+/* ===== ERC V7.1 权威依据与标准条款全覆盖系统（01–08 全部 221 条 + 09 核心现场工具） ===== */
+
+const STD_URLS={
+ niosh:'https://www.cdc.gov/niosh/npg/',
+ cameo:'https://cameochemicals.noaa.gov/',
+ erg:'https://www.phmsa.dot.gov/training/hazmat/erg/emergency-response-guidebook-erg',
+ osha119:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119',
+ osha120:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.120',
+ osha134:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134',
+ osha146:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146',
+ osha147:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147',
+ osha252:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252',
+ osha1200:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200',
+ nfpa318:'https://www.nfpa.org/codes-and-standards/nfpa-318-standard-development/318',
+ nfpa70e:'https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e',
+ nfpa400:'https://www.nfpa.org/codes-and-standards/nfpa-400-standard-development/400',
+ nfpa72:'https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72',
+ nfpa470:'https://www.nfpa.org/codes-and-standards/nfpa-470-standard-development/470',
+ nfpa1981:'https://www.nfpa.org/codes-and-standards/nfpa-1981-standard-development/1981',
+ nfpa1801:'https://www.nfpa.org/codes-and-standards/nfpa-1801-standard-development/1801',
+ nfpa1991:'https://www.nfpa.org/codes-and-standards/nfpa-1991-standard-development/1991',
+ semi:'https://www.semi.org/en/products-services/standards',
+ fm77:'https://www.fm.com/resources/fm-data-sheets',
+ cga:'https://www.cganet.com/',
+ acgih:'https://www.acgih.org/science/tlv-bei-guidelines/',
+ fema:'https://www.fema.gov/emergency-managers/nims',
+ iec60204:'https://webstore.iec.ch/en/publication/603',
+ csb:'https://www.csb.gov/investigations/'
+};
+
+function C(std,clause,note,urlKey){return{std,clause,note,url:STD_URLS[urlKey]||STD_URLS.nfpa318};}
+
+function buildCitationsForRecord(r){
+ const d=r.data||{},id=r.id||'',t=r.type||'';
+ const txt=(id+' '+(d.nameZh||d.name||d.title||'')+' '+(d.category||'')+' '+(d.eventType||'')+' '+(d.code||'')+' '+(d.system||'')).toLowerCase();
+
+ /* 01 危化品与特气库（35 项 — 逐项绑定 ERG 指南号 + NIOSH/ACGIH + NOAA CAMEO + FAB 工程规范） */
+ if(t==='chem'){
+  const ergNo=String(d.erg||'').trim();
+  const unStr=d.un?String(d.un):'';
+  const list=[];
+  if(ergNo){
+   list.push(C('PHMSA ERG 2024','Guide '+ergNo+(unStr?' ('+unStr+')':''),'初始隔离距离、防护距离、火灾扑救与泄漏应急首要处置指南','erg'));
+  }else{
+   list.push(C('PHMSA ERG 2024','危险品应急响应指南（索引与橙页/绿页）','现场初期隔离警戒与多介质急救框架依据','erg'));
+  }
+  const hasIdlh=d.idlh&&!/未定/.test(String(d.idlh));
+  list.push(C('NIOSH / ACGIH',hasIdlh?'NIOSH Pocket Guide (IDLH) & ACGIH TLV-TWA':'ACGIH TLVs & BEIs / GBZ 2.1-2019','职业接触限值（TWA/STEL/Ceiling）、IDLH 立即危及生命健康阈值与毒理防护依据',hasIdlh?'niosh':'acgih'));
+  list.push(C('NOAA CAMEO','Chemicals Reactivity & Hazard Profile','化学不相容性、禁水/水解反应机理与热分解剧毒副产物依据','cameo'));
+  if(/n2|ln2|sf6|cf4/.test(id)){
+   list.push(C('CGA SB-2 / OSHA','CGA SB-2 & 29 CFR 1910.146(b)','惰性气体与深冷液体气化窒息防护、19.5% 氧浓度法定红线依据','cga'));
+  }else if(/tma|sih4|dcs|geh4|b2h6|ash3|ph3|f2|cl2|wf6|bcl3|sif4|h2/.test(id)){
+   list.push(C('NFPA 318 / SEMI S2','NFPA 318 Ch. 8 & SEMI S2 (HPM Gas)','半导体高危特气（HPM）气柜排风、RFO 限流、双层套管与 GDS 紧急切气联锁要求','nfpa318'));
+  }else{
+   list.push(C('NFPA 400 / NFPA 318','NFPA 400 & NFPA 318 Ch. 8/11','半导体危化品分流存储、防泄漏围堵（LDS）与洁净室湿法安全要求','nfpa400'));
+  }
+  return list;
+ }
+
+ /* 02 FAB 制程与风险库（46 项） */
+ if(t==='process'||t==='equipment'||t==='facility'||t==='area'||t==='abnormal'){
+  const list=[];
+  if(/euv|litho|track/.test(txt)){
+   list.push(C('SEMI S2','Environmental, Health, and Safety Guideline (Laser & Robotics)','光刻/Track 机台 Class 4 激光安全互锁（Beam Dump）与高速机械臂门互锁（STO）核心规范','semi'));
+   list.push(C('IEC 60204-1','Safety of Machinery — Electrical Equipment (Cl. 9 & 10)','机台急停（EMO）、安全联锁回路与禁止旁路门互锁电气安全要求','iec60204'));
+   list.push(C('NFPA 318','Chapter 11 (Production Equipment)','洁净室高价值光刻与涂胶显影设备防火、可燃溶剂与 H₂ 吹扫安全要求','nfpa318'));
+  }else if(/wet|cmp|cowos|ccss|cds|awn|wwt|waste/.test(txt)){
+   list.push(C('NFPA 318','Chapter 11 (Wet Benches & FM 4910) & Ch. 8','湿法清洗台阻燃低烟材料（FM 4910）、液位/超温联锁、腔内自动灭火与废液分流','nfpa318'));
+   list.push(C('FM Global DS 7-7','Semiconductor Fabrication Facilities (Wet Benches & CDS)','保险防损级湿法台自动灭火、CCSS 双套管与废液不相容隔离标准','fm77'));
+   list.push(C('NOAA CAMEO','Chemical Reactivity & Waste Segregation','酸/碱/含氟/氧化/有机五类废液严禁混排与放热爆桶防控依据','cameo'));
+  }else if(/oht|amhs|mech|elec/.test(txt)){
+   list.push(C('SEMI S2 / S8','SEMI S2 (Mechanical/Electrical) & SEMI S8 (Ergonomics)','AMHS 天车防坠落、地震/火警急停联锁及机台机械电气残余能量防护','semi'));
+   list.push(C('NFPA 70E','Article 120 & 130 (Electrical Safety & LOTO)','机台高压电容残压泄放、停电验电（Live-Dead-Live）与防电弧闪光要求','nfpa70e'));
+   list.push(C('OSHA 1910.147','29 CFR 1910.147 (Control of Hazardous Energy — LOTO)','机台维护上锁挂牌（LOTO）与能量隔离法定程序','osha147'));
+  }else if(/n2|o2|缺氧/.test(txt)){
+   list.push(C('OSHA 1910.146','29 CFR 1910.146(b) & (c) (Permit-Required Confined Spaces)','19.5% 氧浓度法定红线、受限空间先通风再检测与防连锁施救要求','osha146'));
+   list.push(C('CGA SB-2','Oxygen-Deficient Atmospheres','工业气体与氮气吹扫区缺氧窒息防控权威技术公报','cga'));
+   list.push(C('SEMI S2','Gas Detection & Ventilation','Sub-Fab 阀箱间低氧监测与排风联锁规范','semi'));
+  }else if(/hvac|exh|scrub|drypump|ffu|mau/.test(txt)){
+   list.push(C('NFPA 318','Chapter 7 (Exhaust Systems & Smoke Control)','洁净室排风风管阻燃（FM 4922）、防回流排烟控制与尾气三级处理要求','nfpa318'));
+   list.push(C('SEMI S6','EHS Guideline for Exhaust Ventilation of Semiconductor Equipment','机台排风捕集效率（示踪气体测试）、稀释 N₂ 生命线与背压安全要求','semi'));
+   list.push(C('FM Global DS 7-7','Exhaust Ducts, Scrubbers & Sub-Fab Protection','Sub-Fab 干泵、Local Scrubber 防盐垢堵管与排风管内自动喷淋防损指南','fm77'));
+  }else{
+   list.push(C('SEMI S2 / S14','SEMI S2 (EHS) & SEMI S14 (Fire Risk Assessment)','半导体晶圆制造工艺机台本质安全、特气联锁与火灾风险评估基准','semi'));
+   list.push(C('NFPA 318','Standard for the Protection of Semiconductor Fabrication Facilities','洁净室与 Sub-Fab 制程防火、特气房（HPM）隔离与生命安全设计规范','nfpa318'));
+   list.push(C('FM Global DS 7-7','Semiconductor Fabrication Facilities','先进制程晶圆厂建筑分区、设备防损与关键厂务冗余标准','fm77'));
+  }
+  return list;
+ }
+
+ /* 03 LSM 生命安全系统库（23 项） */
+ if(t==='system'||t==='interlock'){
+  const list=[];
+  if(/vesda|fas|fps|hvac|smoke/.test(txt)){
+   list.push(C('NFPA 72','National Fire Alarm and Signaling Code (Ch. 17 & 23)','极早期吸气式烟雾探测（ASD/VESDA）传输时间、回路监控与声光联动规范','nfpa72'));
+   list.push(C('NFPA 318','Chapter 4 & 7 (Detection, Suppression & Smoke Control)','高风速洁净室回风夹层烟雾侦测布点与 MAU/FFU 防回流排烟联锁要求','nfpa318'));
+   list.push(C('FM Global DS 7-7','Cleanroom Early Warning Fire Detection','洁净室极早期火灾侦测灵敏度分级（Alert/Action/Fire-1/Fire-2）防损指南','fm77'));
+  }else if(/ups|edg|power|失电|晃电/.test(txt)){
+   list.push(C('NFPA 72 / 318','NFPA 72 Ch. 10 (Power Supplies) & NFPA 318','生命安全系统（LSM）双路应急供电、UPS 续航与失电 Fail-Safe 切气要求','nfpa72'));
+   list.push(C('FM Global DS 7-7','Utility Reliability & Emergency Power','晶圆厂晃电与市电中断期间关键排风、Scrubber 与侦测系统保电标准','fm77'));
+  }else{
+   list.push(C('SEMI S2','Gas Detection, Emergency Shutoff & Interlocks','GMS/GDS 传感器选型、HI/HIHI 阈值设定、RFO 限流与 Fail-Close 急切联锁规范','semi'));
+   list.push(C('NFPA 318','Chapter 8 (Hazardous Production Materials — HPM)','特气柜、VMB 双层套管负压抽气、漏液侦测（LDS）与跨系统联锁矩阵要求','nfpa318'));
+   list.push(C('FM Global DS 7-7','Life Safety & Gas Monitoring Interlocks','半导体厂房气体监控与防误报工程验证防损指南','fm77'));
+  }
+  return list;
+ }
+
+ /* 04 紧急应变与 ICS 库（31 项） */
+ if(t==='scenario'||t==='grading'||t==='icsrole'||t==='notice'){
+  const list=[];
+  if(t==='icsrole'||t==='grading'||t==='notice'){
+   list.push(C('FEMA NIMS / ICS','National Incident Management System (ICS Structure)','标准事件指挥体系（ICS）岗位职责、指挥权移交、分级响应与双语应急通报框架','fema'));
+   list.push(C('OSHA 1910.120(q)','29 CFR 1910.120(q)(3) (Procedures for Handling Emergency Response)','现场总指挥（IC）、安全官（SO）职权与危化品事故三区划定法定要求','osha120'));
+   list.push(C('NFPA 470','Hazardous Materials/WMD Standard for Responders','应急响应分级、人员集结与公众/厂区警报通信能力规范','nfpa470'));
+  }else{
+   list.push(C('OSHA 1910.120(q)','29 CFR 1910.120(q) (HAZWOPER Emergency Response)','企业 ERT 应急处置流程、双人同进同出、洗消（Decon）与医疗监护法定要求','osha120'));
+   list.push(C('NFPA 470','Hazardous Materials Response & Incident Command','危化品泄漏、火灾、缺氧与人员救援标准化现场处置规范','nfpa470'));
+   if(/火|fire|drypump/.test(txt)){
+    list.push(C('NFPA 318','Chapter 4 & 11 (Fire Protection & Suppression)','洁净室与 Sub-Fab 火灾处置、TMA 禁水灭火与排烟控制规范','nfpa318'));
+   }else if(/o2|缺氧|窒息/.test(txt)){
+    list.push(C('OSHA 1910.146','29 CFR 1910.146(k) (Rescue & Emergency Services)','受限空间与低氧环境救援、SCBA 强制佩戴与防次生伤亡规范','osha146'));
+   }else if(/电|power|压降|晃电/.test(txt)){
+    list.push(C('NFPA 70E','Article 110 & 130 (Electrical Emergency & De-energizing)','停电保厂、机台断电救援与防电弧触电安全要求','nfpa70e'));
+   }else{
+    list.push(C('PHMSA ERG 2024','Emergency Response Guidebook (Orange & Green Guides)','初期隔离警戒距离、急救红线与疏散方向判定依据','erg'));
+   }
+  }
+  return list;
+ }
+
+ /* 05 技能装备库（24 项） */
+ if(t==='skill'||t==='equip'){
+  const list=[];
+  if(/scba|呼吸|air|气瓶/.test(txt)){
+   list.push(C('OSHA 1910.134','29 CFR 1910.134 (Respiratory Protection)','正压式 SCBA 选型、气密测试（Fit Test）、IDLH 环境下双人待命（Two-in/Two-out）法定要求','osha134'));
+   list.push(C('NFPA 1981','Standard on Open-Circuit SCBA for Emergency Services','消防/应急正压 SCBA 低压报警（EOSTI 撤离红线）与呼吸性能技术标准','nfpa1981'));
+  }else if(/tic|热成像/.test(txt)){
+   list.push(C('NFPA 1801','Standard on Thermal Imagers for the Fire Service','消防与工业防爆红外热成像仪（TIC）图像模式、防爆与操作判读标准','nfpa1801'));
+   list.push(C('NFPA 318','Cleanroom Fire Detection & Investigation','洁净室暗火与 H₂ 隐形火焰排查实操参考','nfpa318'));
+  }else if(/ppe|防护服|lvl|热应激|防化/.test(txt)){
+   list.push(C('OSHA 1910.120','29 CFR 1910.120 Appendix B (Levels of Protection A–D)','A/B/C/D 四级化学防护服选型矩阵与降级条件法定指南','osha120'));
+   list.push(C('NFPA 1991','Standard on Vapor-Protective Ensembles','A 级全封闭气密防化服抗化学渗透与气密性验证权威标准','nfpa1991'));
+   list.push(C('ACGIH TLVs','Heat Stress and Strain Guideline','穿戴全封闭防化服高温热应激（Heat Stress）心率监护与轮换休整依据','acgih'));
+  }else if(/meter|侦检|四合一|pid|比色管/.test(txt)){
+   list.push(C('OSHA 1910.146','29 CFR 1910.146(c)(5) & App. B (Atmospheric Testing)','便携气体监测仪「O₂ → LEL → 毒气」检测顺序、调零与校正因子（CF）依据','osha146'));
+   list.push(C('NIOSH / OSHA','Direct-Reading Instruments & Sensor Limitations','催化燃烧缺氧/硅中毒盲区与 PID 电离能（10.6 eV）校正技术依据','niosh'));
+  }else{
+   list.push(C('NFPA 470','Hazardous Materials Responder Competencies & Equipment','危化品围堵吸附、D 类灭火、洗消与急救装备实操与点检标准','nfpa470'));
+   list.push(C('OSHA 1910.120(q)','29 CFR 1910.120(q)(6) (Technician Level Equipment)','ERT 技术员级抢险装备维护、防爆堵漏与应急医疗急救规范','osha120'));
+  }
+  return list;
+ }
+
+ /* 06 工作实务库（21 项） */
+ if(t==='practice'||t==='ledger'||t==='drill'||t==='report'){
+  const list=[];
+  if(/five_permits|动火|受限|断管|loto|cit/.test(txt)){
+   list.push(C('OSHA 1910.147 / 146','29 CFR 1910.147 (LOTO) & 1910.146 (Confined Spaces)','断管能量隔离上锁挂牌（LOTO）与受限空间许可作业法定条款','osha147'));
+   list.push(C('OSHA 1910.252','29 CFR 1910.252(a) (Hot Work & Fire Watch)','动火作业 35 ft (11 m) 清理半径、防火毯与完工看火留守（Fire Watch）强制规范','osha252'));
+   list.push(C('OSHA 1910.119','29 CFR 1910.119(f) & (k) (Operating Procedures & Hot Work)','高危工艺（PSM）安全作业许可与承揽商安全管理要素','osha119'));
+  }else if(/bypass|屏蔽/.test(txt)){
+   list.push(C('OSHA 1910.119(l)','29 CFR 1910.119(l) (Management of Change — MOC)','安全联锁临时屏蔽（Bypass）分级审批、风险补偿与时限闭环管理法定要求','osha119'));
+   list.push(C('FM Global DS 7-7','Fire Protection Impairment Management','生命安全与消防系统隔离（Impairment）红牌挂牌与补偿巡检防损规范','fm77'));
+  }else if(/ror|换瓶|gas/.test(txt)){
+   list.push(C('SEMI S2 / CGA','SEMI S2 & CGA Gas Cylinder Handling Guidelines','特气钢瓶更换 ≥30 次 Cycle Purge、一次性垫片与 Rate-of-Rise 真空衰减检漏规范','semi'));
+   list.push(C('NFPA 318','Chapter 8 (HPM Gas Cylinder Change-Out)','特气房换瓶负压保护、RFO 核验与防泄漏安全程序','nfpa318'));
+  }else if(t==='drill'||/ttx|blind|演练/.test(txt)){
+   list.push(C('FEMA NIMS / HSEEP','Homeland Security Exercise & Evaluation Program','桌面推演（TTX）、无脚本盲演 Injects 设计与 AAR 复盘闭环方法论','fema'));
+   list.push(C('OSHA 1910.120(q)','29 CFR 1910.120(q)(6)–(8) (Annual Refresher & Drills)','ERT 年度复训与实战演练能力考核法定要求','osha120'));
+  }else{
+   list.push(C('OSHA 1910.119(j)','29 CFR 1910.119(j) (Mechanical Integrity & Inspections)','应急装备台账、周期点检、值班巡检与 LSM 异常闭环追踪规范','osha119'));
+   list.push(C('NFPA 318','Chapter 4 & 8 (Facility EHS Operations)','半导体晶圆厂 ERC 日常值班交接与高风险点位巡检参考基准','nfpa318'));
+  }
+  return list;
+ }
+
+ /* 07 法规标准库（23 项） */
+ if(t==='standard'||t==='clause'){
+  if(/318/.test(txt))return[C('NFPA 318','Standard for the Protection of Semiconductor Fabrication Facilities','官方现行标准主页与修订周期查询','nfpa318'),C('FM Global DS 7-7','Semiconductor Fabrication Facilities','与 NFPA 318 配套应用的晶圆厂防损权威条款对照','fm77')];
+  if(/70e/.test(txt))return[C('NFPA 70E','Article 120 & 130 (Electrical Safety in the Workplace)','官方标准主页：停电验证（Live-Dead-Live）与 1–4 级电弧闪光 PPE 分级','nfpa70e'),C('OSHA 1910.147','29 CFR 1910.147 (LOTO)','联邦法规能量隔离与上锁挂牌配套要求','osha147')];
+  if(/fm|7-7/.test(txt))return[C('FM Global DS 7-7','FM Property Loss Prevention Data Sheet 7-7','FM 官方数据表目录（含 FM 4910/4922 阻燃风管与湿法台标准）','fm77'),C('NFPA 318','Semiconductor Fabrication Facilities','洁净室消防国家标准协同对照','nfpa318')];
+  if(/semi/.test(txt))return[C('SEMI Standards','SEMI S2 / S6 / S8 / S14 / S23 EHS Standards','国际半导体产业协会（SEMI）官方标准目录','semi'),C('IEC 60204-1','Safety of Machinery — Electrical Equipment','机台门互锁、STO 与电气安全国际标准对照','iec60204')];
+  if(/1991/.test(txt))return[C('NFPA 1991','Standard on Vapor-Protective Ensembles','NFPA 官方 A 级防化服标准主页','nfpa1991'),C('OSHA 1910.120','29 CFR 1910.120 App. B','OSHA 防护服分级法定附录','osha120')];
+  if(/erg/.test(txt))return[C('PHMSA ERG 2024','U.S. DOT PHMSA Emergency Response Guidebook','美国运输部 ERG 2024 官方下载与指南索引','erg'),C('NOAA CAMEO','CAMEO Chemicals Database','配套危化品反应性与急救数据库','cameo')];
+  if(/cga/.test(txt))return[C('CGA Standards','Compressed Gas Association (CGA P-1 / SB-2)','压缩气体协会官方钢瓶储运与缺氧防控技术标准','cga'),C('OSHA 1910.101 / 146','Compressed Gases & Confined Spaces','联邦法规配套安全条款','osha146')];
+  if(/osha|psm|hazwoper|1910/.test(txt))return[C('OSHA 1910.119','29 CFR 1910.119 (Process Safety Management)','高危化学品工艺安全管理 14 大要素官方全文','osha119'),C('OSHA 1910.120','29 CFR 1910.120(q) (HAZWOPER)','危化品应急响应与五级人员培训官方全文','osha120')];
+  return[C('ACGIH / NIOSH','NIOSH Pocket Guide & ACGIH TLVs / GBZ 2.1-2019','职业接触限值（TWA/MAC/IDLH）权威比对来源','niosh'),C('NFPA 318 / SEMI S2','Semiconductor Fab Safety Core Standards','半导体晶圆厂 EHS 法规标准体系核心参考','nfpa318')];
+ }
+
+ /* 08 事故案例库（18 项） */
+ if(t==='case'){
+  const list=[
+   C('OSHA 1910.119(m)','29 CFR 1910.119(m) (Incident Investigation)','48 小时内启动事故调查、根因屏障分析与整改追踪法定框架','osha119'),
+   C('U.S. CSB','Chemical Safety Board Investigation Methodology','重大工业与半导体化学事故根因剖析与行业警示方法论','csb')
+  ];
+  if(/ipa|spm|h2o2|waste|mix/.test(txt)){
+   list.push(C('NOAA CAMEO / NFPA 400','Chemical Reactivity & Incompatible Waste Segregation','氧化剂与有机溶剂误混放热爆沸机理及分类废液隔离依据','cameo'));
+  }else if(/n2|o2|confined|缺氧/.test(txt)){
+   list.push(C('OSHA 1910.146 / CGA SB-2','29 CFR 1910.146(b) & CGA SB-2','头部越过腔口即构成受限空间进入与氮气缺氧致命红线依据','osha146'));
+  }else if(/track|robot|interlock/.test(txt)){
+   list.push(C('SEMI S2 / IEC 60204-1','Safety Interlock Non-Bypassability','严禁短接或卡死机台门互锁与高速机械臂 STO 保护规范','iec60204'));
+  }else if(/tma|drypump|sih4|ash3|vmb|scrub|wet_fire|plenum|hotwork/.test(txt)){
+   list.push(C('NFPA 318 / SEMI S2','NFPA 318 Ch. 7/8/11 & SEMI S2','自燃特气/硅烷粉尘清灰、湿法台防干烧、VESDA 早期预警与 VMB 联锁规范','nfpa318'));
+  }else{
+   list.push(C('PHMSA ERG 2024 / NFPA 470','Hazard Assessment & Emergency Response','泄漏/异味定量溯源、医疗急救与防误疏散处置依据','erg'));
+  }
+  return list;
+ }
+
+ return[];
+}
+
+/* 批量为全部 01–08 知识库条目写入结构化 citations 数组 */
+function enrichCitationsV71(map){
+ for(const r of map.values()){
+  if(['doc','template','note','bookmark','custom','study'].includes(r.type))continue;
+  if(!r.data)r.data={};
+  const cits=buildCitationsForRecord(r);
+  if(cits.length)r.data.citations=cits;
+ }
+}
+
+const v70SeedRecords=seedRecords;
+seedRecords=function(){
+ const recs=v70SeedRecords();
+ const map=new Map(recs.map(r=>[r.id,r]));
+ enrichCitationsV71(map);
+ return[...map.values()];
+};
+
+/* ============================================================================
+   UI 渲染：详情页「权威依据与标准条款」卡片 + 09 工具区「参考依据」底栏
+   ============================================================================ */
+function renderCitationsCardHTML(r){
+ const cits=(r&&r.data&&Array.isArray(r.data.citations)&&r.data.citations.length)?r.data.citations:buildCitationsForRecord(r);
+ if(!cits||!cits.length)return'';
+ return '<section class="card v71-cite-card" id="v71-citations-card">'+
+  '<div class="card-hr"><h2 class="card-h">权威依据与标准条款</h2><span class="badge st-ok">V7.1 可溯源条款 · '+cits.length+' 项</span></div>'+
+  '<div class="v71-cite-list">'+
+   cits.map(c=>'<div class="v71-cite-row">'+
+    '<span class="v71-std-pill mono">'+esc(c.std)+'</span>'+
+    '<div class="v71-cite-body"><strong>'+esc(c.clause)+'</strong><div class="t-sub">'+esc(c.note)+'</div></div>'+
+    '<a class="btn sm v71-ext-link" href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">官方原文 ↗</a>'+
+   '</div>').join('')+
+  '</div>'+
+ '</section>';
+}
+
+const v70ViewRecordOrig=viewRecord;
+viewRecord=function(id){
+ v70ViewRecordOrig(id);
+ const r=S.records.get(id);
+ if(!r||['doc','template','note','bookmark','custom','study'].includes(r.type))return;
+ const v=$('#view');
+ if(v&&!$('#v71-citations-card')){
+  const mainCol=v.querySelector('.detail-main,.d-main,.grid-2 > div:first-child')||v;
+  mainCol.insertAdjacentHTML('beforeend',renderCitationsCardHTML(r));
+ }
+};
+
+/* 09 专业工具箱底栏参考依据 */
+function toolCiteBarHTML(items){
+ return '<div class="v71-tool-cite"><span class="v71-tc-lbl">📚 参考依据：</span>'+
+  items.map(c=>'<a class="v71-tc-chip" href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(c.note)+'"><strong>'+esc(c.std)+'</strong> · '+esc(c.clause)+' ↗</a>').join('')+
+ '</div>';
+}
+
+const v70IncompatViewOrig=incompatView;
+incompatView=function(){
+ return v70IncompatViewOrig()+toolCiteBarHTML([
+  C('NOAA CAMEO','Chemicals Reactivity Matrix','化学不相容与剧毒副产物反应预测','cameo'),
+  C('NFPA 400','Hazardous Materials Code','危险化学品分类隔离存储与禁混规范','nfpa400'),
+  C('NFPA 318','Ch. 8 & 11 (HPM Segregation)','半导体特气与废液分流隔离要求','nfpa318')
+ ]);
+};
+
+const v70Conv5Orig=conv5;
+conv5=function(){
+ return v70Conv5Orig()+toolCiteBarHTML([
+  C('OSHA 1910.146(b)','O₂ < 19.5% 缺氧红线','密闭与受限空间法定氧浓度阈值','osha146'),
+  C('CGA SB-2','Oxygen-Deficient Atmospheres','惰性气体与 LN₂/LAr 气化窒息评估','cga'),
+  C('SEMI Standards','SEMI E52 / MFC C.F.','热式质量流量计（N₂ 基准）气体转换因子原理','semi')
+ ]);
+};
+
+const v70ScbaTimersOrig=scbaTimersCardHTML;
+scbaTimersCardHTML=function(){
+ return v70ScbaTimersOrig().replace('</section>',toolCiteBarHTML([
+  C('OSHA 1910.134','Respiratory Protection','IDLH 双人进出与呼吸防护法定标准','osha134'),
+  C('NFPA 1981','Open-Circuit SCBA','正压 SCBA 气瓶性能与 EOSTI 低压撤离报警','nfpa1981')
+ ])+'</section>');
+};
+
+/* 更新 V7.1 品牌与备份文案 */
+const v70RenderSideOrig=renderSide;
+renderSide=function(){
+ v70RenderSideOrig();
+ const bs=$('#side .brand-s');
+ if(bs)bs.textContent='V7.1 · 235 条全量条款溯源版';
+};
+
+const v70RenderBackupOrig=renderBackup;
+renderBackup=function(){
+ return v70RenderBackupOrig()
+  .replace(/ERC_V7_纯净版\.zip/g,'ERC_V7.1_纯净版.zip')
+  .replace(/V7 纯净版 ZIP/g,'V7.1 纯净版 ZIP')
+  .replace(/增量补入 V7\.0 深化知识包/g,'增量补入 V7.1 全量条款溯源包');
+};
+
 (async function init(){
  await store.open();
  if(store.mode==='memory')$('#banner').innerHTML='<div class="banner">当前浏览器环境无法启用 IndexedDB，本次会话暂用内存模式运行；请通过「10 个人资料库 → 数据备份」导出 JSON 保存。</div>';
  for(const m of await store.all('meta'))S.meta[m.key]=m.value;
  S.dicts=Object.assign(clone(DEFAULT_DICTS),S.meta.dicts||{});
  for(const r of await store.all('records'))S.records.set(r.id,r);
- if(!S.meta.seeded&&S.records.size===0){for(const r of seedRecords())await putRecord(r);await setMeta('seeded',true);await setMeta('seededV6_3',true);}
+ if(!S.meta.seeded&&S.records.size===0){for(const r of seedRecords())await putRecord(r);await setMeta('seeded',true);await setMeta('seededV6_3',true);await setMeta('seededV7_0',true);await setMeta('seededV7_1',true);}
  else if(!S.meta.seededV6_3){const upIds=new Set(['proc_thin','proc_cvd','eq_pecvd','fac_scrub','fac_exh','abn_pm_gas','area_gr','sys_gds','sys_vesda','sys_fas','sys_lds','sys_scada','sop_fire','sop_chem','sop_odor','sop_injury','sk_fire','sk_spill','sk_med','eq_lvlbc','prac_patrol','prac_cit','case_scrub_nh4cl','note_2','study_2','proc_pvd','proc_epi','proc_litho','proc_diff','proc_imp','proc_wet','proc_cmp','eq_etcher','eq_wetbench','eq_implanter','eq_track','fac_ccss','fac_bsgs','fac_n2','fac_pcw','fac_awn','abn_wet_fire','abn_scrub_clog']);for(const r of seedRecords())if(!S.records.has(r.id)||upIds.has(r.id))await putRecord(r);await setMeta('seededV6_3',true);}
+ if(!S.meta.seededV7_0){const v7UpIds=new Set(['chem_cl2','chem_sih4','chem_nh3','chem_hf','chem_dhf','chem_b2h6','chem_nf3','chem_wf6','chem_hcl','chem_hbr','chem_h2','chem_n2','chem_tmah','chem_h2o2','chem_h2so4','chem_dcs','chem_teos','chem_tma','chem_pgmea','std_semi_s6']);for(const r of seedRecords()){if(!S.records.has(r.id)||v7UpIds.has(r.id))await putRecord(r);}await setMeta('seededV7_0',true);}
+ if(!S.meta.seededV7_1){for(const r of seedRecords()){if(!S.records.has(r.id)){await putRecord(r);}else if(r.data&&Array.isArray(r.data.citations)&&r.data.citations.length){const ex=S.records.get(r.id);if(!ex.data.citations||!ex.data.citations.length){ex.data.citations=r.data.citations;await putRecord(ex);}}}await setMeta('seededV7_1',true);}
  applyTheme(S.meta.theme||'auto');
  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>applyTheme(S.meta.theme||'auto'));
  route();})();
-</script>
-<script id="ui-aurora-particles">
-/* Decorative Aurora/Particles hero only; no app data or logic touched. */
-(function(){
- var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- var raf=0,last=0,canvas=null,ctx=null,pts=[],W=0,H=0;
- function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
- function size(){
-   if(!canvas)return;
-   var r=canvas.parentElement.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.5);
-   W=Math.max(1,r.width);H=Math.max(1,r.height);
-   canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-   var n=W<640?26:52;
-   pts=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.16,r:Math.random()*1.6+.6};});
- }
- function draw(t){
-   if(!canvas||!document.body.contains(canvas)){stop();canvas=null;return;}
-   if(document.hidden){raf=requestAnimationFrame(draw);return;}
-   if(t-last<33){raf=requestAnimationFrame(draw);return;}
-   last=t;ctx.clearRect(0,0,W,H);
-   var dark=document.documentElement.getAttribute('data-theme')==='dark';
-   var dot=dark?'rgba(190,214,221,':'rgba(47,85,97,';
-   for(var i=0;i<pts.length;i++){var p=pts[i];
-     p.x+=p.vx;p.y+=p.vy;
-     if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-     ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle=dot+'.45)';ctx.fill();
-     for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d2=dx*dx+dy*dy;
-       if(d2<110*110){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
-         ctx.strokeStyle=dot+(0.14*(1-d2/12100))+')';ctx.lineWidth=1;ctx.stroke();}}
-   }
-   raf=requestAnimationFrame(draw);
- }
- function mount(){
-   var head=document.querySelector('.v2-head');
-   if(!head){stop();canvas=null;return;}
-   if(head.querySelector('.aurora-canvas'))return;
-   stop();
-   canvas=document.createElement('canvas');canvas.className='aurora-canvas';canvas.setAttribute('aria-hidden','true');
-   head.insertBefore(canvas,head.firstChild);
-   ctx=canvas.getContext('2d');size();
-   if(reduced){last=0;var t=performance.now()+40;draw(t);stop();return;}
-   raf=requestAnimationFrame(draw);
- }
- var view=document.getElementById('view');
- if(view&&window.MutationObserver)new MutationObserver(mount).observe(view,{childList:true});
- window.addEventListener('resize',function(){if(canvas)size();});
- mount();
-})();
 </script>
 </body>
 </html>
