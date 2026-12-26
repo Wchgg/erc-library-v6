@@ -3,7 +3,7 @@
 <head><script>(function(){var H="f157c83137729867c7f3d4aa78a2acc37099860e00a4eefd0a598b7695a93496";if(sessionStorage.getItem("site_auth")==H)return;document.documentElement.style.visibility="hidden";window.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:999999;font-family:sans-serif;visibility:visible";d.innerHTML="<div style='font-size:20px'>请输入密码</div><input id=pw type=password style='padding:10px 14px;font-size:16px;border-radius:8px;border:none'><button id=go style='padding:10px 28px;font-size:16px;border-radius:8px;border:none;background:#3a7ca5;color:#fff'>进入</button><div id=err style='color:#f66'></div>";document.body.appendChild(d);document.documentElement.style.visibility="visible";async function check(){var v=document.getElementById("pw").value;var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));var x=[...new Uint8Array(b)].map(e=>e.toString(16).padStart(2,"0")).join("");if(x==H){sessionStorage.setItem("site_auth",H);d.remove();}else{document.getElementById("err").textContent="密码错误";}}document.getElementById("go").onclick=check;document.getElementById("pw").onkeydown=function(e){if(e.key=="Enter")check();};});})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ERC 个人知识库 V7.1</title>
+<title>ERC WORKSPACE V8.2 · 个人业务工作站</title>
 <meta name="description" content="个人 ERC 紧急应变知识库：危化品、制程风险、生命安全系统、应变 SOP、装备、实务、法规、案例、工具与原件管理。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='12' font-weight='bold'%3EERC%3C/text%3E%3C/svg%3E">
 <style>
@@ -300,6 +300,272 @@ body{font-size:15px}.app{grid-template-columns:238px minmax(0,1fr)}.side{padding
  .v71-ext-link{display:none!important}
 }
 
+
+/* ===== V7.2 工具箱子分类增强与全库体检补全样式 ===== */
+.v72-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.v72-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);font-size:12px;cursor:pointer;color:var(--text)}
+.v72-pill:hover{border-color:var(--accent);color:var(--accent)}
+.v72-pill.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.v72-risk{padding:12px 14px;border-radius:10px;margin-bottom:12px;border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--panel-2)}
+.v72-risk.sev-fatal{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,var(--panel))}
+.v72-risk.sev-high{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 11%,var(--panel))}
+.v72-risk.sev-ok{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
+.v72-par-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.v72-par-kpi{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2)}
+.v72-par-kpi small{display:block;font-size:11px;color:var(--muted)}
+.v72-par-kpi b{font-size:20px;font-family:var(--mono)}
+.v72-par-kpi.miss b{color:var(--bad)}
+.v72-scba-rule{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.v72-scba-rule>div{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);font-size:12px}
+.v72-scba-rule b{display:block;font-size:15px;font-family:var(--mono);margin-top:2px}
+.v72-eq-hit{border-left:4px solid var(--accent)!important;background:color-mix(in srgb,var(--accent) 6%,var(--panel))!important}
+.v72-timer-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);font-family:var(--mono);font-size:12px}
+@media(max-width:720px){
+ .v72-par-grid,.v72-scba-rule{grid-template-columns:1fr}
+}
+
+
+/* ===== ERC V7.3 Liquid Glass Visual Theme (Hyalite True Refraction + Safari Frosted Fallback) ===== */
+
+/* 1. 克制的半导体晶圆网格 + 环境漫射光背景（给真折射提供光影锚点，绝不抢夺文字焦点） */
+html[data-glass="on"] body,
+html[data-glass="soft"] body{
+ background-color:var(--bg);
+ background-image:
+  radial-gradient(640px 420px at 14% 8%, rgba(8,127,131,.13), transparent 68%),
+  radial-gradient(560px 380px at 86% 16%, rgba(184,107,34,.10), transparent 66%),
+  radial-gradient(720px 460px at 62% 88%, rgba(14,106,148,.09), transparent 70%),
+  linear-gradient(rgba(23,45,56,.032) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(23,45,56,.032) 1px, transparent 1px);
+ background-size:auto,auto,auto,32px 32px,32px 32px;
+ background-attachment:fixed;
+}
+html[data-theme="dark"][data-glass="on"] body,
+html[data-theme="dark"][data-glass="soft"] body{
+ background-image:
+  radial-gradient(680px 440px at 16% 10%, rgba(47,143,189,.18), transparent 68%),
+  radial-gradient(560px 380px at 86% 18%, rgba(245,158,11,.11), transparent 66%),
+  radial-gradient(720px 480px at 56% 90%, rgba(8,127,131,.14), transparent 70%),
+  linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+}
+
+/* 2. 真折射液态玻璃核心类（严格只在宿主消费 --hyalite，子元素重置防继承） */
+html[data-glass="on"] .hg-lens,
+html[data-glass="soft"] .hg-lens{
+ backdrop-filter:var(--hyalite, blur(18px) saturate(175%));
+ -webkit-backdrop-filter:var(--hyalite, blur(18px) saturate(175%));
+ box-shadow:var(--hyalite-edge, inset 0 1px 0 rgba(255,255,255,.62)), 0 8px 26px rgba(15,32,44,.08);
+ border-color:rgba(255,255,255,.52);
+}
+html[data-glass="on"] .hg-lens>*,
+html[data-glass="soft"] .hg-lens>*{
+ --hyalite:initial;
+ --hyalite-edge:initial;
+}
+html[data-theme="dark"][data-glass="on"] .hg-lens,
+html[data-theme="dark"][data-glass="soft"] .hg-lens{
+ box-shadow:var(--hyalite-edge, inset 0 1px 0 rgba(255,255,255,.16)), 0 10px 30px rgba(0,0,0,.38);
+ border-color:rgba(255,255,255,.14);
+}
+
+/* 3. 悬浮顶栏：滚动内容经过下方时呈现真实边缘折射 */
+html[data-glass="on"] .top,
+html[data-glass="soft"] .top{
+ background:rgba(248,251,252,.58);
+ border-bottom:1px solid rgba(255,255,255,.55);
+}
+html[data-theme="dark"][data-glass="on"] .top,
+html[data-theme="dark"][data-glass="soft"] .top{
+ background:rgba(15,23,32,.56);
+ border-bottom:1px solid rgba(255,255,255,.11);
+}
+
+/* 4. 首页十大板块卡、KPI 指标卡与工具启动砖：轻盈液态透镜 */
+html[data-glass="on"] .mcard,
+html[data-glass="soft"] .mcard,
+html[data-glass="on"] .stat,
+html[data-glass="soft"] .stat,
+html[data-glass="on"] .v5-tool-tile,
+html[data-glass="soft"] .v5-tool-tile{
+ background:rgba(255,255,255,.64);
+ border-radius:16px;
+ transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+html[data-glass="on"] .mcard:hover,
+html[data-glass="soft"] .mcard:hover,
+html[data-glass="on"] .v5-tool-tile:hover,
+html[data-glass="soft"] .v5-tool-tile:hover{
+ background:rgba(255,255,255,.78);
+ transform:translateY(-2px);
+}
+html[data-theme="dark"][data-glass="on"] .mcard,
+html[data-theme="dark"][data-glass="soft"] .mcard,
+html[data-theme="dark"][data-glass="on"] .stat,
+html[data-theme="dark"][data-glass="soft"] .stat,
+html[data-theme="dark"][data-glass="on"] .v5-tool-tile,
+html[data-theme="dark"][data-glass="soft"] .v5-tool-tile{
+ background:rgba(22,31,42,.58);
+}
+html[data-theme="dark"][data-glass="on"] .mcard:hover,
+html[data-theme="dark"][data-glass="soft"] .mcard:hover,
+html[data-theme="dark"][data-glass="on"] .v5-tool-tile:hover,
+html[data-theme="dark"][data-glass="soft"] .v5-tool-tile:hover{
+ background:rgba(30,42,56,.72);
+}
+
+/* 5. 正文常规卡片：高可读轻磨砂玻璃（保持表格与大量文字 60fps 流畅滚动） */
+html[data-glass="on"] .card,
+html[data-glass="soft"] .card{
+ background:rgba(255,255,255,.76);
+ backdrop-filter:blur(14px) saturate(150%);
+ -webkit-backdrop-filter:blur(14px) saturate(150%);
+ border:1px solid rgba(255,255,255,.62);
+ border-radius:15px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75), 0 6px 22px rgba(15,32,44,.06);
+}
+html[data-theme="dark"][data-glass="on"] .card,
+html[data-theme="dark"][data-glass="soft"] .card{
+ background:rgba(20,28,38,.74);
+ border:1px solid rgba(255,255,255,.10);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 26px rgba(0,0,0,.32);
+}
+
+/* 6. 浮层（Ctrl+K 命令面板、侧滑抽屉、Toast）：最高折射表现力 */
+html[data-glass="on"] .cmdk-box,
+html[data-glass="soft"] .cmdk-box{
+ background:rgba(255,255,255,.72)!important;
+ border-radius:18px!important;
+}
+html[data-theme="dark"][data-glass="on"] .cmdk-box,
+html[data-theme="dark"][data-glass="soft"] .cmdk-box{
+ background:rgba(18,26,36,.72)!important;
+}
+html[data-glass="on"] .toast,
+html[data-glass="soft"] .toast{
+ background:rgba(20,34,46,.76);
+ border:1px solid rgba(255,255,255,.22);
+ border-radius:999px;
+ padding:10px 20px;
+}
+
+/* 7. 侧边栏深色烟熏玻璃质感 */
+html[data-glass="on"] .side,
+html[data-glass="soft"] .side{
+ background:linear-gradient(180deg, rgba(16,28,39,.92), rgba(11,20,29,.96));
+ border-right:1px solid rgba(255,255,255,.09);
+}
+html[data-glass="on"] .nav a.on,
+html[data-glass="soft"] .nav a.on{
+ background:rgba(255,255,255,.12);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+/* 8. 按钮与输入控件柔和玻璃态 */
+html[data-glass="on"] .btn:not(.btn-primary):not(.btn-ghost),
+html[data-glass="soft"] .btn:not(.btn-primary):not(.btn-ghost),
+html[data-glass="on"] .icon-btn,
+html[data-glass="soft"] .icon-btn{
+ background:rgba(255,255,255,.68);
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+}
+html[data-theme="dark"][data-glass="on"] .btn:not(.btn-primary):not(.btn-ghost),
+html[data-theme="dark"][data-glass="soft"] .btn:not(.btn-primary):not(.btn-ghost),
+html[data-theme="dark"][data-glass="on"] .icon-btn,
+html[data-theme="dark"][data-glass="soft"] .icon-btn{
+ background:rgba(26,37,50,.68);
+}
+.v73-glass-btn{font-size:12px!important;padding:0 9px!important;width:auto!important;gap:4px;display:inline-flex;align-items:center}
+
+/* 9. 打印模式下彻底关闭玻璃特效，确保白底黑字清晰 */
+@media print{
+ html[data-glass] body{background:#fff!important;background-image:none!important}
+ html[data-glass] .card,html[data-glass] .mcard,html[data-glass] .stat{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border-color:#ccc!important}
+}
+
+
+/* ===== ERC WORKSPACE V8.0 (P0 + P1) 三栏联动工作区、广播系统与移动端适配样式 ===== */
+.ws-inc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.ws-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-size:12.5px;cursor:pointer;transition:.15s}
+.ws-pill:hover{border-color:var(--primary)}
+.ws-pill.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.ws-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.ws-pill.lv1 .dot{background:var(--bad)}.ws-pill.lv2 .dot{background:var(--warn)}.ws-pill.closed .dot{background:var(--muted)}
+.ws-pill.on .dot{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+
+/* 三栏事件应变工作区 */
+.ws-grid{display:grid;grid-template-columns:208px minmax(0,1fr) 328px;gap:14px;align-items:start}
+.ws-grid.right-collapsed{grid-template-columns:208px minmax(0,1fr)}
+.ws-grid.right-collapsed .ws-right{display:none}
+.ws-left{position:sticky;top:70px;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.ws-nav-btn{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--text);font:inherit;font-size:13px;text-align:left;cursor:pointer;transition:.15s}
+.ws-nav-btn:hover{background:var(--surface-2)}
+.ws-nav-btn.on{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.ws-nav-btn .sn{font-family:var(--mono);font-size:11.5px;opacity:.7;width:20px}
+.ws-nav-btn .mk{margin-left:auto;font-size:11px;color:var(--ok)}
+.ws-left-sep{height:1px;background:var(--border);margin:6px 4px}
+.ws-center{min-width:0}
+.ws-right{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+
+/* 右侧实时 Timeline & 知识卡片 */
+.ws-tl-item{position:relative;padding:8px 10px 8px 14px;border-left:3px solid var(--primary);background:var(--surface-2);border-radius:0 8px 8px 0;margin-bottom:8px;font-size:12.5px}
+.ws-tl-item.kind-bc{border-left-color:var(--accent)}
+.ws-tl-item.kind-warn{border-left-color:var(--bad)}
+.ws-tl-item.kind-ok{border-left-color:var(--ok)}
+.ws-tl-meta{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.ws-tl-meta b{color:var(--text)}
+
+/* SOP 流程节点与 Checklist 同屏联动 */
+.ws-sop-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.ws-flow-node{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);margin-bottom:8px;cursor:pointer;transition:.15s}
+.ws-flow-node:hover{border-color:var(--primary)}
+.ws-flow-node.on{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 2px var(--primary-soft)}
+.ws-ck-row{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);margin-bottom:6px;font-size:13px;cursor:pointer}
+.ws-ck-row.done{opacity:.65;text-decoration:line-through}
+
+/* 广播状态机徽章 */
+.bc-st-draft{background:var(--gray-soft);color:var(--muted)}
+.bc-st-auth{background:var(--warn-soft);color:var(--warn)}
+.bc-st-done{background:var(--ok-soft);color:var(--ok)}
+.ws-bc-warn{padding:9px 12px;border-radius:9px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;margin-bottom:10px}
+
+/* 当班工作总览卡片 */
+.ws-duty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+
+/* Liquid Glass 兼容 */
+html[data-glass="on"] .ws-inc-bar,html[data-glass="soft"] .ws-inc-bar,
+html[data-glass="on"] .ws-left,html[data-glass="soft"] .ws-left{
+ background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border-color:rgba(255,255,255,.6);
+}
+html[data-theme="dark"][data-glass="on"] .ws-inc-bar,html[data-theme="dark"][data-glass="soft"] .ws-inc-bar,
+html[data-theme="dark"][data-glass="on"] .ws-left,html[data-theme="dark"][data-glass="soft"] .ws-left{
+ background:rgba(20,28,38,.74);border-color:rgba(255,255,255,.11);
+}
+
+/* 移动端底部导航 + 右栏侧滑抽屉（不照搬桌面三栏） */
+.ws-mob-bar,.ws-mob-fab{display:none}
+@media (max-width:1180px){
+ .ws-grid{grid-template-columns:190px minmax(0,1fr)}
+ .ws-right{position:fixed;right:0;top:56px;bottom:56px;width:min(360px,92vw);max-height:none;z-index:45;padding:12px;background:var(--bg);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);transform:translateX(105%);transition:transform .22s ease}
+ body.ws-right-open .ws-right{transform:none;display:flex!important}
+ .ws-mob-fab{display:inline-flex;position:fixed;right:16px;bottom:70px;z-index:44;height:42px;padding:0 14px;border-radius:999px;align-items:center;gap:6px;background:var(--primary);color:#fff;border:0;font-weight:600;box-shadow:var(--shadow-lg);cursor:pointer}
+ .ws-sop-split{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+ .ws-grid,.ws-grid.right-collapsed{grid-template-columns:1fr}
+ .ws-left{display:none}
+ .ws-duty-grid{grid-template-columns:1fr}
+ .ws-mob-bar{display:flex;position:fixed;left:0;right:0;bottom:0;height:56px;z-index:46;background:var(--surface);border-top:1px solid var(--border);padding:4px 6px;gap:2px;overflow-x:auto;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+ .ws-mob-bar button{flex:1 0 auto;min-width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;color:var(--muted);font-size:11px;border-radius:8px;cursor:pointer;padding:4px 6px}
+ .ws-mob-bar button.on{background:var(--primary-soft);color:var(--primary);font-weight:600}
+ .view{padding-bottom:120px}
+}
+@media print{
+ .ws-inc-bar,.ws-left,.ws-right,.ws-mob-bar,.ws-mob-fab{display:none!important}
+ .ws-grid{display:block!important}
+}
+
 </style>
 </head>
 <body>
@@ -312,7 +578,7 @@ body{font-size:15px}.app{grid-template-columns:238px minmax(0,1fr)}.side{padding
 <nav class="crumbs" id="crumbs"></nav>
 <div class="top-search"><input class="inp" id="gsearch" type="search" placeholder="全库搜索：名称、CAS、UN、关键字…"></div>
 <button class="cmdk-trigger" data-v7="cmdk-open" title="全局命令面板 (Ctrl/Cmd + K)">⌘ 速查 <kbd>⌘K</kbd></button>
-<a class="btn sm dl-zip-btn" href="ERC_V7.1_纯净版.zip" download="ERC_V7.1_纯净版.zip" title="下载 V7.1 纯净版完整压缩包（含离线 ERG 索引）">⬇ V7.1 纯净版 ZIP</a><button class="btn sm" data-act="dl-src" title="仅下载 index.html 源码">⬇ index.html</button>
+<a class="btn sm dl-zip-btn" href="ERC_V8.2_Workspace_纯净版.zip" download="ERC_V8.2_Workspace_纯净版.zip" title="下载 V7.1 纯净版完整压缩包（含离线 ERG 索引）">⬇ V8.2 纯净版 ZIP</a><button class="btn sm" data-act="dl-src" title="仅下载 index.html 源码">⬇ index.html</button>
 <button class="icon-btn" data-act="theme-cycle" id="theme-btn" title="切换主题">◐</button>
 </header>
 <div id="banner"></div>
@@ -3099,7 +3365,7 @@ const v6OldRenderBackup=renderBackup;
 renderBackup=function(){
  return v6OldRenderBackup()
   .replace('单文件 HTML 的数据保存在当前浏览器的 IndexedDB 中；清理浏览器数据或更换电脑前，请导出 JSON 备份。','数据保存在当前浏览器的 IndexedDB（知识条目与原件/挂载图档）及 localStorage（事件归档、值班交接、SCBA 人员管制、屏蔽台账、SOP 打点）中；导出完整备份会一并打包保存。')
-  .replace('仅导出结构化数据</button></div>','仅导出结构化数据</button><a class="btn dl-zip-btn" href="ERC_V7.1_纯净版.zip" download="ERC_V7.1_纯净版.zip">⬇ V7.1 纯净版 ZIP</a><button class="btn" data-act="dl-src">⬇ index.html 源码</button></div>')
+  .replace('仅导出结构化数据</button></div>','仅导出结构化数据</button><a class="btn dl-zip-btn" href="ERC_V8.2_Workspace_纯净版.zip" download="ERC_V8.2_Workspace_纯净版.zip">⬇ V8.2 纯净版 ZIP</a><button class="btn" data-act="dl-src">⬇ index.html 源码</button></div>')
   .replace('补入示例数据','增量补入 V6 深化知识包');
 };
 document.addEventListener('click',e=>{
@@ -4576,6 +4842,2735 @@ renderBackup=function(){
   .replace(/增量补入 V7\.0 深化知识包/g,'增量补入 V7.1 全量条款溯源包');
 };
 
+/* ===== V7.2 全库体检修复（零断链 + 受控溯源归位）与 04/06/07/09/10 薄弱项补全 ===== */
+function seedPackV72(){
+ const t=Date.now(),pv=(src,ver,cond,basis='标准推荐',st='已核实',rev='2026-12-25',next='2027-12-25')=>({src,ver,cond,basis,state:st,reviewed:rev,nextReview:next});
+ const R=(id,type,data)=>({id,type,createdAt:t,updatedAt:t,data:{security:'公开',...data}});
+ return[
+  /* --- 04 补全厂务异常与自然灾害分级标准（补齐 4 大核心分级体系） --- */
+  R('grad_utility','grading',{name:'厂务动力异常（压降/停电/排风中断/PCW中断）分级标准',eventType:'厂务异常',site:'A 厂',
+   levels:[{lv:'三级（局部受控级）',cond:'单台非关键辅机跳停、瞬时晃电 < 100 ms 且关键排风/GDS/FAS 100% 由 UPS/抗晃电模块稳住，无电梯困人与排风失压',org:'ERC 值班 + 厂务值班长 + 产线值班',res:'SCADA 生命安全过滤视图、现场核查小组'},
+           {lv:'二级（厂区应急级）',cond:'市电中断柴发接管、任一 Toxic/Acid/VOC 排风主风机跳脱致负压丢失、或全厂出现电梯困人/局部尾气背压外溢',org:'启动厂区 ICS（IC/SO/Ops/厂务顾问），暂停相关区高危 PM 并视负压情况疏散 Sub-fab/洁净室',res:'电梯救援组、便携侦检仪、SCBA 先遣组、应急照明与对讲'},
+           {lv:'一级（全厂灾难级）',cond:'全厂主备电源及柴发同时失效、全厂有毒排风长时间停摆且伴随特气/化学品多点外溢或火灾',org:'全厂紧急疏散、总指挥部全面接管、请求外部消防与供电应急支援',res:'全员 ERT + 外部救援力量'}],
+   _prov:{lv:pv(['std_semi_s2','std_semi_s6'],'厂区厂务应急预案 V4','A 厂动力/Sub-fab/Cleanroom','厂区规定')}}),
+
+  R('grad_quake','grading',{name:'有感地震与自然灾害（台风/内涝）厂区应变分级标准',eventType:'自然灾害',site:'A 厂',
+   levels:[{lv:'三级（轻微有感级）',cond:'厂区地震仪实测峰值加速度 25–79 gal（有感震动但未触发自动切气），无管路泄漏、无建筑损伤',org:'ERC 值班 + 厂务特巡组 + 区域安全员',res:'广播安抚、特气房/CDS/湿法区外观快巡'},
+           {lv:'二级（强震切气级）',cond:'地震仪实测 ≥ 80–150 gal 触发 BSGS/GC/CDS 自动紧急总切断，或出现局部掉天花板、药液晃出、单点 GDS/LDS 报警',org:'启动厂区 ICS，全厂有序疏散至室外安全集合点执行 PAR 人员清点，双人带表联合巡检',res:'ERT 侦检组、SCBA、便携四合一/酸气表、保压检漏设备'},
+           {lv:'一级（破坏性大震级）',cond:'建筑结构开裂受损、特气/溶剂主管震裂起火或多人受困伤亡',org:'全厂应急撤离、危机管理委员会启动、同步报 119/120 与园区应急中心',res:'全厂应急力量 + 外部专业消防搜救与医疗'}],
+   _prov:{lv:pv(['std_semi_s2','std_nfpa318'],'厂区防震防汛预案 V4','A 厂全区','厂区规定')}}),
+
+  /* --- 06 补齐台账与报告规范/样例薄弱项 --- */
+  R('led_classd','ledger',{name:'Sub-fab ALD / MOCVD 禁水区 D 类特种干粉与干砂箱 #D01–#D06',equip:'eq_classd',qty:6,location:'A 厂 Sub-fab Thin Film / Epi MO 源柜走廊 10m 内',site:'A 厂',status:'正常',expiry:'2028-06-30',lastCheck:'2026-12-20',cycle:14,note:'驱动氮气压力绿区，长杆缓流喷嘴畅通，干砂桶防潮密封完好，周边 15m 已撤除水基灭火器'}),
+  R('led_aed','ledger',{name:'厂区关键点位全自动体外除颤仪（AED）#AED-01–#AED-08',equip:'eq_medkit',qty:8,location:'ERC 中控室 / Cleanroom 风淋口 / Sub-fab 主通道 / 餐厅大堂',site:'A 厂',status:'正常',expiry:'2027-08-15',lastCheck:'2026-12-22',cycle:7,note:'8 台状态绿灯自检正常，成人/儿童电极片均在效期内'}),
+  R('rep_weekly_guide','report',{title:'【编写规范】ERC 周报 / 月报核心 KPI 与异常趋势分析要点',kind:'编写规范',date:'2026-12-01',body:'1. 报警总量与真伪结构：统计 GDS / VESDA / FAS / LDS 各系统报警次数，拆出「真警 / 施工误报 / 传感器故障 / 电容结露假阳性」占比，锁定 Top 3 高频误报点位推动根治；\n2. Bypass 屏蔽治理指标：统计当周/当月总屏蔽单数、平均隔离时长、超 12 小时/超期未恢复红牌次数与闭环率；\n3. 高风险施工 CIT 稽核：汇总动火、受限空间、特气/MFC 拆改（≥30次 Purge）与机台 PM 门互锁违章拦截清单；\n4. 战备完好率：SCBA ≥270 bar 达标率、急救特效药剂（六氟灵/钙凝胶）效期预警、ERT 训练出勤与演练 AAR 闭环进度。',related:['prac_bypass','prac_cit','prac_warehouse']}),
+  R('rep_aar_sample','report',{title:'【优秀样例】AAR（After Action Review）实战与演练复盘报告标准结构',kind:'样例',date:'2026-11-20',body:'《AAR 应急行动复盘报告》\n一、事件/演练概况（时间、地点、级别、参与编组、实际演练/处置耗时）\n二、关键节点掐表评估（接警→初判→首报→广播→到场→着装→洗消建站→控源→PAR清点）\n三、做得好的亮点（Sustain：值得固化的经验）\n四、暴露的短板与卡点（Improve：区分「硬件联锁 / 器材定位 / 通讯协同 / SOP 模糊 / 技能熟练度」）\n五、CAPA 改善行动与知识库回写清单（每项必须绑定责任人、完成日，以及需修订的 04 SOP / 06 Checklist / 01 SPEC 编号）',related:['prac_drill_method','drill_q4','drill_ics_fire']}),
+
+  /* --- 07 为尚无重点条款的 7 部核心标准补齐关键条款（条款 9 → 16） --- */
+  R('cl_nfpa1991_a','clause',{standard:'std_nfpa1991',no:'Chapter 7 / 8 气密防化服渗透阻隔与充气保压验证',excerpt:'NFPA 1991 认证的蒸气气密防护服（A 级）须通过标准规定工业毒气/液体列表的渗透突破时间测试（≥60 min 无突破），且配备内置 SCBA 保护、防爆气密拉链及年度/实战后压力衰减气密性复检。',interpret:'支撑 05 A 级气密服在 Cl₂、NH₃、AsH₃、HF 蒸气高危热区的选型依据及仓库年度/实战后强制气密复测标准。',keywords:['NFPA 1991','A级防护','气密测试','渗透时间']}),
+  R('cl_erg_green','clause',{standard:'std_erg',no:'Table 1 / Table 2 / Table 3 绿页 TIH 物质昼夜隔离与下风防护距离',excerpt:'凡带绿色高亮标识的吸入毒性危害（TIH）物质，必须按「小量泄漏（≤208 L）/ 大量泄漏（>208 L）」与「白天 / 夜间（逆温层扩散距离显著拉长）」分别查取初始隔离距离与下风向防护行动距离；遇水反应产毒气物质须同步查 Table 2。',interpret:'支撑 09 ERG 检索速览卡与 01 危化品隔离参数字段；半导体厂夜班发生 Cl₂/NH₃/AsH₃ 外溢时，下风防护距离必须按夜间值放大！',keywords:['ERG 2024','绿页','TIH','昼夜隔离','Table 1']}),
+  R('cl_tw_tmah','clause',{standard:'std_tw_osh',no:'TMAH 作业危害预防指引 第 4 / 6 / 7 点 经皮致死防护与送医交底',excerpt:'四甲基氢氧化铵（TMAH）具强烈经皮吸收神经肌肉阻滞毒性，即使 2.38% 显影液大面积沾染或 25% 原液局部喷溅亦可迅速诱发呼吸肌麻痹致死；管路拆检必须排空泄压零残压、穿戴连帽全身防化服，暴露后立即剪衣裸肤冲淋 ≥15–30 分钟并即刻送医监护呼吸。',interpret:'支撑 01 chem_tmah、04 sop_injury 与 08 case_tmah 的「剪衣裸冲 + 盯防呼吸骤停 + 随车 SDS 交底」铁律。',keywords:['TMAH','经皮吸收','呼吸麻痹','剪衣冲洗']}),
+  R('cl_semi_s6_tracer','clause',{standard:'std_semi_s6',no:'Section 8 / 9 排风负压监控与示踪气体（SF₆/N₂O）捕获验证',excerpt:'使用危险工艺气体的机台围罩与 Gas Box 须通过示踪气体（Tracer Gas）释放测试验证排风捕获效率，确保正常及单点失效下操作员呼吸区浓度低于 TLV/OEL；排风流量/压差监测信号须硬线接入安全切气联锁。',interpret:'支撑 03 il_exh_low 排风低差压切气联锁与 02 fac_exh 四路分流排风负压底线。',keywords:['SEMI S6','示踪气体','排风负压','Gas Box']}),
+  R('cl_cgap1_cyl','clause',{standard:'std_cgap1',no:'Section 5 / 6 钢瓶双绑带固定、CGA 防错接头与氧化气禁油',excerpt:'压缩与液化特气钢瓶在储存与使用中必须采用上下双道阻燃绑带/链条可靠固定防地震倾倒；严禁使用转接头强行跨接不同 CGA 专用阀口；氧气、NF₃、N₂O 等氧化性气体阀门与减压器绝对严禁沾染油脂或有机物。',interpret:'支撑特气房换瓶防错与震后特巡钢瓶固定架核查。',keywords:['CGA P-1','钢瓶固定','CGA接头','氧化气禁油']}),
+  R('cl_bypass_12h','clause',{standard:'std_bypass',no:'第 5.2 / 6.1 条 单班次 12 小时屏蔽上限与补偿监护红线',excerpt:'任何 GDS、VESDA、FAS、LDS 及机台一级安全联锁临时屏蔽（Bypass）必须凭签批隔离单执行，单次有效期严禁超过一个班次（12 小时）；屏蔽期间现场必须落实等效补偿监护（便携侦检仪或专职看火人），严禁未经审批私自插片或跳线短接。',interpret:'支撑 06 prac_bypass、09 屏蔽与异常追踪台账 12h 上限告警与交接班逐条清查。',keywords:['ERC-SPEC-09','Bypass','12小时','补偿监护']}),
+  R('cl_fm77_cr','clause',{standard:'std_fm77',no:'Section 2.2 / 2.4 洁净室 FM4910 阻燃机台与下夹层消防保护',excerpt:'洁净室湿法台与高价值机台优先采用通过 FM 4910 低火焰蔓延/低烟毒认证的阻燃塑料（如阻燃 PVDF/CPVC/阻燃 PP）制造；洁净室天花板、回风夹道与 Sub-fab 应配齐极早期烟雾侦测（VESDA）及双联锁预作用自动喷水保护。',interpret:'解释为什么传统非阻燃 PP 湿法台干烧会迅速产生剧毒浓黑烟污染整座洁净室，支撑 03 sys_fas/sys_vesda 与 04 sop_fire。',keywords:['FM 7-7','FM4910','阻燃材料','预作用喷淋']}),
+
+  /* --- 09 模板框架补齐至 8 套标准模板 --- */
+  R('tpl_quick','template',{name:'ERC 接警黄金 3 分钟速报模板',kind:'速报',body:'【ERC 接警速报】{等级}\n时间：{时间}　　厂区/区域：{厂区} / {区域} {具体位置}\n系统与点位：{报警系统} / {点位编号}（峰值：{峰值}）\n事件与介质：{事件类型} / {化学品}\n联锁与现场状态：{联锁状态}\n已派力量与措施：{已采取措施}\n汇报人：{汇报人}（持续更新中）'}),
+  R('tpl_weekly','template',{name:'ERC 值班周报标准模板',kind:'报告',body:'《ERC 安全运营周报》 周期：{起始日} ～ {截止日}\n一、本周报警与研判汇总\n- GDS / VESDA / FAS / LDS 报警总数：{报警总数}（真警 {真警数} / 施工误报 {施工误报} / 仪表故障 {故障数}）\n- 高频异常点位与整改跟踪：{高频点位}\n二、安全系统屏蔽（Bypass）与 Fault 治理\n- 本周新增屏蔽 {屏蔽数} 项，超期红牌 {超期数} 项，当前未恢复 {未恢复数} 项：{未恢复明细}\n三、高风险施工 CIT 稽核与巡检缺失\n- 动火 / 受限空间 / 拆管 / 机台 PM 稽核情况：{稽核汇总}\n四、ERT 训练、演练与战备器材完好率\n- SCBA / 侦检仪 / 急救药剂效期与训练情况：{战备训练}\n五、下周重点风险与待办：{下周重点}\n编制人：{编制人}'}),
+  R('tpl_monthly','template',{name:'ERC 安全运营月报标准模板',kind:'报告',body:'《ERC 安全运营月报》 {年份} 年 {月份} 月\n一、月度安全态势与核心 KPI（报警真伪率、响应达标率、Bypass 按期恢复率、战备完好率）\n{KPI汇总}\n二、重大异常 / 虚惊事件（Near-Miss）复盘与 CAPA 闭环\n{异常复盘}\n三、消防 / GDS / 急救设施年度维保与标定进度\n{维保标定}\n四、ERT 认证考核、演练成绩与 SOP 修订汇总\n{演练修订}\n五、下月高风险 PM / 岁修 / 季节性风险（雷雨晃电/防寒伴热/防汛）专项部署\n{下月部署}\n审批/编制：{编制人}'}),
+  R('tpl_aar','template',{name:'AAR 应急演练 / 实战复盘报告模板',kind:'报告',body:'《AAR 应急行动复盘报告》\n项目/事件：{事件名称}　　日期：{日期}　　级别：{等级}\n参演/参与编组：{参与编组}\n一、关键节点耗时评估\n- 接警→初判：{初判耗时} ｜ 接警→首报：{首报耗时} ｜ 接警→到场：{到场耗时} ｜ 疏散 PAR 清点：{PAR耗时}\n二、亮点固化（Sustain）\n{亮点}\n三、卡点与不足（Improve）\n{不足}\n四、CAPA 改善行动与 04 SOP / 06 Checklist 回写计划\n{改善清单}\n复盘主持：{主持人}'}),
+  R('tpl_bypass_form','template',{name:'生命安全系统联锁临时隔离（Bypass）申请单模板',kind:'表单',body:'《生命安全系统临时屏蔽（Bypass）申请单》（依 ERC-SPEC-09）\n申请单号：{单号}　　关联施工/PM 单号：{施工单号}\n系统类别：{系统}　　区域与点位：{区域} / {点位}\n隔离原因：{原因}\n申请时段：{开始时间} 至 {预计恢复时间}（铁律：单次严禁超 12 小时！）\n现场等效补偿监护措施：{补偿措施}\n申请人：{申请人}　　区域主管批准：{区域批准}　　EHS 批准：{EHS批准}\nERC 执行人：{执行人}　　恢复复测确认：{恢复确认}'}),
+  R('tpl_med_handover','template',{name:'高危化学品暴露 / 机台伤害 120 急诊送医交底卡模板',kind:'表单',body:'【半导体厂紧急送医交底卡 — 请直接交接诊急诊医生】\n伤员姓名/工号：{伤员}　　事发时间：{时间}\n暴露物质/伤害类型：{化学品或伤害}（CAS/浓度：{浓度}）\n接触部位与估算面积：{部位面积}\n现场已执行急救措施：{现场急救}（冲洗开始时间与时长：{冲洗时长}）\n【特效医疗风险提示（请重点关注）】\n- 若为 HF / BOE / WF₆：严防迟发性低钙血症、高钾血症及室性心律失常！建议立即心电监护、查血钙/镁/钾，持续外敷/局部或动脉使用葡萄糖酸钙（随车已附未开封 2.5% 钙凝胶及中文 SDS）。\n- 若为 TMAH：严防迅速经皮吸收致神经肌肉阻滞与呼吸肌麻痹！建议持续呼吸氧合监护，必要时果断气管插管机械通气。\n- 若为机台高压触电：严防迟发性心肌损伤与心律失常，建议心肌酶谱与 24h 心电监护。\n厂区应急联络官（LO）电话：{联络电话}'}),
+
+  /* --- 10 个人资料库补齐 custom / note / study --- */
+  R('cust_fab_acronyms','custom',{title:'半导体 FAB 应急高频缩略语与中控代码速查表',category:'术语与代码',body:'• EMO / EPO：Emergency Machine Off / Emergency Power Off（机台急停 / 区域紧急断电）\n• SSV / ESDV：Safety Shutoff Valve（特气柜气瓶头常闭紧急切断阀，失气/断电自动关闭）\n• GC / BSGS / VMB / VMP：特气柜 / 大宗特气供应系统 / 阀门分气箱 / 阀门分配盘\n• CCSS / CDS / POU：中央化学品供应系统 / 化学品分配系统 / 机台使用点\n• GDS / GMS / VESDA / FAS / LDS / ACS / EBS：气体侦测 / 极早期吸气烟感 / 火灾报警 / 漏液侦测 / 门禁 / 紧急广播\n• LOTO：Lockout / Tagout（危险能量上锁挂牌，「非本人断电绝不送电」）\n• STO：Safe Torque Off（机械臂/伺服门互锁安全扭矩关断）\n• C.F.：Conversion Factor（热式质量流量计 MFC 相对 N₂=1.000 的气体转换因子）\n• PAR：Personnel Accountability Report（应急疏散全员清点回报）\n• RIT：Rapid Intervention Team（热区外全装待命的应急备份救援小组）\n• IDLH / TIH / TWA / STEL / MAC：立即危及生命健康浓度 / 吸入毒性危害（ERG绿页）/ 8h加权均值 / 15min短时限值 / 最高容许浓度'}),
+  R('note_3','note',{title:'PFA/PVC 槽外电容式近接开关与光电探头误报排查实战口诀',body:'1) 电容式近接开关贴在 PFA/PVC 药液槽外壁靠介电常数变化感测液位/漏液：梅雨季外壁结露、酸雾结晶附着都会触发假阳性长鸣——先戴防护用 pH 试纸测有无真渗液，确认干燥后擦净外壁即可复归，绝不允许把灵敏度旋钮拧死或拔线 Bypass！\n2) 对射/反射光电传感器最怕隔膜泵脉动震偏光轴或盐晶遮挡窗口，巡检用手电斜照即可快速区分真漏还是误报。',related:['sys_lds','prac_patrol']}),
+  R('study_3','study',{title:'梳理全厂 Sub-fab 封闭阀箱间 O₂ 探头与门外 N₂/Ar 切断阀一一对应清册',kind:'其他',status:'待学习',priority:'高',due:'2027-03-01',note:'结合 O₂ 缺氧计算器，逐间核实房间净容积与门外总阀荧光标识。'})
+ ];
+}
+
+/* 通用结构规范化：将历史版本中误写为字符串的 table/tags 字段自动转换为符合 TYPES 模型的结构化数组，杜绝运行时 .map 报错 */
+function normalizeRecordSchemaV72(r){
+ const T=TYPES[r.type];if(!T||!r.data)return r;
+ for(const sec of T.sections){
+  for(const f of sec.fields){
+   const v=r.data[f.k];
+   if(v===undefined||v===null||v==='')continue;
+   if(f.type==='tags'&&typeof v==='string'){
+    r.data[f.k]=v.split(/[,，、;；]+/).map(s=>s.trim()).filter(Boolean);
+   }else if(f.type==='table'&&typeof v==='string'){
+    const cols=(f.cols||[]).map(c=>c.k);
+    const parts=v.split(/\n+|(?=\d+\)\s*)|(?=\d+\.\s*)|[；;]+/).map(s=>s.replace(/^\s*\d+[\.\)]\s*/,'').trim()).filter(Boolean);
+    r.data[f.k]=parts.map((line,idx)=>{
+     const row={};
+     if(f.k==='flow'){row.phase=`步骤 ${idx+1}`;row.owner='现场/ERC';row.content=line;}
+     else if(f.k==='actions'){row.act=line;row.target='关联系统/厂务';row.note='硬线/自动联锁';}
+     else if(f.k==='falseAlarms'){row.phen=line;row.cause='工况/干扰因素';row.key='现场双人带表复核';}
+     else if(f.k==='steps'){row.step=`要点 ${idx+1}`;row.key=line;}
+     else if(f.k==='hardware'){row.item=line;row.model='标准配置';row.vendor='主流厂商';row.note='';}
+     else if(f.k==='maint'||f.k==='checks'){row.item=line;row.std='符合规范';row.cycle='定期';}
+     else if(f.k==='targets'){row.who=line;row.time='第一时间';row.way='广播/电话';}
+     else if(f.k==='compat'){row.chem='常见介质';row.time='按原厂手册';row.result=line;}
+     else if(f.k==='eval'){row.item=`评估项 ${idx+1}`;row.result=line;row.note='';}
+     else if(cols.length){row[cols[0]]=line;}
+     return row;
+    });
+   }
+  }
+ }
+ return r;
+}
+
+/* 包装 seedRecords：合入 V7.2 补全条目、修复 2 处断链引用、规范化 36 处字段类型与 39 处受控 _prov 结构，并补全 V7.2 权威条款溯源 */
+const v71SeedRecordsV72=seedRecords;
+seedRecords=function(){
+ const map=new Map();
+ for(const r of v71SeedRecordsV72())map.set(r.id,r);
+ for(const r of seedPackV72())map.set(r.id,r);
+
+ /* 1. 修复 V7.1 检出的 2 条断链引用 */
+ const sf6=map.get('chem_sf6');
+ if(sf6&&Array.isArray(sf6.data.processes)){
+  sf6.data.processes=sf6.data.processes.filter(x=>x!=='fac_ups_edg');
+  if(!sf6.data.processes.includes('proc_etch'))sf6.data.processes.unshift('proc_etch');
+ }
+ const vmbCase=map.get('case_vmb_gasket');
+ if(vmbCase&&Array.isArray(vmbCase.data.improves)){
+  vmbCase.data.improves=vmbCase.data.improves.map(x=>x==='sop_gas'?'sop_tgas':x);
+ }
+
+ /* 2. 规范化 36 处字段类型（table/tags）及 39 处受控内容 _prov 键结构，并补齐 V7.0 新增 10 条受控项缺失的 _prov */
+ const keyMap={interlock:'rule',grading:'lv',scenario:'flow',equip:'select'};
+ const pv72=(src,ver,cond,basis='标准推荐')=>({src,ver,cond,basis,state:'已核实',reviewed:'2026-12-25',nextReview:'2027-12-25'});
+ const v70ProvFill={
+  il_hvac_smoke:pv72(['std_nfpa318','std_fm77'],'NFPA 318 (2022)','Cleanroom 防烟分区','法规强制'),
+  il_euv_h2_cut:pv72(['std_semi_s2','std_nfpa318'],'SEMI S2 / EUV 安全联锁','EUV 光刻机 H₂ 源与 Class 4 激光','法规强制'),
+  il_ups_degrade:pv72(['std_semi_s2','std_semi_s6'],'SEMI S2 / 厂务规范','全厂 UPS 降级与柴发切换','法规强制'),
+  il_oht_emo:pv72(['std_semi_s2','std_nfpa318'],'SEMI S2 / AMHS 安全规范','Cleanroom OHT 天车通道','厂区规定'),
+  sop_euv_h2:pv72(['std_semi_s2','std_nfpa318'],'SOP-ERC-10 V1.0','EUV 光刻区 H₂ / 激光异常','厂区规定'),
+  sop_drypump_fire:pv72(['std_nfpa318','std_semi_s2'],'SOP-ERC-11 V1.0','Sub-fab 干泵与 Local Scrubber 尾气火情','厂区规定'),
+  sop_chem_mix:pv72(['std_gb50781','std_erg'],'SOP-ERC-12 V1.0','不相容化学品误混放热爆桶','厂区规定'),
+  sop_power_dip:pv72(['std_semi_s2','std_semi_s6'],'SOP-ERC-13 V1.0','全厂晃电与市电中断','厂区规定'),
+  sop_mustering_decon:pv72(['std_nfpa1991','std_osha'],'SOP-ERC-14 V1.0','全厂疏散集结 PAR 与三线洗消','厂区规定'),
+  eq_absorbent_kit:pv72(['std_gb50781','std_erg'],'GB 50781 / ERG 2024','CDS 与 Sub-fab 液态漏液围堵','标准推荐')
+ };
+ for(const r of map.values()){
+  normalizeRecordSchemaV72(r);
+  const k=keyMap[r.type];
+  if(k&&r.data&&r.data._prov&&!r.data._prov[k]&&Array.isArray(r.data._prov.src)){
+   r.data._prov={[k]:r.data._prov};
+  }
+  if(k&&v70ProvFill[r.id]&&(!r.data._prov||!r.data._prov[k])){
+   r.data._prov={...(r.data._prov||{}),[k]:v70ProvFill[r.id]};
+  }
+ }
+
+ /* 3. 为 V7.2 新增的 04/06/07 条目补全权威条款溯源 */
+ if(typeof enrichCitationsV71==='function')enrichCitationsV71(map);
+ const extraCites={
+  grad_utility:[{std:'SEMI S2 / S6',clause:'Section 17 / Exhaust & Power Loss',note:'压降停电与排风中断时特气自动切断与复机顺序规范',url:'https://www.semi.org/en/products-services/standards'}],
+  grad_quake:[{std:'SEMI S2 / NFPA 318',clause:'Seismic Shutoff & Emergency Evacuation',note:'强震仪触发特气/化学品总切断与震后分段保压核查准则',url:'https://www.nfpa.org/codes-and-standards/nfpa-318-standard-development/318'}],
+  led_classd:[{std:'NFPA 318 / ERG 2024',clause:'Guide 135 (Pyrophoric Water-Reactive)',note:'烷基铝/有机金属源禁水红线及 D 类干粉/干砂定置要求',url:'https://www.phmsa.dot.gov/training/hazmat/erg/emergency-response-guidebook-erg'}],
+  led_aed:[{std:'AHA / OSHA 1910.151',clause:'Emergency Medical & AED Readiness',note:'工业现场心肺复苏与除颤仪周检完好率标准',url:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.151'}],
+  rep_weekly_guide:[{std:'NFPA 318 / SEMI S2',clause:'EHS Performance & Bypass Tracking',note:'生命安全报警真伪分析、屏蔽治理与战备指标体系',url:'https://www.nfpa.org/codes-and-standards/nfpa-318-standard-development/318'}],
+  rep_aar_sample:[{std:'FEMA NIMS / HSEEP',clause:'After-Action Report & Improvement Plan (AAR/IP)',note:'应急实战与演练复盘及改善闭环国际通用框架',url:'https://www.fema.gov/emergency-managers/national-preparedness/exercises/hseep'}],
+  cl_nfpa1991_a:[{std:'NFPA 1991 (2022)',clause:'Chapter 7–8 Vapor-Protective Ensembles',note:'A 级气密化学防护服渗透性能与气密测试标准',url:'https://www.nfpa.org/codes-and-standards/nfpa-1991-standard-development/1991'}],
+  cl_erg_green:[{std:'PHMSA ERG 2024',clause:'Green-Bordered Pages (Table 1/2/3)',note:'TIH 吸入毒性危害物质昼夜初始隔离与防护距离表',url:'https://www.phmsa.dot.gov/training/hazmat/erg/emergency-response-guidebook-erg'}],
+  cl_tw_tmah:[{std:'台湾职安署',clause:'四甲基氢氧化铵（TMAH）作业危害预防指引',note:'TMAH 经皮吸收致呼吸麻痹急救与拆管泄压强制要求',url:'https://www.osha.gov.tw/'}],
+  cl_semi_s6_tracer:[{std:'SEMI S6-0718',clause:'Section 8–9 Exhaust Ventilation Tracer Gas Test',note:'半导体设备排风捕获效率示踪气体测试方法',url:'https://www.semi.org/en/products-services/standards'}],
+  cl_cgap1_cyl:[{std:'CGA P-1 (13th Ed.)',clause:'Section 5–6 Safe Handling of Compressed Gases',note:'高压特气钢瓶固定、防错接头与氧化性气体禁油规范',url:'https://www.cganet.com/'}],
+  cl_bypass_12h:[{std:'NFPA 318 / 企业规范',clause:'ERC-SPEC-09 Safety Interlock Impairment Control',note:'消防与气体侦测联锁临时隔离审批、12h 上限与补偿监护',url:'https://www.nfpa.org/codes-and-standards/nfpa-318-standard-development/318'}],
+  cl_fm77_cr:[{std:'FM Global DS 7-7',clause:'Section 2.2 / 2.4 Semiconductor Fabrication Facilities',note:'FM4910 阻燃机台、VESDA 与洁净室预作用喷淋防损标准',url:'https://www.fmglobal.com/research-and-resources/fm-global-data-sheets'}]
+ };
+ for(const[id,cs]of Object.entries(extraCites)){
+  const r=map.get(id);
+  if(r&&(!Array.isArray(r.data.citations)||!r.data.citations.length))r.data.citations=cs;
+ }
+ return[...map.values()];
+};
+
+
+/* ===== V7.2 专业工具箱（09）全 13 子分类功能完善与交互闭环 ===== */
+
+/* 0. 补齐首页工具启动器遗漏的「混存/混排禁忌矩阵」 */
+if(typeof toolMeta!=='undefined'&&!toolMeta.some(x=>x[0]==='incompat')){
+ toolMeta.push(['incompat','禁忌','混存/混排禁忌矩阵','18×18 半导体危化品相容性速查']);
+}
+
+/* 1. t:erg —— 补全半导体高频 ERG 指南摘要（覆盖 V7.0 新增 12 种危化品）+ 快捷筛选标签 + 权威条款条 */
+if(typeof ERG_GUIDES!=='undefined'){
+ Object.assign(ERG_GUIDES,{
+  '114':['氧化性气体（低温液化，如液氧）','强助燃且 -183°C 极低温冷脆；沾油脂/沥青即可能爆燃，严禁油污接触并保持通风。'],
+  '126':['压缩或液化气体（惰性/含氟，如 SF₆ / CF₄ / C₄F₈）','高密度惰性窒息气（SF₆ 密度 5.1× 空气沉底！）；遇电弧/明火会热解产生剧毒 HF 与 SOF₂/COF₂，火场必须佩正压 SCBA。'],
+  '130':['易燃液体（非极性/高沸点溶剂，如 PGMEA）','易燃蒸气可沿地面扩散回火；使用泡沫、干粉或 CO₂ 灭火，消除静电火花。'],
+  '131':['易燃液体 — 毒性（如甲醇 / 部分光刻溶剂）','兼具燃爆与经皮/吸入毒性；抗溶性泡沫或干粉灭火，防化防护。'],
+  '133':['易燃固体','摩擦、受热或遇湿可燃（如磷/砷沉积残渣）；干砂或适用灭火剂覆盖，防复燃。'],
+  '138':['遇水反应物质（释放易燃气，如氯硅烷 / 硼烷衍生物）','遇水或湿气剧烈反应放出易燃/腐蚀气体（HCl/H₂）；绝对禁止直接射水，仅用干粉或干砂处置。'],
+  '139':['遇水反应物质（释放毒性/腐蚀性气体，如 BCl₃ / SiCl₄ / SiF₄）','遇空气水汽剧烈发白烟水解生成浓 HCl / HF 酸雾！绝对严禁向漏点射水，须正压 SCBA + A 级气密服远程切源。'],
+  '151':['毒性物质（不燃，如部分重金属盐/研磨液添加剂）','避免吸入粉尘气溶胶及皮肤接触，围堵收容防入雨水沟。'],
+  '155':['毒性及/或腐蚀性物质（可燃/高沸点极性溶剂，如 NMP / DMSO）','强透皮助渗能力（可携带溶质迅速穿透皮肤进入血液！），选用丁基橡胶手套并隔离火源。'],
+  '156':['毒性及/或腐蚀性物质（可燃/遇水反应）','兼具毒性、腐蚀性与遇湿产气风险，严禁水冲漏口，正压 SCBA + 防化服处置。'],
+  '171':['低至中度危害物质 / 杂项危险品','常规围堵收容与避免进入排水系统；确认具体 SDS 组分。']
+ });
+}
+let ergFilterV72='all';
+const v71ErgResultOrig=ergResult;
+ergResult=function(){
+ if(!ergRows)return v71ErgResultOrig();
+ const qRaw=ergQuery;
+ const filterBar=`<div class="v72-bar" style="margin-top:8px"><span class="hint">快捷筛选：</span>${[
+  ['all','全部 (2,771)'],
+  ['green','绿页 TIH 毒气'],
+  ['pyro','自燃 / 禁水 (116/135/137-139)'],
+  ['lib01','本库 01 关联化学品']
+ ].map(([k,l])=>`<button type="button" class="v72-pill ${ergFilterV72===k?'on':''}" data-v72="erg-filter" data-f="${k}">${l}</button>`).join('')}</div>`;
+ if(ergFilterV72==='all')return filterBar+v71ErgResultOrig();
+ const libUns=new Set(chemRecords().map(c=>String(c.data.un||'').replace(/^UN/i,'').trim()).filter(Boolean));
+ const q=qRaw.toLowerCase().trim().replace(/^un\s*/,''),norm=q.replace(/[\s\-]/g,'');
+ const matches=ergRows.filter(r=>{
+  const gNo=String(r[3]||'').replace(/P$/,'');
+  if(ergFilterV72==='green'&&!(r[4]||V5DATA.green[r[0]]))return false;
+  if(ergFilterV72==='pyro'&&!['116','135','137','138','139'].includes(gNo))return false;
+  if(ergFilterV72==='lib01'&&!libUns.has(r[0]))return false;
+  return !q||(/^\d{4}$/.test(q)?r[0]===q:((r[2]+' '+r[3]+' '+r[5]).toLowerCase().replace(/[\s\-]/g,'').includes(norm)));
+ });
+ const shown=matches.slice(0,80);
+ return filterBar+(selectedErgRow?ergQuickCard(selectedErgRow):'')+
+  `<p class="hint">当前筛选命中 <b>${matches.length}</b> 条（展示前 ${shown.length} 条）· 点击「Guide」或「绿页定位」展开橙页/绿页速览卡。</p>`+
+  `<div class="v5-table-scroll"><table class="tbl"><thead><tr><th>UN / NA</th><th>物质名称与原书黄蓝页码</th><th>Guide 橙页 / 绿页定位</th><th>本库 01</th></tr></thead><tbody>`+
+  (shown.map(r=>{
+   const hit01=chemRecords().find(c=>String(c.data.un||'').replace(/^UN/i,'')===r[0]);
+   return`<tr><td class="mono">${esc(r[0])}</td><td><b>${esc(r[1])}</b><small>${esc(r[5].replace(r[1],''))}</small></td>`+
+    `<td class="nowrap"><button class="btn sm" data-v6="erg-pick" data-un="${esc(r[0])}" data-name="${esc(r[1])}">Guide ${esc(r[3])}</button>${r[4]||V5DATA.green[r[0]]?` <button class="btn sm" style="border-color:var(--ok);color:var(--ok)" data-v6="erg-pick" data-un="${esc(r[0])}" data-name="${esc(r[1])}">绿页定位</button>`:''}</td>`+
+    `<td class="nowrap">${hit01?refChip(hit01.id):'<span class="muted">—</span>'}</td></tr>`;
+  }).join('')||'<tr><td colspan="4" class="empty">无匹配物质</td></tr>')+'</tbody></table></div>';
+};
+const v71Erg5Orig=erg5;
+erg5=function(){
+ return v71Erg5Orig()+(typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+  {std:'PHMSA ERG 2024',clause:'Yellow / Blue / Orange / Green Pages',note:'北美危险品运输与初期泄漏隔离防护指南 2024 版',url:'https://www.phmsa.dot.gov/training/hazmat/erg/emergency-response-guidebook-erg'}
+ ]):'');
+};
+
+/* 2. t:quick（事件记录与速报）—— 半导体典型场景一键起单 + 导出 Markdown 复盘包 + 权威依据 */
+const QUICK_PRESETS_V72=[
+ {id:'cl2',label:'特气房 Cl₂ HIHI',event:'特气泄漏',area:'特气房',loc:'1F 特气房 GC-04',chem:'chem_cl2',point:'GDS-GR-CL2-04',val:'1.4',unit:'ppm',level:'二级',act:'已确认 GC SSV 自动切断，排风维持负压，ERT 双人着 A 级气密服携 SCBA 准备入场复核'},
+ {id:'sih4',label:'Sub-fab SiH₄ 自燃',event:'特气泄漏',area:'Sub-fab',loc:'Sub-fab B2 CVD 干泵区',chem:'chem_sih4',point:'GDS-SF-SIH4-11',val:'8.5',unit:'ppm',level:'二级',act:'远程确认气源已切，严禁切气前灭火，维持排风并用热成像仪监测周边管架'},
+ {id:'wetfire',label:'Wet Bench 干烧火警',event:'火警与火灾',area:'Cleanroom',loc:'2F Cleanroom Wet-04',chem:'chem_ipa',point:'VESDA-CR-W04',val:'Fire 2',unit:'',level:'二级',act:'已切换防烟分区排烟与门禁释放，断主电后由 ERT 着 SCBA 携 CO₂ 灭火器及 TIC 核查'},
+ {id:'hf',label:'CDS 49% HF 漏液',event:'化学品泄漏',area:'化学品供应区',loc:'1F CDS 供酸间 VMB-02',chem:'chem_hf',point:'LDS-CDS-HF-02',val:'High-High',unit:'',level:'二级',act:'CDS 供酸泵与 VMB 气动阀已联锁关闭，医疗组携六氟灵与 2.5% 葡萄糖酸钙凝胶在冷区就位'},
+ {id:'o2',label:'阀箱间 N₂ 低氧',event:'缺氧窒息',area:'Sub-fab',loc:'Sub-fab B-07 封闭阀箱间',chem:'chem_n2',point:'GDS-SF-O2-07',val:'17.6',unit:'%vol',level:'二级',act:'门外声光频闪已告警，严禁无正压 SCBA 推门！厂务正远程关断该室吹扫氮气总阀并强排风'},
+ {id:'vsag',label:'全厂电网晃电',event:'厂务异常',area:'CUB',loc:'全厂动力与 Sub-fab',chem:'',point:'SCADA-VSAG',val:'180',unit:'ms',level:'二级',act:'切入生命安全优先视图：核查 GDS/FAS UPS 在线、Toxic/Acid 排风负压与全厂电梯困人清查'}
+];
+const v71QuickOrig=v5Quick;
+v5Quick=function(){
+ const bar=`<div class="v72-bar"><span class="hint">典型 FAB 场景一键起单（演练/实战速填）：</span>`+
+  QUICK_PRESETS_V72.map(p=>`<button type="button" class="v72-pill" data-v72="quick-preset" data-id="${p.id}">${esc(p.label)}</button>`).join('')+
+  `<button type="button" class="v72-pill" style="margin-left:auto" data-v72="quick-md">⬇ 导出 Markdown 复盘包</button></div>`;
+ return bar+v71QuickOrig()+(typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+  {std:'NFPA 318 / SEMI S2',clause:'Emergency Notification & Reporting',note:'半导体厂异常接警 5W1H 首报与时间轴留痕规范',url:'https://www.nfpa.org/codes-and-standards/nfpa-318-standard-development/318'},
+  {std:'FEMA NIMS ICS',clause:'ICS 201 Incident Briefing',note:'事件初期态势摘要、行动记录与指挥交接标准',url:'https://www.fema.gov/emergency-managers/nims'}
+ ]):'');
+};
+
+/* 3. t:broadcast（广播生成）—— 一键写入播报记录至 Timeline + 2 分钟复播节奏提醒 + 权威依据 */
+let paRepeatEnd=0;
+function paRepeatLabel(){
+ if(!paRepeatEnd)return'未启动复播计时';
+ const rem=Math.max(0,Math.ceil((paRepeatEnd-Date.now())/1000));
+ if(rem<=0)return'🔔 2 分钟已到，建议视态势复播！';
+ return `复播倒计时 ${String(Math.floor(rem/60)).padStart(2,'0')}:${String(rem%60).padStart(2,'0')}`;
+}
+const v71Pa5Orig=pa5;
+pa5=function(){
+ const bar=`<div class="v72-bar"><button type="button" class="btn sm btn-primary" data-v72="pa-log">将当前广播稿写入事件 Timeline</button>`+
+  `<button type="button" class="btn sm" data-v72="pa-timer">⏱ 启动 2 分钟复播提醒</button>`+
+  `<span class="v72-timer-pill" id="v72-pa-timer">${paRepeatLabel()}</span></div>`;
+ return bar+v71Pa5Orig()+(typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+  {std:'NFPA 72 / NFPA 318',clause:'Emergency Voice/Alarm Communications (EVACS)',note:'洁净室分区强切广播、演练声明与授权复归原则',url:'https://www.nfpa.org/codes-and-standards/nfpa-318-standard-development/318'}
+ ]):'');
+};
+setInterval(()=>{const el=$('#v72-pa-timer');if(el&&paRepeatEnd)el.textContent=paRepeatLabel();},1000);
+
+/* 4. t:scba（SCBA 人员管制）—— 联动 05 装备库规格 + 1/3 与 1/2 折返压速算 + RIT 备份组确认开关 */
+let scbaRitReady=false;
+const v71ScbaTimersOrig=scbaTimersCardHTML;
+scbaTimersCardHTML=function(){
+ const bar=Number(scbaFormV7.bar)||285,vol=Number(scbaFormV7.vol)||6.8,rate=Number(scbaFormV7.rate)||50,res=55;
+ const workBar=Math.max(0,bar-res);
+ const turnHalf=Math.round(res+workBar/2),turnThird=Math.round(res+workBar*2/3);
+ const totalMin=Math.max(0,Math.floor(workBar*vol/rate));
+ const eqScbas=[...S.records.values()].filter(r=>r.type==='equip'&&r.data.scbaVol);
+ const presetBar=`<div class="v72-bar" style="margin-bottom:8px">`+
+  (eqScbas.length?`<span class="hint">从 05 装备库载入规格：</span>`+eqScbas.map(e=>`<button type="button" class="v72-pill" data-v72="scba-eq" data-vol="${e.data.scbaVol}" data-bar="${e.data.scbaPress||300}">${esc(title(e))} (${e.data.scbaVol}L/${e.data.scbaPress||300}bar)</button>`).join(''):'')+
+  `<label class="v72-pill ${scbaRitReady?'on':''}" style="margin-left:auto"><input type="checkbox" data-v72rit="1" ${scbaRitReady?'checked':''} style="margin:0 4px 0 0"> RIT 备份救援组已在热区门口全装就位</label></div>`+
+  (!scbaRitReady?`<div class="alert bad" style="margin-bottom:10px"><span>【安全官红线】遵循 OSHA 29 CFR 1910.134「Two-In / Two-Out」原则：RIT 备份组未在门口满压就位前，原则上不得放行主攻组进入 IDLH 热区！</span></div>`:'')+
+  `<div class="v72-scba-rule"><div><span>有效可用气量估算（至 55 bar）</span><b>约 ${totalMin} min</b></div><div><span>二分之一法则折返压力（常规）</span><b>${turnHalf} bar</b></div><div><span>三分之一法则折返压力（深入复杂管廊）</span><b>${turnThird} bar</b></div></div>`;
+ return v71ScbaTimersOrig().replace('<div class="fgrid">',presetBar+'<div class="fgrid">');
+};
+
+/* 5. t:conv（气体计算与扩散）—— 新增第 9 个子页签「LEL 稀释排风量估算」+ 报警 SPEC 快捷检索 + CMP 无分子量保护 */
+const LEL_GASES_V72=[
+ ['H₂ 氢气',4.0,'极轻、扩散快，顶部积聚，IIC 防爆'],
+ ['SiH₄ 硅烷',1.37,'室温接触空气自燃或延迟爆燃，排风绝对不可停'],
+ ['SiH₂Cl₂ 二氯硅烷 (DCS)',4.1,'低沸点 8.2°C，水解产浓 HCl 酸雾'],
+ ['NH₃ 氨气',15.0,'高浓度具燃爆性，同时 IDLH=300 ppm 毒性优先控制'],
+ ['IPA 异丙醇蒸气',2.0,'比空气重 2.07×，贴地与地沟积聚'],
+ ['PGMEA 溶剂蒸气',1.3,'黄光 Track 热板区挥发，蒸气比空气重'],
+ ['CO 一氧化碳',12.5,'毒性 IDLH=1200 ppm 远先于燃爆下限致命']
+];
+let lelStateV72={gas:'H₂ 氢气',lel:4.0,leakSlm:20,targetPct:25,safetyK:4,curExh:600};
+function lelOutHTML(){
+ const lel=Math.max(0.1,Number(lelStateV72.lel)||4),qSlm=Math.max(0,Number(lelStateV72.leakSlm)||0);
+ const target=Math.min(50,Math.max(5,Number(lelStateV72.targetPct)||25)),k=Math.max(1,Number(lelStateV72.safetyK)||4);
+ const curExh=Math.max(0,Number(lelStateV72.curExh)||0);
+ /* Q_leak (m³/h) = qSlm * 0.06; target vol fraction = (lel/100) * (target/100) */
+ const qLeakM3h=qSlm*0.06;
+ const cTarget=(lel/100)*(target/100);
+ const qMinM3h=(qLeakM3h/cTarget)*k;
+ const qMinCfm=qMinM3h*0.588578;
+ const ok=curExh>=qMinM3h;
+ return`<div class="v72-risk ${ok?'sev-ok':'sev-fatal'}"><b>${ok?'✅ 现有排风量满足安全稀释要求':'🚨 排风量不足！泄漏将超出 '+target+'% LEL 警戒线'}</b>`+
+  `<div class="hint" style="margin-top:4px">按混合不均匀安全系数 K=${k}（NFPA 69 / SEMI S6 推荐 4–5）计算，稀释至 <b>${target}% LEL</b>（${(cTarget*100).toFixed(3)}% vol）需最小排风量 <b>${qMinM3h.toFixed(1)} m³/h</b>（${qMinCfm.toFixed(0)} CFM）；当前设定排风 ${curExh} m³/h${ok?'（裕度 '+((curExh/Math.max(0.1,qMinM3h))*100).toFixed(0)+'%）':'（缺口 '+(qMinM3h-curExh).toFixed(1)+' m³/h，必须立即切源并启动事故强排！）'}。</div></div>`+
+  `<table class="tbl"><tbody>`+
+  `<tr><th>泄漏气体体积速率</th><td class="mono">${qSlm} SLM = ${qLeakM3h.toFixed(3)} m³/h</td></tr>`+
+  `<tr><th>目标控制浓度（${target}% LEL）</th><td class="mono">${(cTarget*100).toFixed(4)} %vol（${Math.round(cTarget*1e6)} ppm）</td></tr>`+
+  `<tr><th>理论完全混合最小排风（K=1）</th><td class="mono">${(qLeakM3h/cTarget).toFixed(1)} m³/h</td></tr>`+
+  `<tr><th>工程安全稀释排风（含安全系数 K=${k}）</th><td class="mono"><b>${qMinM3h.toFixed(1)} m³/h</b>（${qMinCfm.toFixed(0)} CFM）</td></tr>`+
+  `</tbody></table>`+
+  `<p class="hint">参考依据：NFPA 69《防爆系统标准》第 8 章（要求将可燃气浓度持续控制在 25% LEL 以下并计入混合不均匀系数 K=4–5）与 SEMI S6 排风稀释准则；本估算为稳态参考值，不能替代现场实测 %LEL。</p>`;
+}
+let specQueryV72='';
+const v71Conv5Orig=conv5;
+conv5=function(){
+ const isLel=calcMode==='LEL 稀释排风';
+ const prev=calcMode;
+ if(isLel)calcMode='浓度';
+ let h=v71Conv5Orig();
+ calcMode=prev;
+ h=h.replace('data-mode="O₂ 缺氧计算">O₂ 缺氧计算</button>','data-mode="O₂ 缺氧计算">O₂ 缺氧计算</button><button class="btn '+(isLel?'btn-primary':'')+'" data-v5="calc-mode" data-mode="LEL 稀释排风">LEL 稀释排风</button>');
+ if(isLel){
+  h=h.replace('btn btn-primary" data-v5="calc-mode" data-mode="浓度"','btn " data-v5="calc-mode" data-mode="浓度"');
+  const body=`<div class="tool-g"><section class="card"><h2 class="card-h">可燃气体泄漏 · LEL 安全稀释排风量估算（NFPA 69 / SEMI S6）</h2>`+
+   `<p class="hint">评估 GC 气柜、Gas Box 或 Sub-fab 排风风量是否足以将指定泄漏流量持续稀释至 25% LEL 以下。</p>`+
+   `<div class="fgrid">`+
+   `<div class="fld"><label class="lbl">典型可燃介质预设</label><select class="inp" data-v72lel="gas">${LEL_GASES_V72.map(([g,l])=>`<option value="${esc(g)}" ${g===lelStateV72.gas?'selected':''}>${esc(g)} (LEL=${l}%)</option>`).join('')}</select></div>`+
+   `<div class="fld"><label class="lbl">爆炸下限 LEL（%vol）</label><input class="inp" type="number" step="0.01" data-v72lel="lel" value="${esc(lelStateV72.lel)}"></div>`+
+   `<div class="fld"><label class="lbl">估算泄漏速率（SLM）</label><input class="inp" type="number" step="any" data-v72lel="leakSlm" value="${esc(lelStateV72.leakSlm)}"></div>`+
+   `<div class="fld"><label class="lbl">控制目标（% LEL，标准 ≤25%）</label><input class="inp" type="number" step="5" min="5" max="50" data-v72lel="targetPct" value="${esc(lelStateV72.targetPct)}"></div>`+
+   `<div class="fld"><label class="lbl">混合不均匀安全系数 K（4–5）</label><input class="inp" type="number" step="0.5" min="1" max="10" data-v72lel="safetyK" value="${esc(lelStateV72.safetyK)}"></div>`+
+   `<div class="fld"><label class="lbl">当前排风实测风量（m³/h）</label><input class="inp" type="number" step="10" data-v72lel="curExh" value="${esc(lelStateV72.curExh)}"></div>`+
+   `</div><div id="v72-lel-out" style="margin-top:12px">${lelOutHTML()}</div></section>`+
+   `<section class="card"><h2 class="card-h">半导体常见可燃气 LEL 与排风注意要点</h2><table class="tbl"><thead><tr><th>介质</th><th>LEL</th><th>ERC 排风与侦检要点</th></tr></thead><tbody>`+
+   LEL_GASES_V72.map(([g,l,n])=>`<tr><td><b>${esc(g)}</b></td><td class="mono">${l}%</td><td><small>${esc(n)}</small></td></tr>`).join('')+
+   `</tbody></table></section></div>`+
+   (typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+    {std:'NFPA 69 (2024)',clause:'Chapter 8 Combustible Concentration Reduction',note:'通过连续通风稀释将可燃气体浓度维持在 25% LEL 以下',url:'https://www.nfpa.org/codes-and-standards/nfpa-69-standard-development/69'},
+    {std:'SEMI S6-0718',clause:'Exhaust Ventilation Dilution & Capture',note:'特气柜与机台排风稀释安全准则',url:'https://www.semi.org/en/products-services/standards'}
+   ]):'');
+  const idx=h.indexOf('</div>');
+  return h.slice(0,idx+6)+body;
+ }
+ if(calcMode==='报警 SPEC'){
+  const q=specQueryV72.trim().toLowerCase();
+  const list=chemRecords().filter(r=>!q||searchText(r).includes(q));
+  const specBox=`<div class="v72-bar" style="margin-top:6px"><input class="inp" style="max-width:360px" data-v72spec="q" value="${esc(specQueryV72)}" placeholder="快速筛选 35 种危化品（名称/化学式/CAS/UN/区域）…"><span class="hint">匹配 ${list.length} / ${chemRecords().length} 种</span></div>`+
+   list.map(r=>`<div class="v5-entry"><div class="row"><b>${esc(title(r))} <span class="mono muted">${esc(r.data.formula||'')}</span></b><a class="btn sm" href="#/r/${r.id}">原档</a></div><p>IDLH：${esc(r.data.idlh||'待核实')} · TWA：${esc(r.data.twa||'待核实')} · STEL/C：${esc(r.data.stel||r.data.ceiling||'—')}</p>${(r.data.alarms||[]).map(x=>`<p class="hint">${esc(x.site)} / ${esc(x.area)} · HI ${esc(x.hi)} / HIHI ${esc(x.hihi)} ${esc(x.unit)}</p>`).join('')}</div>`).join('');
+  const sIdx=h.indexOf('<p class="hint">厂区报警阈值');
+  if(sIdx>-1){
+   const endSec=h.indexOf('</section>',sIdx);
+   if(endSec>-1)h=h.slice(0,sIdx)+'<p class="hint">厂区报警阈值与职业暴露限值必须分别核验，不能互换。</p>'+specBox+h.slice(endSec);
+  }
+ }
+ return h;
+};
+
+/* 6. t:report（报告与值班）—— 补全权威依据条（自定义模板已自动打通新增的 8 套 09 template） */
+const v71Report5Orig=report5;
+report5=function(){
+ return v71Report5Orig()+(typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+  {std:'FEMA NIMS / HSEEP',clause:'After-Action Report & Shift Handover',note:'应急报告、交接班五清留痕与复盘归档规范',url:'https://www.fema.gov/emergency-managers/national-preparedness/exercises/hseep'}
+ ]):'');
+};
+
+/* 7. t:checklist（SOP / Checklist）—— 增加按板块快捷过滤与「仅看未勾选待办」开关 + 权威依据 */
+let ckTypeFilterV72='all',ckPendingOnlyV72=false;
+const v71StructuredCkOrig=structuredChecklist5;
+structuredChecklist5=function(){
+ const allSrcs=[...S.records.values()].filter(r=>(r.type==='scenario'||r.type==='practice'||r.type==='icsrole')&&(r.data.checklist||[]).length);
+ const filtered=allSrcs.filter(r=>ckTypeFilterV72==='all'||r.type===ckTypeFilterV72);
+ const t=S.tool.ck||(S.tool.ck={id:(filtered[0]||allSrcs[0]||{}).id||'',role:'',site:ctx?.site||S.dicts.sites[0]||'',date:today(),who:ctx?.who||''});
+ if(filtered.length&&!filtered.some(x=>x.id===t.id))t.id=filtered[0].id;
+ let h=v71StructuredCkOrig();
+ const filterBar=`<div class="v72-bar"><span class="hint">核对表分类：</span>${[
+  ['all',`全部 (${allSrcs.length})`],
+  ['scenario',`04 应变 SOP (${allSrcs.filter(x=>x.type==='scenario').length})`],
+  ['icsrole',`04 ICS 岗位 (${allSrcs.filter(x=>x.type==='icsrole').length})`],
+  ['practice',`06 实务稽核 (${allSrcs.filter(x=>x.type==='practice').length})`]
+ ].map(([k,l])=>`<button type="button" class="v72-pill ${ckTypeFilterV72===k?'on':''}" data-v72="ck-type" data-f="${k}">${l}</button>`).join('')}`+
+  `<label class="v72-pill ${ckPendingOnlyV72?'on':''}" style="margin-left:auto"><input type="checkbox" data-v72ckpend="1" ${ckPendingOnlyV72?'checked':''} style="margin:0 4px 0 0"> 仅显示未勾选待办</label></div>`;
+ if(ckTypeFilterV72!=='all'){
+  const opts=filtered.map(x=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>[${TYPES[x.type].module} ${esc(TYPES[x.type].short)}] ${esc(title(x))}</option>`).join('');
+  h=h.replace(/<select class="inp" data-ck="id">[\s\S]*?<\/select>/,`<select class="inp" data-ck="id">${opts}</select>`);
+ }
+ if(ckPendingOnlyV72){
+  h=h.replace(/<tr><td><input type="checkbox" data-v6ck="[^"]+" checked>[\s\S]*?<\/tr>/g,'');
+ }
+ return filterBar+h+(typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+  {std:'NFPA 318 / SEMI S2',clause:'Emergency Action Checklists',note:'结构化现场执行核对表与时间轴留痕',url:'https://www.nfpa.org/codes-and-standards/nfpa-318-standard-development/318'}
+ ]):'');
+};
+
+/* 8. t:triage（报警真伪研判）—— 动态风险评级横幅 + 一键联动工作台/PPE/广播 + 权威依据 */
+const v71TriageOrig=triageView;
+triageView=function(){
+ const s=triageState;
+ let sev='sev-high',titleTxt='🟠 中高风险：未排除真警，按真警标准穿戴防护双人带表复核',desc='严禁仅凭 CCTV 无烟或正在施工直接远程消音复位。';
+ if(String(s.ssv).includes('未动作')||String(s.curve).includes('多点')){
+  sev='sev-fatal';titleTxt='🔴 极高真警 / 联锁异常红牌警报！';desc='检测到多点联动同升或已达 HIHI 联锁未动作！立即通知厂务手动远程切源、启动分区疏散广播并升级二级 ICS！';
+ }else if(String(s.curve).includes('仪表故障')){
+  sev='sev-high';titleTxt='🟡 疑似仪表/通讯故障（仍须现场补偿监护）';desc='上位机冻结或报 Fault 不代表现场安全！须到现场本地控制柜实测 4–20mA 并放置便携侦检仪补偿监护，同步登记 Bypass 台账。';
+ }else if(String(s.curve).includes('单点瞬时尖峰')&&!String(s.workAct).includes('无已知')){
+  sev='sev-ok';titleTxt='🟢 存在施工/溶剂/结露交叉干扰特征（仍须便携表双人复核）';desc='对照右侧 01 交叉干扰与 03 误报库，确认无真漏且数值回落基线后方可复位归档。';
+ }
+ const banner=`<div class="v72-risk ${sev}"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${titleTxt}</b><div class="hint" style="margin-top:3px">${desc}</div></div>`+
+  `<div class="v5-actions" style="margin:0"><button type="button" class="btn sm btn-primary" data-v72="tri-to-quick">带入事件速报</button><button type="button" class="btn sm" data-v72="tri-to-ppe">跳转 PPE 选型</button><button type="button" class="btn sm" data-v72="tri-to-pa">跳转广播生成</button></div></div></div>`;
+ return banner+v71TriageOrig()+(typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+  {std:'SEMI S2 / NFPA 318',clause:'GDS / VESDA Alarm Verification',note:'多探头曲线交叉研判、联锁核查与禁止盲目复位原则',url:'https://www.semi.org/en/products-services/standards'}
+ ]):'');
+};
+
+/* 9. t:ppe（PPE 防护选型）—— 补全 V7.0 新增 12 种危化品专属红线告警 + 关联装备置顶高亮 + 权威依据 */
+const v71PpeDecisionOrig=ppeDecision;
+ppeDecision=function(chem,scene){
+ const res=v71PpeDecisionOrig(chem,scene);
+ const d=chem?.data||{},f=String(d.formula||''),nm=chem?title(chem):'';
+ const key=f+' '+nm;
+ if(/F₂|氟气/.test(key)&&!/HF|NF₃|WF₆|SF₆|CF₄|SiF₄/.test(f)){
+  res.lvl='A 级全封闭气密防化服 + 内置正压 SCBA（严防剧烈氧化自燃！）';res.cls='lvl-a';
+  res.warns.unshift('【氟气 F₂ 极强氧化红线】几乎可点燃任何有机物、普通防化服与水！严禁直接向漏点射水，装备绝对零油污，远程切源优先！');
+ }
+ if(/BCl₃|SiCl₄|SiF₄|三氯化硼|四氯化硅|四氟化硅/.test(key)){
+  res.warns.unshift('【遇湿剧烈水解红线】接触空气湿气即释放浓密白烟及强腐蚀 HCl/HF 酸雾！严禁用水枪直冲漏口，必须全封闭气密防护 + 正压 SCBA！');
+ }
+ if(/GeH₄|锗烷/.test(key)){
+  res.warns.unshift('【剧毒自燃氢化物红线】GeH₄ 具强溶血剧毒（类 AsH₃）且可自燃！必须 A 级气密防护 + 正压 SCBA，暴露人员须送医监测溶血指标！');
+ }
+ if(/LN₂|LAr|液氮|液氩/.test(key)){
+  res.warns.unshift('【-196°C 极低温冷灼伤 + 窒息双红线】禁止使用普通橡胶/PVC 手套（瞬间冷脆碎裂！），须配低温防冻手套与面屏；室内大漏必须佩正压 SCBA（1L 液氮气化产生约 696L 窒息氮气）！');
+ }
+ if(/NMP|DMSO|甲基吡咯烷酮/.test(key)){
+  res.warns.unshift('【透皮助渗与生殖毒性红线】NMP/DMSO 可穿透常规乳胶/丁腈手套并携带其他溶质迅速渗入血液！必须选用厚丁基橡胶（Butyl）手套！');
+ }
+ if(/SF₆|CF₄|C₄F₆|C₄F₈/.test(key)){
+  res.warns.unshift('【高密度沉底窒息 + 电弧热解剧毒红线】SF₆ 密度为空气 5.1 倍，低洼地坑极易致缺氧；若经电弧/明火分解会产生剧毒 HF 与 SOF₂，必须正压 SCBA！');
+ }
+ if(/O₃|臭氧/.test(key)){
+  res.warns.unshift('【强氧化呼吸道损伤红线】O₃ IDLH 仅 5 ppm，强氧化导致迟发性肺水肿；高浓度严禁依赖普通滤毒罐，必须正压 SCBA！');
+ }
+ if(/NH₄OH|氨水|SC-1/.test(key)){
+  res.warns.unshift('【强挥发氨雾与眼灼伤红线】高浓度氨水挥发大量刺激性 NH₃ 气体并严重灼伤角膜，须防化面屏/全面罩与耐碱手套，切忌与次氯酸钠/强酸混排！');
+ }
+ return res;
+};
+const v71PpeViewOrig=ppeView;
+ppeView=function(){
+ let h=v71PpeViewOrig();
+ const chem=S.records.get(ppeState.chem);
+ if(chem){
+  const nm=title(chem).split('（')[0].trim(),f=String(chem.data.formula||'');
+  const equips=[...S.records.values()].filter(r=>r.type==='equip');
+  equips.forEach(eq=>{
+   const hit=(eq.data.compat||[]).some(x=>String(x.chem||'').includes(nm)||(f&&String(x.chem||'').includes(f)));
+   if(hit)h=h.replace(`<div class="v5-entry"><div class="row"><a href="#/r/${eq.id}">`,`<div class="v5-entry v72-eq-hit"><div class="row"><a href="#/r/${eq.id}">`);
+  });
+ }
+ return h+(typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+  {std:'NFPA 1991 / 1992',clause:'Hazmat Protective Ensembles',note:'A/B 级防化服渗透阻隔选型标准',url:'https://www.nfpa.org/codes-and-standards/nfpa-1991-standard-development/1991'},
+  {std:'OSHA 29 CFR 1910.132 / .134',clause:'PPE & Respiratory Protection',note:'IDLH 与缺氧环境正压 SCBA 强制要求',url:'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134'}
+ ]):'');
+};
+
+/* 10. t:incompat（混存/混排禁忌矩阵）—— 新增写入事件 Timeline 与打印禁忌核查卡按钮 */
+const v71IncompatOrig=incompatView;
+incompatView=function(){
+ const actBar=`<div class="v72-bar"><button type="button" class="btn sm btn-primary" data-v72="incm-log">将当前相容性核查结论写入事件 Timeline</button><button type="button" class="btn sm" data-v72="print-now">🖨 打印禁忌核查卡</button></div>`;
+ return actBar+v71IncompatOrig();
+};
+
+/* 11. t:ics（ICS 指挥白板）—— 新增 PAR 人员清点追踪器（应到/实到/失联实时汇总并写入简报）+ 权威依据 */
+function getParRowsV72(){
+ if(!Array.isArray(work.parRowsV72)||!work.parRowsV72.length){
+  work.parRowsV72=[
+   {id:'p1',dept:'Cleanroom 制造部',exp:45,act:45,note:'北集合点'},
+   {id:'p2',dept:'Sub-fab 厂务与驻厂包商',exp:18,act:18,note:'西广场集合点'},
+   {id:'p3',dept:'特气房 / CDS 作业组',exp:4,act:4,note:'风上侧门岗'}
+  ];
+ }
+ return work.parRowsV72;
+}
+const v71IcsOrig=icsView;
+icsView=function(){
+ const rows=getParRowsV72();
+ const totExp=rows.reduce((a,x)=>a+(Number(x.exp)||0),0);
+ const totAct=rows.reduce((a,x)=>a+(Number(x.act)||0),0);
+ const totMiss=Math.max(0,totExp-totAct);
+ const parCard=`<section class="card" style="margin-top:14px"><div class="card-hr"><h2 class="card-h">PAR 疏散人员清点追踪器（Personnel Accountability Report）</h2><button type="button" class="btn sm" data-v72="par-add">＋ 新增清点分区</button></div>`+
+  `<div class="v72-par-grid"><div class="v72-par-kpi"><small>全厂/分区应到人数</small><b>${totExp}</b></div><div class="v72-par-kpi"><small>集合点已清点实到</small><b>${totAct}</b></div><div class="v72-par-kpi ${totMiss?'miss':''}"><small>未归队 / 失联待搜救</small><b>${totMiss}${totMiss?' 🚨':''}</b></div></div>`+
+  `<div class="v5-table-scroll"><table class="tbl"><thead><tr><th>部门 / 疏散分区</th><th style="width:90px">应到</th><th style="width:90px">实到</th><th style="width:90px">差额</th><th>集合点 / 缺失人员备注</th><th style="width:60px"></th></tr></thead><tbody>`+
+  rows.map(r=>{
+   const diff=Math.max(0,(Number(r.exp)||0)-(Number(r.act)||0));
+   return`<tr><td><input class="inp sm" data-v72par="dept" data-id="${r.id}" value="${esc(r.dept)}"></td>`+
+    `<td><input class="inp sm" type="number" min="0" data-v72par="exp" data-id="${r.id}" value="${r.exp}"></td>`+
+    `<td><input class="inp sm" type="number" min="0" data-v72par="act" data-id="${r.id}" value="${r.act}"></td>`+
+    `<td><span class="badge ${diff?'st-bad':'st-ok'}">${diff?`缺 ${diff} 人`:'齐员'}</span></td>`+
+    `<td><input class="inp sm" data-v72par="note" data-id="${r.id}" value="${esc(r.note||'')}" placeholder="姓名/最后位置"></td>`+
+    `<td><button type="button" class="btn sm btn-ghost" data-v72="par-del" data-id="${r.id}">删</button></td></tr>`;
+  }).join('')+`</tbody></table></div>`+
+  `<div class="v5-actions"><button type="button" class="btn sm btn-primary" data-v72="par-log">将 PAR 清点结果写入事件 Timeline</button></div></section>`;
+ let h=v71IcsOrig();
+ const parSummary=`\n--- PAR 人员清点 ---\n应到 ${totExp} 人 / 实到 ${totAct} 人 / 失联待核实 ${totMiss} 人`+(totMiss?`（重点关注：${rows.filter(r=>(Number(r.exp)||0)>(Number(r.act)||0)).map(r=>`${r.dept}缺${(Number(r.exp)||0)-(Number(r.act)||0)}人`).join('、')}）`:'（全员齐员）');
+ h=h.replace('</pre>',esc(parSummary)+'</pre>');
+ return h+parCard+(typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+  {std:'FEMA NIMS / NFPA 1561',clause:'Incident Command & Personnel Accountability (PAR)',note:'三区划定、统一指挥与疏散清点强制闭环',url:'https://www.fema.gov/emergency-managers/nims'}
+ ]):'');
+};
+
+/* 12. t:bypass（屏蔽与异常追踪）—— 快捷时长预设（+2h/+4h/+8h/+12h）+ 超 12h 红线警告 + 超期升级通报 + 权威依据 */
+const v71BypassOrig=bypassView;
+bypassView=function(){
+ const quickDur=`<div class="v72-bar" style="margin:8px 0 4px"><span class="hint">快捷设定预计恢复时间（依 ERC-SPEC-09 单班次 ≤ 12h）：</span>`+
+  [2,4,8,12].map(h=>`<button type="button" class="v72-pill" data-v72="bp-dur" data-h="${h}">+${h} 小时</button>`).join('')+
+  `<button type="button" class="v72-pill" style="margin-left:auto" data-v72="bp-esc">复制超期升级通报</button></div>`;
+ return v71BypassOrig().replace('<div class="v5-actions"><button class="btn btn-primary" data-v6="bp-add">',quickDur+'<div class="v5-actions"><button class="btn btn-primary" data-v6="bp-add">')+
+  (typeof toolCiteBarHTML==='function'?toolCiteBarHTML([
+   {std:'ERC-SPEC-09 / NFPA 318',clause:'Impairment & Bypass Control (≤ 12h)',note:'单班次 12 小时屏蔽上限、等效补偿监护与复测销号',url:'https://www.nfpa.org/codes-and-standards/nfpa-318-standard-development/318'}
+  ]):'');
+};
+
+/* 13. 更新品牌与备份版本号至 V7.2 */
+const v71RenderSideV72=renderSide;
+renderSide=function(){
+ v71RenderSideV72();
+ const bs=$('.brand small');
+ if(bs)bs.textContent='V7.2 · 全工具箱增强 & 250+ 条零断链版';
+};
+const v71RenderBackupV72=renderBackup;
+renderBackup=function(){
+ return v71RenderBackupV72()
+  .replace(/ERC_V7\.1_纯净版\.zip/g,'ERC_V8.2_Workspace_纯净版.zip')
+  .replace(/V7\.1 纯净版 ZIP/g,'V8.2 纯净版 ZIP')
+  .replace(/增量补入 V7\.1 全量条款溯源包/g,'增量补入 V7.2 全库补全包');
+};
+
+/* ===== V7.2 事件委托 ===== */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-v72]');if(!b)return;
+ const act=b.dataset.v72;
+ if(act==='erg-filter'){
+  ergFilterV72=b.dataset.f||'all';
+  if($('#erg-v5-out'))$('#erg-v5-out').innerHTML=ergResult();
+  return;
+ }
+ if(act==='quick-preset'){
+  const p=QUICK_PRESETS_V72.find(x=>x.id===b.dataset.id);if(!p)return;
+  const t=qInit();
+  Object.assign(t,{event:p.event,area:p.area,loc:p.loc,chem:p.chem,point:p.point,val:p.val,unit:p.unit,level:p.level,act:p.act,time:nowLocal()});
+  applyContext(t);persistSoon();rerender5();toast(`已一键带入场景：${p.label}`);return;
+ }
+ if(act==='quick-md'){
+  const t=qInit();
+  const md=`# ${incidentId()} · ${t.event||'应急事件'} 复盘记录包\n\n## 一、接警首报\n\`\`\`\n${firstText()}\n\`\`\`\n\n## 二、处置时间轴（Timeline）\n\`\`\`\n${timeText()}\n\`\`\`\n\n## 三、事件详报\n\`\`\`\n${detailText()}\n\`\`\`\n\n## 四、复归结报\n\`\`\`\n${closingText()}\n\`\`\`\n`;
+  download(md,`${incidentId()}_复盘包_${today()}.md`,'text/markdown;charset=utf-8');
+  toast('已导出 Markdown 事件复盘包');return;
+ }
+ if(act==='pa-log'){
+  const txt=paText();
+  addEvent('通报广播',`执行授权广播（${paLang}）：\n${txt}`,'ERC 值班','广播生成器','已确认');
+  toast('已将广播记录写入事件 Timeline');return;
+ }
+ if(act==='pa-timer'){
+  paRepeatEnd=Date.now()+120000;
+  const el=$('#v72-pa-timer');if(el)el.textContent=paRepeatLabel();
+  toast('已启动 2 分钟广播复播倒计时');return;
+ }
+ if(act==='scba-eq'){
+  scbaFormV7.vol=Number(b.dataset.vol)||6.8;
+  scbaFormV7.bar=Math.min(300,Number(b.dataset.bar)||285);
+  rerender5();toast(`已载入装备规格：${scbaFormV7.vol}L / ${scbaFormV7.bar} bar`);return;
+ }
+ if(act==='ck-type'){ckTypeFilterV72=b.dataset.f||'all';rerender5();return;}
+ if(act==='tri-to-quick'){
+  const t=qInit();
+  if(triageState.chem)t.chem=triageState.chem;
+  if(triageState.point)t.point=triageState.point;
+  if(triageState.val)t.val=triageState.val;
+  applyContext(t);persistSoon();go('#/m/09/t:quick');toast('已将研判点位与物质带入事件速报');return;
+ }
+ if(act==='tri-to-ppe'){
+  if(triageState.chem)ppeState.chem=triageState.chem;
+  go('#/m/09/t:ppe');return;
+ }
+ if(act==='tri-to-pa'){go('#/m/09/t:broadcast');return;}
+ if(act==='incm-log'){
+  const res=getIncompat(incompatState.a,incompatState.b);
+  const ca=INCOMPAT_CHEMS.find(x=>x.id===incompatState.a),cb=INCOMPAT_CHEMS.find(x=>x.id===incompatState.b);
+  addEvent('现场监测',`混存/混排相容性核查：${ca?.name||incompatState.a} × ${cb?.name||incompatState.b} → [${res[0].toUpperCase()}] ${res[1]}（建议：${res[2]}）`,'安全官 SO','混存禁忌矩阵','已确认');
+  toast('禁忌核查结论已写入事件 Timeline');return;
+ }
+ if(act==='print-now'){window.print();return;}
+ if(act==='par-add'){
+  getParRowsV72().push({id:v5uid(),dept:'新增区域 / 部门',exp:0,act:0,note:''});
+  localSave();rerender5();return;
+ }
+ if(act==='par-del'){
+  work.parRowsV72=getParRowsV72().filter(x=>x.id!==b.dataset.id);
+  localSave();rerender5();return;
+ }
+ if(act==='par-log'){
+  const rows=getParRowsV72();
+  const totExp=rows.reduce((a,x)=>a+(Number(x.exp)||0),0),totAct=rows.reduce((a,x)=>a+(Number(x.act)||0),0),miss=Math.max(0,totExp-totAct);
+  addEvent('人员疏散',`PAR 全员清点更新：应到 ${totExp} 人，实到 ${totAct} 人，未归队/失联 ${miss} 人。明细：${rows.map(r=>`${r.dept}(${r.act}/${r.exp})`).join('；')}`,work.icsBoard?.lo||'联络官 LO','ICS PAR 清点器',miss?'待复核':'已确认');
+  toast('PAR 清点结果已写入事件 Timeline');return;
+ }
+ if(act==='bp-dur'){
+  const hrs=Number(b.dataset.h)||4;
+  const base=bpForm.start?new Date(bpForm.start):new Date();
+  const dueD=new Date(base.getTime()+hrs*3600000);
+  const pad=n=>String(n).padStart(2,'0');
+  bpForm.due=`${dueD.getFullYear()}-${pad(dueD.getMonth()+1)}-${pad(dueD.getDate())}T${pad(dueD.getHours())}:${pad(dueD.getMinutes())}`;
+  rerender5();toast(`预计恢复时间已设为 +${hrs} 小时`);return;
+ }
+ if(act==='bp-esc'){
+  const over=(work.bypasses||[]).filter(isBpOverdue);
+  const msg=over.length
+   ?`【ERC 安全联锁屏蔽超期升级通报】时间：${nowLocal().replace('T',' ')}\n当前共 ${over.length} 项安全系统 Bypass/Fault 已超预计恢复时限（依 ERC-SPEC-09 升级通报厂务与 EHS 主管）：\n`+over.map((x,i)=>`${i+1}. [${x.sys}] ${x.area} ${x.point}（${x.kind}，单号 ${x.permit||'无'}，预计恢复 ${dt(x.due)}，现场补偿：${x.compensate}）`).join('\n')
+   :`【ERC 屏蔽核查】当前无超期未恢复的安全系统 Bypass/Fault 项。`;
+  copyText5(msg);
+  if(over.length)addEvent('通报广播',msg,'ERC 值班','屏蔽追踪台账','已确认');
+  return;
+ }
+});
+
+document.addEventListener('input',e=>{
+ const el=e.target,d=el.dataset;
+ if(d.v72lel){
+  lelStateV72[d.v72lel]=el.value;
+  if(d.v72lel==='gas'){const hit=LEL_GASES_V72.find(x=>x[0]===el.value);if(hit)lelStateV72.lel=hit[1];rerender5();return;}
+  const o=$('#v72-lel-out');if(o)o.innerHTML=lelOutHTML();return;
+ }
+ if(d.v72spec){
+  specQueryV72=el.value;
+  const pos=el.selectionStart;
+  rerender5();
+  const nx=document.querySelector('[data-v72spec="q"]');if(nx){nx.focus();nx.setSelectionRange(pos,pos);}
+  return;
+ }
+ if(d.v72par){
+  const row=getParRowsV72().find(x=>x.id===d.id);
+  if(row){row[d.v72par]=d.v72par==='exp'||d.v72par==='act'?Number(el.value)||0:el.value;localSave();}
+  if(d.v72par==='exp'||d.v72par==='act')rerender5();
+  return;
+ }
+});
+
+document.addEventListener('change',e=>{
+ const el=e.target,d=el.dataset;
+ if(d.v72rit){scbaRitReady=el.checked;rerender5();return;}
+ if(d.v72ckpend){ckPendingOnlyV72=el.checked;rerender5();return;}
+});
+
+
+/* ===== Hyalite-Compatible Real-Refraction Liquid Glass Engine (Zero-Dep, Single-File Offline) =====
+ * Architecture inspired by VII-Cae/hyalite--liquid-glass (MIT):
+ * Rounded-rect SDF -> Snell's law bevel refraction -> PNG lens map -> SVG feDisplacementMap
+ * + backdrop-filter: var(--hyalite, blur(...)) + --hyalite-edge CSS specular rim.
+ * Chromium renders true optical refraction; Safari/iOS & Firefox gracefully keep frosted glass + rim.
+ */
+(function(global){
+ const SVG_NS='http://www.w3.org/2000/svg';
+ const DEFAULTS={
+  bevel:24,thickness:36,slope:0.9,shape:'squircle',blur:2.5,
+  dispersion:0.9,shade:0.28,rim:1.25,edgeW:7,sat:0.92,
+  edge:0.42,light:-140,smooth:1,materialize:0,settle:90,self:false,onBuild:null
+ };
+ let forceState=null,uidSeq=0,svgRoot=null,defsEl=null,lastInfo=null;
+ const attached=new Map(); // el -> state
+ const mapCache=new Map(); // cacheKey -> { url, maxDisp, bevel, w, h, radii, refs }
+ const watchers=new Set();
+
+ function isChromium(){
+  if(typeof navigator==='undefined')return false;
+  const ua=navigator.userAgent||'';
+  const isChrome=/Chrome|Chromium|Edg|OPR|Brave|Arc/i.test(ua)&&!/Firefox/i.test(ua);
+  const isIOS=/iPhone|iPad|iPod/i.test(ua);
+  return isChrome&&!isIOS&&typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('backdrop-filter','blur(1px)');
+ }
+ function supported(){
+  const attr=typeof document!=='undefined'&&document.documentElement?.dataset?.hyalite;
+  if(attr==='off')return false;
+  if(attr==='force')return true;
+  if(forceState!==null)return forceState;
+  return isChromium();
+ }
+ function force(v){
+  forceState=v===true?true:v===false?false:null;
+  for(const [el,st] of attached)rebuildEl(el,st,true);
+  return supported();
+ }
+ function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+ function normOpts(o){
+  const m=Object.assign({},DEFAULTS,o||{});
+  m.bevel=clamp(Number(m.bevel)||24,4,80);
+  m.thickness=clamp(Number(m.thickness)||36,4,120);
+  m.slope=clamp(Number(m.slope)||0.9,0.2,3.5);
+  m.blur=clamp(Number(m.blur)||0,0,24);
+  m.dispersion=clamp(Number(m.dispersion)||0,0,4);
+  m.shade=clamp(Number(m.shade)||0,0,2);
+  m.rim=clamp(Number(m.rim)||0,0,4);
+  m.edgeW=clamp(Number(m.edgeW)||7,2,24);
+  m.edge=clamp(Number(m.edge)||0,0,2);
+  m.light=Number(m.light)||-140;
+  return m;
+ }
+ function ensureSvg(){
+  if(svgRoot&&svgRoot.isConnected)return;
+  if(typeof document==='undefined'||!document.body)return;
+  svgRoot=document.createElementNS(SVG_NS,'svg');
+  svgRoot.setAttribute('aria-hidden','true');
+  svgRoot.setAttribute('width','0');
+  svgRoot.setAttribute('height','0');
+  svgRoot.style.cssText='position:fixed;left:-9999px;top:-9999px;width:0;height:0;overflow:hidden;pointer-events:none';
+  defsEl=document.createElementNS(SVG_NS,'defs');
+  svgRoot.appendChild(defsEl);
+  document.body.appendChild(svgRoot);
+ }
+ function parseRadii(el,w,h){
+  const cs=getComputedStyle(el);
+  const shortSide=Math.min(w,h);
+  const p=prop=>{
+   const raw=(cs.getPropertyValue(prop)||'0').split(' ')[0];
+   if(raw.endsWith('%'))return shortSide*(parseFloat(raw)||0)/100;
+   return parseFloat(raw)||0;
+  };
+  let r=[p('border-top-left-radius'),p('border-top-right-radius'),p('border-bottom-right-radius'),p('border-bottom-left-radius')];
+  /* CSS overlap rule: scale all radii by one shared factor if adjacent pair exceeds side */
+  const f=Math.min(
+   1,
+   w/Math.max(1e-3,r[0]+r[1]),
+   h/Math.max(1e-3,r[1]+r[2]),
+   w/Math.max(1e-3,r[2]+r[3]),
+   h/Math.max(1e-3,r[3]+r[0])
+  );
+  return r.map(v=>Math.round(v*f*10)/10);
+ }
+ function bucketDim(v){
+  if(v<=64)return Math.max(8,Math.round(v));
+  const step=Math.max(2,Math.round(v*0.02));
+  return Math.round(v/step)*step;
+ }
+ function edgeShadow(opts,isDark){
+  if(!opts.edge)return 'none';
+  const a=clamp(opts.edge,0,2);
+  const rad=opts.light*Math.PI/180;
+  const lx=Math.sin(rad),ly=-Math.cos(rad);
+  const hiA=(isDark?0.26:0.72)*a,loA=(isDark?0.38:0.14)*a,ringA=(isDark?0.12:0.32)*a;
+  return `inset ${(lx*1.2).toFixed(2)}px ${(ly*1.2).toFixed(2)}px 1px rgba(255,255,255,${hiA.toFixed(3)}),`+
+   `inset ${(-lx*1.2).toFixed(2)}px ${(-ly*1.2).toFixed(2)}px 1.5px rgba(0,0,0,${loA.toFixed(3)}),`+
+   `inset 0 0 0 1px rgba(255,255,255,${ringA.toFixed(3)})`;
+ }
+
+ /* Build SDF bevel refraction PNG map (R=dx, G=dy, B=rim/caustic, A=255) */
+ function buildLensMap(bw,bh,radii,opts){
+  const maxPixels=180000;
+  const scale=bw*bh>maxPixels?Math.sqrt(maxPixels/(bw*bh)):1;
+  const w=Math.max(16,Math.round(bw*scale)),h=Math.max(16,Math.round(bh*scale));
+  const sc=w/bw;
+  const r=radii.map(v=>v*sc);
+  const bevel=Math.min(opts.bevel*sc,Math.min(w,h)*0.48);
+  const thickness=opts.thickness*sc;
+  const rad=opts.light*Math.PI/180;
+  const lx=Math.sin(rad),ly=-Math.cos(rad);
+
+  const cv=document.createElement('canvas');
+  cv.width=w;cv.height=h;
+  const ctx=cv.getContext('2d');
+  if(!ctx)return null;
+  const img=ctx.createImageData(w,h),data=img.data;
+  const hw=w*0.5,hh=h*0.5;
+  const nAir=1.0,nGlass=1.5;
+  const maxDisp=Math.max(2,Math.min(thickness*0.65,bevel*opts.slope));
+
+  for(let y=0;y<h;y++){
+   const py=y+0.5-hh;
+   for(let x=0;x<w;x++){
+    const px=x+0.5-hw;
+    /* Choose corner radius for current quadrant */
+    const cr=px<0?(py<0?r[0]:r[3]):(py<0?r[1]:r[2]);
+    const qx=Math.abs(px)-(hw-cr);
+    const qy=Math.abs(py)-(hh-cr);
+    const ox=Math.max(qx,0),oy=Math.max(qy,0);
+    const outDist=Math.hypot(ox,oy);
+    const inDist=Math.min(Math.max(qx,qy),0);
+    const sdf=outDist+inDist-cr; // <= 0 inside box
+    const depth=-sdf; // distance inward from edge
+
+    let dx=0,dy=0,rimVal=128;
+    if(depth>0&&depth<bevel){
+     /* Compute inward unit normal */
+     let nx=0,ny=0;
+     if(outDist>1e-4){
+      nx=(px<0?-1:1)*(ox/outDist);
+      ny=(py<0?-1:1)*(oy/outDist);
+     }else if(qx>qy){
+      nx=px<0?-1:1;
+     }else{
+      ny=py<0?-1:1;
+     }
+     /* Normalized bevel coordinate u: 0 at outer rim -> 1 at flat slab interior */
+     const u=depth/bevel;
+     /* Squircle / circle / lip bevel slope profile */
+     let t=1-u;
+     let tilt=opts.shape==='circle'?Math.sqrt(Math.max(0,1-u*u))
+      :opts.shape==='lip'?Math.sin(t*Math.PI*0.85)*1.15
+      :Math.pow(t,1.65); // squircle gentle transition
+     /* Snell's law lateral ray shift */
+     const sinI=clamp(tilt*0.78,0,0.94);
+     const sinT=sinI*(nAir/nGlass);
+     const tanDiff=sinI/Math.sqrt(1-sinI*sinI)-sinT/Math.sqrt(1-sinT*sinT);
+     const disp=clamp(tanDiff*thickness*0.55,0,maxDisp);
+     /* Pull backdrop inward toward center (-nx, -ny) */
+     dx=-nx*disp;
+     dy=-ny*disp;
+     /* Directional Fresnel rim light encoded in blue channel */
+     const dot=nx*lx+ny*ly;
+     const sheen=Math.pow(t,2.2)*(dot*opts.rim*48-opts.shade*28);
+     rimVal=clamp(Math.round(128+sheen),0,255);
+    }
+    const i=(y*w+x)<<2;
+    data[i]=clamp(Math.round(128+(dx/maxDisp)*127),0,255);
+    data[i+1]=clamp(Math.round(128+(dy/maxDisp)*127),0,255);
+    data[i+2]=rimVal;
+    data[i+3]=255;
+   }
+  }
+  ctx.putImageData(img,0,0);
+  const url=cv.toDataURL('image/png');
+  return{url,maxDisp:maxDisp/sc,bevel:opts.bevel,mapSize:[w,h],radii};
+ }
+
+ function createFilterNode(id,mapInfo,opts){
+  ensureSvg();
+  const f=document.createElementNS(SVG_NS,'filter');
+  f.id=id;
+  f.setAttribute('x','0%');f.setAttribute('y','0%');
+  f.setAttribute('width','100%');f.setAttribute('height','100%');
+  f.setAttribute('filterUnits','objectBoundingBox');
+  f.setAttribute('primitiveUnits','userSpaceOnUse');
+  f.setAttribute('color-interpolation-filters','sRGB');
+
+  const feImg=document.createElementNS(SVG_NS,'feImage');
+  feImg.setAttribute('href',mapInfo.url);
+  feImg.setAttribute('preserveAspectRatio','none');
+  feImg.setAttribute('x','0');feImg.setAttribute('y','0');
+  feImg.setAttribute('width','100%');feImg.setAttribute('height','100%');
+  feImg.setAttribute('result','map');
+  f.appendChild(feImg);
+
+  let src='SourceGraphic';
+  if(opts.blur>0){
+   const feBlur=document.createElementNS(SVG_NS,'feGaussianBlur');
+   feBlur.setAttribute('in',src);
+   feBlur.setAttribute('stdDeviation',String(opts.blur));
+   feBlur.setAttribute('edgeMode','duplicate');
+   feBlur.setAttribute('result','frosted');
+   f.appendChild(feBlur);
+   /* Pin alpha opaque so outer rows don't fade white */
+   const fePin=document.createElementNS(SVG_NS,'feColorMatrix');
+   fePin.setAttribute('in','frosted');
+   fePin.setAttribute('type','matrix');
+   fePin.setAttribute('values','1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0');
+   fePin.setAttribute('result','pinned');
+   f.appendChild(fePin);
+   src='pinned';
+  }
+
+  const sc=Math.round(mapInfo.maxDisp*10)/10;
+  if(opts.dispersion>0.05&&!opts.self){
+   const d=opts.dispersion;
+   const ch=(name,scaleVal,mat)=>{
+    const dm=document.createElementNS(SVG_NS,'feDisplacementMap');
+    dm.setAttribute('in',src);dm.setAttribute('in2','map');
+    dm.setAttribute('scale',String(scaleVal));
+    dm.setAttribute('xChannelSelector','R');dm.setAttribute('yChannelSelector','G');
+    dm.setAttribute('result','d_'+name);f.appendChild(dm);
+    const cm=document.createElementNS(SVG_NS,'feColorMatrix');
+    cm.setAttribute('in','d_'+name);cm.setAttribute('type','matrix');
+    cm.setAttribute('values',mat);cm.setAttribute('result','c_'+name);f.appendChild(cm);
+   };
+   ch('r',sc+d,'1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0');
+   ch('g',sc,'0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0');
+   ch('b',Math.max(0,sc-d),'0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0');
+   const c1=document.createElementNS(SVG_NS,'feComposite');
+   c1.setAttribute('in','c_r');c1.setAttribute('in2','c_g');c1.setAttribute('operator','arithmetic');
+   c1.setAttribute('k1','0');c1.setAttribute('k2','1');c1.setAttribute('k3','1');c1.setAttribute('k4','0');
+   c1.setAttribute('result','rg');f.appendChild(c1);
+   const c2=document.createElementNS(SVG_NS,'feComposite');
+   c2.setAttribute('in','rg');c2.setAttribute('in2','c_b');c2.setAttribute('operator','arithmetic');
+   c2.setAttribute('k1','0');c2.setAttribute('k2','1');c2.setAttribute('k3','1');c2.setAttribute('k4','0');
+   c2.setAttribute('result','refracted');f.appendChild(c2);
+  }else{
+   const dm=document.createElementNS(SVG_NS,'feDisplacementMap');
+   dm.setAttribute('in',src);dm.setAttribute('in2','map');
+   dm.setAttribute('scale',String(sc));
+   dm.setAttribute('xChannelSelector','R');dm.setAttribute('yChannelSelector','G');
+   dm.setAttribute('result','refracted');
+   f.appendChild(dm);
+  }
+
+  defsEl.appendChild(f);
+  return f;
+ }
+
+ function rebuildEl(el,st,forceBuild){
+  if(!el||!el.isConnected)return;
+  const isDark=document.documentElement.dataset.theme==='dark';
+  el.style.setProperty('--hyalite-edge',edgeShadow(st.opts,isDark));
+  if(!supported()){
+   el.style.removeProperty('--hyalite');
+   if(st.filterEl){st.filterEl.remove();st.filterEl=null;}
+   return;
+  }
+  const w=el.offsetWidth,h=el.offsetHeight;
+  if(w<12||h<12)return;
+  const bw=bucketDim(w),bh=bucketDim(h);
+  const radii=parseRadii(el,w,h);
+  const key=[bw,bh,radii.join(','),st.opts.bevel,st.opts.thickness,st.opts.slope,st.opts.shape,st.opts.shade,st.opts.rim,st.opts.light].join('|');
+  if(!forceBuild&&st.lastKey===key&&st.filterEl)return;
+
+  let mapInfo=mapCache.get(key);
+  if(!mapInfo){
+   mapInfo=buildLensMap(bw,bh,radii,st.opts);
+   if(!mapInfo)return;
+   if(mapCache.size>48){const first=mapCache.keys().next().value;mapCache.delete(first);}
+   mapCache.set(key,mapInfo);
+   lastInfo={maxDisplacement:mapInfo.maxDisp,bevel:mapInfo.bevel,mapSize:mapInfo.mapSize,radii:mapInfo.radii,map:mapInfo.url};
+   if(typeof st.opts.onBuild==='function')st.opts.onBuild(lastInfo);
+  }
+  const fid='hyalite-f-'+(++uidSeq);
+  const newNode=createFilterNode(fid,mapInfo,st.opts);
+  el.style.setProperty('--hyalite',`url(#${fid})`);
+  if(st.filterEl)st.filterEl.remove();
+  st.filterEl=newNode;
+  st.lastKey=key;
+ }
+
+ function attach(el,opts){
+  if(!el)return;
+  if(attached.has(el))detach(el);
+  const st={opts:normOpts(opts),filterEl:null,lastKey:'',ro:null,timer:0};
+  attached.set(el,st);
+  rebuildEl(el,st,true);
+  if(typeof ResizeObserver!=='undefined'){
+   st.ro=new ResizeObserver(()=>{
+    clearTimeout(st.timer);
+    st.timer=setTimeout(()=>rebuildEl(el,st,false),st.opts.settle||90);
+   });
+   st.ro.observe(el);
+  }
+ }
+ function detach(el){
+  const st=attached.get(el);if(!st)return;
+  clearTimeout(st.timer);
+  if(st.ro)st.ro.disconnect();
+  if(st.filterEl)st.filterEl.remove();
+  el.style.removeProperty('--hyalite');
+  el.style.removeProperty('--hyalite-edge');
+  attached.delete(el);
+ }
+ function refresh(el){
+  const st=attached.get(el);
+  if(st)rebuildEl(el,st,true);
+ }
+ function setOpts(opts){
+  return new Promise(resolve=>{
+   for(const [el,st] of attached){
+    st.opts=normOpts(Object.assign({},st.opts,opts));
+    rebuildEl(el,st,true);
+   }
+   resolve();
+  });
+ }
+ function watch(container,selector,opts){
+  const root=container||document.body;
+  if(!root)return{stop(){}};
+  const scan=()=>{
+   if(root.matches&&root.matches(selector)&&!attached.has(root))attach(root,opts);
+   root.querySelectorAll(selector).forEach(el=>{if(!attached.has(el))attach(el,opts);});
+  };
+  scan();
+  const mo=new MutationObserver(muts=>{
+   let needScan=false;
+   for(const m of muts){
+    m.removedNodes.forEach(n=>{
+     if(n.nodeType!==1)return;
+     if(attached.has(n))detach(n);
+     n.querySelectorAll&&n.querySelectorAll(selector).forEach(c=>{if(attached.has(c))detach(c);});
+    });
+    if(m.addedNodes.length||m.type==='attributes')needScan=true;
+   }
+   if(needScan)scan();
+  });
+  mo.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  const handle={stop(){mo.disconnect();watchers.delete(handle);}};
+  watchers.add(handle);
+  return handle;
+ }
+ function unwatch(){for(const w of [...watchers])w.stop();}
+ function info(){return lastInfo;}
+
+ global.Hyalite={DEFAULTS,supported,force,attach,detach,refresh,setOpts,watch,unwatch,info};
+})(window);
+
+
+/* ===== ERC V7.3 Liquid Glass Controller (Hyalite Watchers + Topbar Mode Switcher) ===== */
+(function(){
+ const STORAGE_KEY='erc_v73_glass_mode';
+ const MODES=['on','soft','off'];
+ const LABELS={on:'💎 液态玻璃',soft:'🫧 柔和磨砂',off:'▭ 经典高对比'};
+ let activeWatchers=[];
+
+ function getGlassMode(){
+  try{
+   const v=localStorage.getItem(STORAGE_KEY);
+   return MODES.includes(v)?v:'on';
+  }catch(e){return'on';}
+ }
+
+ function tagLensTargets(){
+  ['.top','.mcard','.stat','.v5-tool-tile','.cmdk-box','.toast'].forEach(sel=>{
+   document.querySelectorAll(sel).forEach(el=>el.classList.add('hg-lens'));
+  });
+ }
+
+ function stopWatchers(){
+  activeWatchers.forEach(w=>{try{w.stop();}catch(e){}});
+  activeWatchers=[];
+  if(window.Hyalite)Hyalite.unwatch();
+  document.querySelectorAll('.hg-lens').forEach(el=>{if(window.Hyalite)Hyalite.detach(el);});
+ }
+
+ function startWatchers(){
+  if(!window.Hyalite)return;
+  stopWatchers();
+  tagLensTargets();
+  /* 顶栏：宽缓斜边 + 适度色散，内容滚过下方时展现真折射 */
+  activeWatchers.push(Hyalite.watch(document.body,'.top',{
+   bevel:20,thickness:34,slope:0.88,shape:'squircle',blur:4,dispersion:0.8,shade:0.22,rim:1.2,edge:0.45,settle:120
+  }));
+  /* 首页板块卡、KPI 指标与工具砖：柔和透镜边缘，中心保持绝对清晰可读 */
+  activeWatchers.push(Hyalite.watch(document.body,'.mcard, .stat, .v5-tool-tile',{
+   bevel:16,thickness:24,slope:0.82,shape:'squircle',blur:2,dispersion:0.55,shade:0.18,rim:1.05,edge:0.42,settle:140
+  }));
+  /* 悬浮命令面板与提示气泡：厚玻璃强质感 */
+  activeWatchers.push(Hyalite.watch(document.body,'.cmdk-box, .toast',{
+   bevel:24,thickness:40,slope:0.95,shape:'squircle',blur:5,dispersion:1.1,shade:0.26,rim:1.35,edge:0.55,settle:80
+  }));
+ }
+
+ function applyGlassMode(mode){
+  const m=MODES.includes(mode)?mode:'on';
+  document.documentElement.dataset.glass=m;
+  try{localStorage.setItem(STORAGE_KEY,m);}catch(e){}
+  const btn=document.getElementById('v73-glass-btn');
+  if(btn){
+   const isTrueRefract=m==='on'&&window.Hyalite&&Hyalite.supported();
+   btn.textContent=LABELS[m];
+   btn.title=m==='on'
+    ?(isTrueRefract?'当前：Hyalite 真折射液态玻璃（Chromium 光学折射生效中，点击切换）':'当前：液态玻璃（Safari/Firefox 自动优雅降级为高光磨砂，点击切换）')
+    :m==='soft'?'当前：纯 CSS 柔和磨砂玻璃（点击切换）':'当前：经典高对比工业模式（点击切换）';
+  }
+  if(m==='on'){
+   document.documentElement.removeAttribute('data-hyalite');
+   startWatchers();
+  }else{
+   document.documentElement.dataset.hyalite='off';
+   stopWatchers();
+  }
+ }
+
+ function mountGlassButton(){
+  const themeBtn=document.getElementById('theme-btn');
+  if(!themeBtn||document.getElementById('v73-glass-btn'))return;
+  const btn=document.createElement('button');
+  btn.id='v73-glass-btn';
+  btn.type='button';
+  btn.className='icon-btn v73-glass-btn';
+  btn.dataset.v73='cycle-glass';
+  themeBtn.insertAdjacentElement('beforebegin',btn);
+  applyGlassMode(getGlassMode());
+ }
+
+ /* 监听主题切换，自动刷新液态玻璃高光边缘明暗对比 */
+ const v72ApplyThemeOrig=typeof applyTheme==='function'?applyTheme:null;
+ if(v72ApplyThemeOrig){
+  applyTheme=function(th){
+   v72ApplyThemeOrig(th);
+   if(getGlassMode()==='on'&&window.Hyalite){
+    setTimeout(()=>Hyalite.setOpts({}),20);
+   }
+  };
+ }
+
+ /* 每次路由/视图重绘后补标动态渲染出来的卡片 */
+ const v72ViewOrig=typeof view==='function'?view:null;
+ if(v72ViewOrig){
+  view=function(h){
+   const r=v72ViewOrig(h);
+   tagLensTargets();
+   return r;
+  };
+ }
+
+ /* 更新侧栏与备份页版本文案至 V7.3 */
+ const v72RenderSideOrig=typeof renderSide==='function'?renderSide:null;
+ if(v72RenderSideOrig){
+  renderSide=function(){
+   v72RenderSideOrig();
+   const bs=$('.brand small');
+   if(bs)bs.textContent='V7.3 · Liquid Glass & 257 条全量版';
+  };
+ }
+ const v72RenderBackupOrig=typeof renderBackup==='function'?renderBackup:null;
+ if(v72RenderBackupOrig){
+  renderBackup=function(){
+   return v72RenderBackupOrig()
+    .replace(/ERC_V7\.2_源码纯净版\.zip/g,'ERC_V8.2_Workspace_纯净版.zip')
+    .replace(/V7\.2 纯净版 ZIP/g,'V8.2 纯净版 ZIP');
+  };
+ }
+
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-v73="cycle-glass"]');
+  if(!b)return;
+  const cur=getGlassMode();
+  const next=MODES[(MODES.indexOf(cur)+1)%MODES.length];
+  applyGlassMode(next);
+  toast('视觉模式已切换：'+LABELS[next]);
+ });
+
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',mountGlassButton);
+ }else{
+  setTimeout(mountGlassButton,0);
+ }
+})();
+
+
+/* ===== ERC WORKSPACE V8.0 — P0 统一事件数据层 & IndexedDB 持久化存储 ===== */
+const WS={
+ version:8,
+ activeIncidentId:'',
+ incidents:[],     // 统一事件档案（支持多事件并行保存、切换与恢复）
+ broadcasts:[],    // 独立 + 事件双向关联广播档案
+ dutyTasks:[],     // 当班日常任务清单
+ rightCollapsed:false,
+ activeStage:'01', // 01..07（非强制线性，可随时并行切换）
+ activeFlowIdx:0,
+ ready:false
+};
+
+const wsIdb={
+ db:null,
+ async open(){
+  if(this.db)return this.db;
+  if(typeof indexedDB==='undefined')return null;
+  return new Promise(res=>{
+   try{
+    const req=indexedDB.open('erc_workspace_v8',1);
+    req.onupgradeneeded=()=>{
+     const d=req.result;
+     if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');
+    };
+    req.onsuccess=()=>{this.db=req.result;res(this.db);};
+    req.onerror=()=>res(null);
+   }catch(e){res(null);}
+  });
+ },
+ async get(k){
+  const d=await this.open();if(!d)return null;
+  return new Promise(res=>{
+   try{const tx=d.transaction('kv','readonly');const r=tx.objectStore('kv').get(k);r.onsuccess=()=>res(r.result??null);r.onerror=()=>res(null);}catch(e){res(null);}
+  });
+ },
+ async put(k,v){
+  const d=await this.open();if(!d)return;
+  return new Promise(res=>{
+   try{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>res();}catch(e){res();}
+  });
+ }
+};
+
+let wsSaveTimer=0;
+function wsSaveNow(){
+ const snap={
+  version:8,
+  activeIncidentId:WS.activeIncidentId,
+  incidents:WS.incidents,
+  broadcasts:WS.broadcasts,
+  dutyTasks:WS.dutyTasks,
+  rightCollapsed:WS.rightCollapsed
+ };
+ wsIdb.put('state',snap);
+ try{localStorage.setItem('erc_ws_v8_cache',JSON.stringify(snap));}catch(e){}
+}
+function wsSaveSoon(){clearTimeout(wsSaveTimer);wsSaveTimer=setTimeout(wsSaveNow,180);}
+
+function wsGenIncidentId(){
+ const d=today().replace(/-/g,'');
+ const prefix=`ERC-${d}-`;
+ const nums=WS.incidents.filter(x=>String(x.id||'').startsWith(prefix)).map(x=>parseInt(x.id.slice(prefix.length),10)||0);
+ const next=(nums.length?Math.max(...nums):0)+1;
+ return prefix+String(next).padStart(2,'0');
+}
+
+function wsCreateIncident(preset){
+ const id=wsGenIncidentId();
+ const now=nowLocal();
+ const p=preset||{};
+ const inc={
+  id,
+  status:'处置中',
+  createdAt:Date.now(),
+  updatedAt:Date.now(),
+  closedAt:'',
+  // 核心统一事实字段（一次填写，全流程自动继承）
+  source:p.source||'GDS / LSM 报警',
+  time:p.time||now,
+  site:p.site||(S.dicts?.sites?.[0]||'A 厂'),
+  area:p.area||'特气房',
+  loc:p.loc||'',
+  eventType:p.event||'特气泄漏',
+  chem:p.chem||'',
+  point:p.point||'',
+  val:p.val||'',
+  unit:p.unit||'',
+  equipment:p.equipment||'',
+  ownerDept:p.ownerDept||'厂务 / 制程',
+  reporter:p.reporter||'ERC 值班',
+  level:p.level||'三级',
+  // 02 事件确认
+  confirm:{fieldFeedback:'',alarmInfo:'',triageBasis:'',ssvStatus:'待核实',verified:'待现场复核'},
+  // 03 分级与通报
+  notify:{targets:'ERC 值班主管、当班 ERT 队长、厂务值班长',needBroadcast:'待评估',authBy:'',authTime:'',quickSent:false},
+  // 04 应变执行（SOP / Checklist / ICS / PAR / SCBA）
+  sopId:p.sopId||'',
+  checkedItems:{},
+  ics:{ic:'',so:'',lo:'',ops:'',plan:'',log:'',fac:'',med:'',hot:'',warm:'',cold:'',wind:'',radio:'CH-01 应急主频',notes:''},
+  par:[
+   {id:v5uid(),dept:'Cleanroom 制造部',exp:0,act:0,note:''},
+   {id:v5uid(),dept:'Sub-fab / 厂务与包商',exp:0,act:0,note:''}
+  ],
+  scba:[],
+  // 05 持续管控待办
+  todos:[],
+  // 06-07 复归与结案（严格基于已录入事实）
+  recovery:{
+   deptChecks:[
+    {dept:'ERC / 安全官（气体/烟气监测达标）',status:'待确认',by:'',time:'',note:''},
+    {dept:'厂务（排风/Scrubber/能源系统正常）',status:'待确认',by:'',time:'',note:''},
+    {dept:'事发区域 / 设备（漏点或故障物理隔离）',status:'待确认',by:'',time:'',note:''}
+   ],
+   openItems:'',
+   closeSummary:'',
+   lessons:''
+  },
+  // 实时 Timeline
+  timeline:[
+   {id:v5uid(),time:now,kind:'接警登记',actor:p.reporter||'ERC 值班',content:`建立事件档案 ${id}：${[p.area||'待填区域',p.loc,p.event||'待定类型',p.point].filter(Boolean).join(' · ')}`,source:'工作区建档',status:'已记录'}
+  ]
+ };
+ if(!inc.sopId&&S.records){
+  const match=[...S.records.values()].find(r=>r.type==='scenario'&&r.data.eventType===inc.eventType);
+  if(match)inc.sopId=match.id;
+ }
+ WS.incidents.unshift(inc);
+ WS.activeIncidentId=id;
+ wsSyncLegacyCtx(inc);
+ wsSaveNow();
+ return inc;
+}
+
+function wsActiveIncident(){
+ let inc=WS.incidents.find(x=>x.id===WS.activeIncidentId);
+ if(!inc&&WS.incidents.length){
+  inc=WS.incidents.find(x=>x.status!=='已结案')||WS.incidents[0];
+  WS.activeIncidentId=inc.id;
+ }
+ return inc||null;
+}
+
+function wsAddTimeline(inc,kind,content,actor='ERC 值班',source='应变工作区',status='已记录'){
+ if(!inc||!String(content||'').trim())return;
+ inc.timeline.unshift({id:v5uid(),time:nowLocal(),kind,actor,content:String(content).trim(),source,status});
+ inc.updatedAt=Date.now();
+ wsSaveSoon();
+}
+
+/* 将当前活跃事件同步回旧版共享上下文 ctx，保证点击旧版 09 独立工具时自动继承当前事件信息 */
+function wsSyncLegacyCtx(inc){
+ if(!inc||typeof applyContext!=='function')return;
+ applyContext({
+  site:inc.site,area:inc.area,loc:inc.loc,event:inc.eventType,chem:inc.chem,
+  point:inc.point,val:inc.val,unit:inc.unit,level:inc.level,time:inc.time,who:inc.reporter
+ });
+}
+
+/* 初始化 V8 数据层（优先读取 IndexedDB，次选 localStorage 缓存，首次运行平滑迁移 V7.3 既有归档） */
+async function wsInit(){
+ if(WS.ready)return;
+ let saved=await wsIdb.get('state');
+ if(!saved){
+  try{const raw=localStorage.getItem('erc_ws_v8_cache');if(raw)saved=JSON.parse(raw);}catch(e){}
+ }
+ if(saved&&typeof saved==='object'){
+  WS.incidents=Array.isArray(saved.incidents)?saved.incidents:[];
+  WS.broadcasts=Array.isArray(saved.broadcasts)?saved.broadcasts:[];
+  WS.dutyTasks=Array.isArray(saved.dutyTasks)?saved.dutyTasks:[];
+  WS.activeIncidentId=saved.activeIncidentId||'';
+  WS.rightCollapsed=!!saved.rightCollapsed;
+ }
+ if(!WS.dutyTasks.length){
+  WS.dutyTasks=[
+   {id:v5uid(),title:'交班五清核查（屏蔽台账、高风险施工、备勤器材压力、通讯与广播测试）',done:false,cat:'接班'},
+   {id:v5uid(),title:'核查 Cleanroom / Sub-fab / 特气房重点巡检点与 O₂ 门外数显屏',done:false,cat:'巡检'},
+   {id:v5uid(),title:'清查 GDS / VESDA / FAS / LDS 超期未恢复 Bypass 隔离单',done:false,cat:'屏蔽'}
+  ];
+ }
+ /* 若尚未建立任何事件，迁移一条旧归档或保持干净待建状态 */
+ if(!WS.incidents.length&&Array.isArray(work?.archive)&&work.archive.length){
+  work.archive.slice(0,5).forEach(a=>{
+   WS.incidents.push({
+    id:a.id||wsGenIncidentId(),status:'已结案',createdAt:Date.now(),updatedAt:Date.now(),closedAt:a.archivedAt||today(),
+    source:'V7 历史归档迁移',time:a.ctx?.time||nowLocal(),site:a.ctx?.site||'A 厂',area:a.ctx?.area||'',loc:a.ctx?.loc||'',
+    eventType:a.ctx?.event||'其他',chem:a.ctx?.chem||'',point:a.ctx?.point||'',val:a.ctx?.val||'',unit:a.ctx?.unit||'',
+    equipment:'',ownerDept:'',reporter:a.ctx?.who||'ERC',level:a.ctx?.level||'三级',
+    confirm:{fieldFeedback:'',alarmInfo:'',triageBasis:'',ssvStatus:'已核实',verified:'已确认'},
+    notify:{targets:'',needBroadcast:'否',authBy:'',authTime:'',quickSent:true},
+    sopId:'',checkedItems:{},ics:a.icsBoard||{},par:[],scba:[],todos:[],
+    recovery:{deptChecks:[],openItems:'',closeSummary:'自 V7 工作区归档迁移',lessons:''},
+    timeline:Array.isArray(a.timeline)?a.timeline:[]
+   });
+  });
+ }
+ WS.ready=true;
+ const cur=wsActiveIncident();
+ if(cur)wsSyncLegacyCtx(cur);
+}
+
+/* 打通统一备份导出/导入（将 V8 WS 数据一并打包，零丢失） */
+const v73DoExportOrig=typeof doExport==='function'?doExport:null;
+if(v73DoExportOrig){
+ doExport=async function(withFiles){
+  wsSaveNow();localSave();
+  const fs=withFiles?await store.all('files'):[];const files=[];
+  for(const f of fs)files.push({id:f.id,name:f.name,mime:f.mime,size:f.size,b64:await blobToB64(f.blob)});
+  const obj={
+   app:'erc-library',version:8,exportedAt:new Date().toISOString(),
+   dicts:S.dicts,records:[...S.records.values()],files,v5Work:work,
+   wsV8:{incidents:WS.incidents,broadcasts:WS.broadcasts,dutyTasks:WS.dutyTasks,activeIncidentId:WS.activeIncidentId}
+  };
+  download(JSON.stringify(obj,null,2),`ERC工作站全量备份_V8_${today()}${withFiles?'':'_无附件'}.json`,'application/json');
+  await setMeta('lastBackup',Date.now());toast('全量备份（知识库 + V8 事件与广播工作站）已导出');fillBackupStats();
+ };
+}
+const v73DoImportOrig=typeof doImport==='function'?doImport:null;
+if(v73DoImportOrig){
+ doImport=async function(){
+  const inp=$('#imp-file');
+  let wsPayload=null;
+  if(inp&&inp.files[0]){
+   try{const parsed=JSON.parse(await inp.files[0].text());if(parsed.wsV8)wsPayload=parsed.wsV8;}catch(e){}
+  }
+  await v73DoImportOrig();
+  if(wsPayload){
+   const mode=$('#imp-mode')?.value||'merge';
+   if(mode==='replace'){
+    WS.incidents=wsPayload.incidents||[];WS.broadcasts=wsPayload.broadcasts||[];WS.dutyTasks=wsPayload.dutyTasks||[];WS.activeIncidentId=wsPayload.activeIncidentId||'';
+   }else{
+    const iIds=new Set(WS.incidents.map(x=>x.id));(wsPayload.incidents||[]).forEach(x=>{if(!iIds.has(x.id))WS.incidents.push(x);});
+    const bIds=new Set(WS.broadcasts.map(x=>x.id));(wsPayload.broadcasts||[]).forEach(x=>{if(!bIds.has(x.id))WS.broadcasts.push(x);});
+   }
+   wsSaveNow();
+  }
+ };
+}
+const v73FillBackupStatsOrig=typeof fillBackupStats==='function'?fillBackupStats:null;
+if(v73FillBackupStatsOrig){
+ fillBackupStats=async function(){
+  await v73FillBackupStatsOrig();
+  const el=$('#bk-stat');
+  if(el)el.innerHTML+=`<br>V8 工作站数据：<b>${WS.incidents.length}</b> 起事件档案、<b>${WS.broadcasts.length}</b> 条广播档案、<b>${WS.dutyTasks.length}</b> 项当班任务（独立存储于 IndexedDB <code>erc_workspace_v8</code>）。`;
+ };
+}
+
+
+/* ===== ERC WORKSPACE V8.0 — 广播系统（独立入口 + 事件双向联动 + 状态机 + 语音试听） ===== */
+const WS_BC_STAGES=['快速广播','开始广播','动态广播','复归广播'];
+const WS_BC_QUICK_PRESETS=[
+ {label:'特气泄漏区域疏散',stage:'开始广播',event:'特气泄漏',area:'特气房 / Sub-fab',action:'请立即停止作业，远离泄漏区域，沿上风安全出口有序撤离至集合点清点人数'},
+ {label:'确认火警分区疏散',stage:'开始广播',event:'火警与火灾',area:'Cleanroom 受影响防烟分区',action:'请保持冷静，切勿使用电梯，沿最近安全出口有序撤离至室外集合点'},
+ {label:'缺氧警戒禁入提示',stage:'开始广播',event:'缺氧窒息',area:'Sub-fab 封闭阀箱间及相邻走廊',action:'严禁无正压 SCBA 人员推门入内或盲目施救，请立即撤离至通风走廊'},
+ {label:'电网晃电安抚管制',stage:'动态广播',event:'厂务异常',area:'全厂 Cleanroom / Sub-fab',action:'厂务与 ERC 正在核查排风负压与 UPS 状态，请立即暂停高风险拆管与动火作业，原地听候进一步通知'},
+ {label:'有感地震疏散提示',stage:'开始广播',event:'自然灾害',area:'全厂各栋楼层',action:'请远离高架管廊、化学品柜与玻璃幕墙，切勿乘坐电梯，前往室外安全集合点清点人数'},
+ {label:'演练专用免恐慌声明',stage:'快速广播',event:'应急演练',area:'参演指定区域',action:'【这是演练，这是演练】请参演人员按演练程序前往集合点，非参演区域维持正常作业'}
+];
+
+let wsBcForm={
+ incidentId:'', // '' = 独立广播，非空 = 关联事件
+ stage:'开始广播',
+ lang:'中文',
+ area:'',
+ eventType:'',
+ action:'',
+ assembly:'室外指定集合点',
+ authBy:'',
+ executor:'ERC 值班',
+ text:'',
+ result:'正常播报',
+ repeatEnd:0,
+ repeatMins:2
+};
+
+function wsBuildBroadcastText(f,inc){
+ const area=f.area||(inc?[inc.site,inc.area,inc.loc].filter(Boolean).join(' '):'示例区域');
+ const ev=f.eventType||(inc?inc.eventType:'异常事件');
+ const lv=inc?inc.level:'现场确认';
+ const tm=nowLocal().slice(11,16);
+ const act=f.action||'请保持冷静，切勿使用电梯，依现场授权指令与安全出口有序配合';
+ const asm=f.assembly||'指定集合点';
+ let zh='',en='';
+ if(f.stage==='复归广播'){
+  zh=`ERC报告，ERC报告。关于先前 ${area} 之 ${ev} 通报，经现场专业监测与相关责任单位复核达标，现奉授权人（${f.authBy||'待填授权人'}）批准宣布解除警戒（${tm}）。${act}。`;
+  en=`ERC Announcement, ERC Announcement. Regarding the earlier ${ev} at ${area}, on-site monitoring and safety verification have been completed. Authorized by ${f.authBy||'[Authorizer]'} at ${tm}, the alert is lifted. ${act}.`;
+ }else if(f.stage==='动态广播'){
+  zh=`ERC报告，ERC报告。现在时间 ${tm}，更新 ${area} ${ev}（${lv}）最新处置动态：${act}。请各单位持续配合现场管制。`;
+  en=`ERC Announcement, ERC Announcement. Status update at ${tm} for ${ev} at ${area}: ${act}. Please continue to follow on-site instructions.`;
+ }else if(f.stage==='快速广播'){
+  zh=`ERC报告，ERC报告。各位同仁请注意，现在时间 ${tm}，${area} 发生 ${ev}。${act}。`;
+  en=`ERC Announcement, ERC Announcement. Attention all personnel at ${tm}: ${ev} at ${area}. Please follow approved emergency instructions.`;
+ }else{
+  zh=`ERC报告，ERC报告。各位同仁请注意，现在时间 ${tm}，${area} 确认发生 ${ev}（${lv}应变）。${act}，请前往 ${asm} 集合并配合部门点名。`;
+  en=`ERC Announcement, ERC Announcement. Attention all personnel at ${tm}: ${ev} confirmed at ${area}. Stop operations immediately, DO NOT use elevators, and proceed to ${asm} for headcount.`;
+ }
+ if(f.lang==='中文')return zh;
+ if(f.lang==='英文')return en;
+ return zh+'\n\n'+en;
+}
+
+function wsSyncBcFromIncident(inc){
+ if(!inc)return;
+ wsBcForm.incidentId=inc.id;
+ wsBcForm.area=[inc.site,inc.area,inc.loc].filter(Boolean).join(' ');
+ wsBcForm.eventType=inc.eventType;
+ if(!wsBcForm.authBy&&inc.notify?.authBy)wsBcForm.authBy=inc.notify.authBy;
+ wsBcForm.text=wsBuildBroadcastText(wsBcForm,inc);
+}
+
+function wsSpeakPreview(txt){
+ if(typeof window==='undefined'||!('speechSynthesis' in window)){
+  toast('当前浏览器不支持离线语音合成，请直接人工阅读下方广播预览稿','err');
+  return;
+ }
+ try{
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang=wsBcForm.lang==='英文'?'en-US':'zh-CN';
+  u.rate=0.95;
+  window.speechSynthesis.speak(u);
+  toast('🔊 正在本机语音试听（仅本地预演，绝不代表已完成现场 PA 播报！）');
+ }catch(e){toast('语音试听初始化失败，请直接核对文本','err');}
+}
+
+function wsStopSpeak(){
+ if(typeof window!=='undefined'&&'speechSynthesis' in window){
+  try{window.speechSynthesis.cancel();}catch(e){}
+ }
+}
+
+function wsBcRepeatBadge(){
+ if(!wsBcForm.repeatEnd)return '复播计时：未启动';
+ const rem=Math.max(0,Math.ceil((wsBcForm.repeatEnd-Date.now())/1000));
+ if(rem<=0)return '🔔 复播时间到！请核实态势决定是否复播';
+ return `⏱ 复播倒计时 ${String(Math.floor(rem/60)).padStart(2,'0')}:${String(rem%60).padStart(2,'0')}`;
+}
+
+/* 渲染广播系统面板（embeddedInc 有值时为事件三栏联动内嵌模式；为空时为独立广播入口） */
+function renderBroadcastPanel(embeddedInc){
+ const linkedInc=embeddedInc||(wsBcForm.incidentId?WS.incidents.find(x=>x.id===wsBcForm.incidentId):null);
+ if(embeddedInc&&wsBcForm.incidentId!==embeddedInc.id){
+  wsSyncBcFromIncident(embeddedInc);
+ }
+ if(!wsBcForm.text)wsBcForm.text=wsBuildBroadcastText(wsBcForm,linkedInc);
+
+ const archives=embeddedInc
+  ?WS.broadcasts.filter(b=>b.incidentId===embeddedInc.id)
+  :WS.broadcasts;
+
+ const stCls={草稿:'bc-st-draft',待授权:'bc-st-auth',已执行:'bc-st-done'};
+
+ return`<div class="ws-bc-warn"><b>安全边界声明：</b>本系统为个人 ERC 业务工作站，<b>不直接控制厂区真实 PA 广播硬件</b>；生成广播词与本地语音试听<b>不会被记为已播报</b>，仅在点击「确认已完成现场 PA 播报」后才写入广播档案与关联事件 Timeline。</div>`+
+ (!embeddedInc?`<div class="v72-bar"><span class="hint">快速广播预设：</span>${WS_BC_QUICK_PRESETS.map((p,i)=>`<button type="button" class="v72-pill" data-ws="bc-preset" data-i="${i}">${esc(p.label)}</button>`).join('')}</div>`:'')+
+ `<div class="tool-g">
+  <section class="card">
+   <div class="card-hr"><h2 class="card-h">${embeddedInc?`事件联动广播（${esc(embeddedInc.id)}）`:'广播词生成与状态流转'}</h2>
+    <div class="ph-act">${['中文','英文','中英双语'].map(l=>`<button type="button" class="btn sm ${wsBcForm.lang===l?'btn-primary':''}" data-ws="bc-lang" data-v="${l}">${l}</button>`).join('')}</div>
+   </div>
+   <div class="fgrid">
+    ${!embeddedInc?`<div class="fld wide"><label class="lbl">关联事件（选填：关联后自动继承地点/事件类型，执行确认后自动写入该事件 Timeline）</label>
+     <select class="inp" data-wsbc="incidentId"><option value="">— 独立快速广播（不关联特定事件）—</option>${WS.incidents.map(x=>`<option value="${x.id}" ${x.id===wsBcForm.incidentId?'selected':''}>${esc(x.id)} · ${esc(x.area)} ${esc(x.eventType)} [${esc(x.status)}]</option>`).join('')}</select></div>`:''}
+    <div class="fld"><label class="lbl">广播阶段</label><select class="inp" data-wsbc="stage">${WS_BC_STAGES.map(s=>`<option ${s===wsBcForm.stage?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">播报区域</label><input class="inp" data-wsbc="area" value="${esc(wsBcForm.area)}" placeholder="如 A 厂特气房 / Cleanroom B 区"></div>
+    <div class="fld"><label class="lbl">事件类型</label><input class="inp" data-wsbc="eventType" value="${esc(wsBcForm.eventType)}" placeholder="如 特气泄漏 / 确认火警"></div>
+    <div class="fld"><label class="lbl">集合点（开始广播用）</label><input class="inp" data-wsbc="assembly" value="${esc(wsBcForm.assembly)}"></div>
+    <div class="fld wide"><label class="lbl">广播指令 / 动态内容</label><input class="inp" data-wsbc="action" value="${esc(wsBcForm.action)}" placeholder="输入经核实的现场动作指令或最新状态"></div>
+    <div class="fld"><label class="lbl">授权人${wsBcForm.stage==='复归广播'?' <span class="req">* 复归必填</span>':''}</label><input class="inp" data-wsbc="authBy" value="${esc(wsBcForm.authBy)}" placeholder="IC / 值班主管姓名"></div>
+    <div class="fld"><label class="lbl">播报执行人</label><input class="inp" data-wsbc="executor" value="${esc(wsBcForm.executor)}" placeholder="ERC 值班员姓名"></div>
+   </div>
+   <div class="v5-actions" style="margin-top:10px">
+    <button type="button" class="btn sm" data-ws="bc-regen">按以上参数重新生成广播词</button>
+    <button type="button" class="btn sm" data-ws="bc-speak">🔊 本地语音试听（非现场播报）</button>
+    <button type="button" class="btn sm btn-ghost" data-ws="bc-stop">停止试听</button>
+   </div>
+   <div class="fld wide" style="margin-top:10px">
+    <label class="lbl">广播预览与人工微调</label>
+    <textarea class="inp" rows="5" id="ws-bc-text" data-wsbc="text">${esc(wsBcForm.text)}</textarea>
+   </div>
+   <div class="v5-actions" style="margin-top:12px">
+    <button type="button" class="btn" data-ws="bc-save" data-st="草稿">存为草稿</button>
+    <button type="button" class="btn" data-ws="bc-save" data-st="待授权">提交待授权</button>
+    <button type="button" class="btn btn-primary" data-ws="bc-save" data-st="已执行">✅ 确认已完成现场 PA 播报${linkedInc?`（写入 ${esc(linkedInc.id)} Timeline）`:''}</button>
+    <button type="button" class="btn sm" data-ws="bc-copy">复制文案</button>
+   </div>
+   <div class="v72-bar" style="margin-top:12px">
+    <button type="button" class="btn sm" data-ws="bc-timer" data-m="2">⏱ 2 分钟复播提醒</button>
+    <button type="button" class="btn sm" data-ws="bc-timer" data-m="5">⏱ 5 分钟复播提醒</button>
+    <span class="v72-timer-pill" id="ws-bc-timer">${wsBcRepeatBadge()}</span>
+   </div>
+  </section>
+
+  <section class="card">
+   <div class="card-hr"><h2 class="card-h">广播执行档案（${archives.length}）</h2><span class="hint">仅「已执行」状态计入实际播报并写入 Timeline</span></div>
+   ${archives.length?archives.map(b=>`<div class="v5-entry">
+    <div class="row"><b>[${esc(b.stage)} · ${esc(b.lang)}] ${esc(b.area||'未填区域')}</b><span class="badge ${stCls[b.status]||'st-draft'}">${esc(b.status)}</span></div>
+    <p class="hint">时间：${esc(dt(b.executedAt||b.createdAt))} ｜ 事件：${b.incidentId?`<a href="#/ws/incident" data-ws="pick-inc" data-id="${b.incidentId}">${esc(b.incidentId)}</a>`:'独立广播'} ｜ 授权：${esc(b.authBy||'—')} ｜ 执行：${esc(b.executor||'—')}</p>
+    <p class="pre" style="margin:4px 0;font-size:12.5px">${esc(b.text)}</p>
+    <div class="v5-actions">
+     ${b.status!=='已执行'?`<button type="button" class="btn sm btn-primary" data-ws="bc-exec-id" data-id="${b.id}">✅ 确认已播报</button>`:''}
+     <button type="button" class="btn sm" data-ws="bc-load" data-id="${b.id}">载入复用</button>
+     <button type="button" class="btn sm btn-ghost" data-ws="bc-del" data-id="${b.id}">删除</button>
+    </div>
+   </div>`).join(''):'<p class="muted">尚无广播记录。生成并确认现场 PA 播报后将自动归档于此。</p>'}
+  </section>
+ </div>`;
+}
+
+function viewWsBroadcast(){
+ setCrumbs([['紧急应变','#/ws/incident'],['独立广播系统']]);
+ view(`<div class="ph"><div><div class="eyebrow">ERC WORKSPACE · BROADCAST</div><h1>独立广播与事件联动系统</h1><p class="lead">支持快速广播与关联事件双向同步；严格区分「草稿 / 待授权 / 已执行」，确认现场 PA 播报后自动写入事件 Timeline。</p></div>
+ <div class="ph-act"><a class="btn" href="#/ws/incident">返回事件应变工作区</a><a class="btn" href="#/m/04/notice">04 广播标准用语库</a></div></div>
+ ${renderBroadcastPanel(null)}`);
+}
+
+setInterval(()=>{const el=$('#ws-bc-timer');if(el&&wsBcForm.repeatEnd)el.textContent=wsBcRepeatBadge();},1000);
+
+
+/* ===== ERC WORKSPACE V8.0 — P0/P1 六大业务导航 + 三栏联动事件应变工作区 + 当班与归档 ===== */
+
+const WS_STAGES=[
+ ['01','接警登记','接警'],
+ ['02','事件确认','确认'],
+ ['03','分级与通报','通报'],
+ ['04','SOP / Checklist','SOP'],
+ ['05','ICS / PAR / SCBA','管控'],
+ ['06','广播联动','广播'],
+ ['07','复归与结案','结案']
+];
+
+/* 1. 严格基于已录入事实汇总速报与结案报告（绝不自动编造动作/时间/复归结果） */
+function wsBuildQuickReport(inc){
+ const chem=inc.chem?S.records.get(inc.chem):null;
+ return[
+  `【ERC 接警速报 · ${inc.id}】`,
+  `事件等级：${inc.level||'待定'} ｜ 当前状态：${inc.status}`,
+  `接报时间：${dt(inc.time)} ｜ 报警来源：${inc.source||'未填'} ｜ 接报人：${inc.reporter||'未填'}`,
+  `事发位置：${[inc.site,inc.area,inc.loc].filter(Boolean).join(' / ')||'未填'}`,
+  `事件类型：${inc.eventType||'未填'} ｜ 关联设备/点位：${[inc.equipment,inc.point].filter(Boolean).join(' / ')||'未填'}${inc.val?`（读值：${inc.val} ${inc.unit||''}）`:''}`,
+  chem?`涉及介质：${title(chem)}（${chem.data.formula||''}，IDLH ${chem.data.idlh||'—'}，ERG ${chem.data.erg||'—'}）`:'涉及介质：未指定',
+  `责任单位：${inc.ownerDept||'未填'} ｜ 联锁状态：${inc.confirm?.ssvStatus||'待核实'}`,
+  inc.confirm?.fieldFeedback?`现场反馈：${inc.confirm.fieldFeedback}`:'现场反馈：（待录入）',
+  `通知对象：${inc.notify?.targets||'未填'}${inc.notify?.authBy?` ｜ 授权人：${inc.notify.authBy}`:''}`
+ ].join('\n');
+}
+
+function wsBuildFactualReport(inc){
+ const chem=inc.chem?S.records.get(inc.chem):null;
+ const bcs=WS.broadcasts.filter(b=>b.incidentId===inc.id&&b.status==='已执行');
+ const parExp=(inc.par||[]).reduce((a,x)=>a+(Number(x.exp)||0),0);
+ const parAct=(inc.par||[]).reduce((a,x)=>a+(Number(x.act)||0),0);
+ const parMiss=Math.max(0,parExp-parAct);
+ const tl=(inc.timeline||[]).slice().reverse();
+ return[
+  `《ERC 应急应变事实报告》`,
+  `事件编号：${inc.id}　　状态：${inc.status}　　等级：${inc.level}`,
+  `接报时间：${dt(inc.time)}${inc.closedAt?`　　结案时间：${dt(inc.closedAt)}`:''}`,
+  `位置与对象：${[inc.site,inc.area,inc.loc,inc.equipment].filter(Boolean).join(' / ')||'未填'}`,
+  `事件类型：${inc.eventType} ｜ 报警来源/点位：${[inc.source,inc.point,inc.val?(inc.val+' '+(inc.unit||'')):''].filter(Boolean).join(' · ')||'未填'}`,
+  chem?`涉及危化品：${title(chem)}（${chem.data.formula||''}，UN ${chem.data.un||'—'}）`:'涉及危化品：未填',
+  ``,
+  `一、事件确认与研判（仅汇总已录入事实）`,
+  `- 现场反馈：${inc.confirm?.fieldFeedback||'（未录入）'}`,
+  `- 报警信息与研判依据：${[inc.confirm?.alarmInfo,inc.confirm?.triageBasis].filter(Boolean).join('；')||'（未录入）'}`,
+  `- 联锁状态：${inc.confirm?.ssvStatus||'待核实'} ｜ 确认结论：${inc.confirm?.verified||'待现场复核'}`,
+  ``,
+  `二、指挥架构与人员清点（ICS / PAR）`,
+  `- 现场指挥官(IC)：${inc.ics?.ic||'未指派'} ｜ 安全官(SO)：${inc.ics?.so||'未指派'} ｜ 联络官(LO)：${inc.ics?.lo||'未指派'}`,
+  `- 三区划定：热区[${inc.ics?.hot||'未填'}] / 暖区[${inc.ics?.warm||'未填'}] / 冷区[${inc.ics?.cold||'未填'}]`,
+  `- PAR 清点汇总：应到 ${parExp} 人 / 实到 ${parAct} 人 / 差额 ${parMiss} 人`,
+  ``,
+  `三、已确认执行的广播记录（共 ${bcs.length} 次）`,
+  bcs.length?bcs.map((b,i)=>`${i+1}. [${dt(b.executedAt)}] ${b.stage}(${b.lang}) · ${b.area} · 授权:${b.authBy||'—'} · 执行:${b.executor||'—'}\n   ${b.text}`).join('\n'):'（本事件尚无已确认执行的现场 PA 广播记录）',
+  ``,
+  `四、完整事件时间轴（Timeline，共 ${tl.length} 条）`,
+  tl.length?tl.map(t=>`- ${dt(t.time)} [${t.kind}] (${t.actor}) ${t.content}`).join('\n'):'（暂无记录）',
+  ``,
+  `五、各责任单位复归确认与后续追踪`,
+  ...(inc.recovery?.deptChecks||[]).map(c=>`- ${c.dept}：${c.status}${c.by?`（确认人：${c.by} ${c.time||''}）`:''}${c.note?` — ${c.note}`:''}`),
+  `- 未完成/待追踪事项：${inc.recovery?.openItems||'（无）'}`,
+  `- 结案总结：${inc.recovery?.closeSummary||'（未填写）'}`,
+  `- 经验教训与改进建议：${inc.recovery?.lessons||'（未填写）'}`
+ ].join('\n');
+}
+
+/* 2. 渲染事件应变工作区中栏（按当前非强制阶段 01..07） */
+function renderWsStageBody(inc){
+ const st=WS.activeStage||'01';
+ const chems=chemRecords();
+ const sops=[...S.records.values()].filter(r=>r.type==='scenario');
+
+ if(st==='01'){
+  return`<section class="card"><div class="card-hr"><h2 class="card-h">01 接警登记（统一事件档案 · 录入一次，全流程自动继承）</h2><span class="badge ${inc.status==='已结案'?'st-ok':'st-warn'}">${esc(inc.status)}</span></div>
+   <div class="fgrid">
+    <div class="fld"><label class="lbl">报警来源</label><select class="inp" data-wsinc="source">${['GDS / LSM 报警','VESDA / FAS 火警','LDS 漏液报警','电话 / 对讲机人工通报','CCTV / 巡检目视发现','厂务 FMCS / 地震仪'].map(x=>`<option ${x===inc.source?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">接报时间</label><input class="inp" type="datetime-local" data-wsinc="time" value="${esc(inc.time)}"></div>
+    <div class="fld"><label class="lbl">厂区</label><select class="inp" data-wsinc="site">${(S.dicts?.sites||['A 厂']).map(x=>`<option ${x===inc.site?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">区域</label><select class="inp" data-wsinc="area">${(S.dicts?.areas||['特气房']).map(x=>`<option ${x===inc.area?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">具体地点 / 柱位 / 机台号</label><input class="inp" data-wsinc="loc" value="${esc(inc.loc)}" placeholder="如 1F 特气房 GC-04 / Wet-04"></div>
+    <div class="fld"><label class="lbl">异常事件类型</label><select class="inp" data-wsinc="eventType">${(S.dicts?.events||['特气泄漏']).map(x=>`<option ${x===inc.eventType?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">涉及危化品 / 特气（关联 01 档案）</label><select class="inp" data-wsinc="chem"><option value="">（无特定化学品 / 待确认）</option>${chems.map(c=>`<option value="${c.id}" ${c.id===inc.chem?'selected':''}>${esc(title(c))} ${esc(c.data.formula||'')}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">报警点位编号</label><input class="inp" data-wsinc="point" value="${esc(inc.point)}" placeholder="如 GDS-GR-CL2-04"></div>
+    <div class="fld"><label class="lbl">读值与单位</label><div style="display:flex;gap:6px"><input class="inp" data-wsinc="val" value="${esc(inc.val)}" placeholder="如 1.2"><input class="inp" style="width:90px" data-wsinc="unit" value="${esc(inc.unit)}" placeholder="ppm"></div></div>
+    <div class="fld"><label class="lbl">关联设备 / 管路</label><input class="inp" data-wsinc="equipment" value="${esc(inc.equipment)}" placeholder="如 GC-04 / VMB-02 / Wet Bench"></div>
+    <div class="fld"><label class="lbl">责任单位</label><input class="inp" data-wsinc="ownerDept" value="${esc(inc.ownerDept)}" placeholder="如 厂务特气 / 黄光设备"></div>
+    <div class="fld"><label class="lbl">接报人 / 值班员</label><input class="inp" data-wsinc="reporter" value="${esc(inc.reporter)}"></div>
+   </div>
+   <div class="v5-actions" style="margin-top:12px">
+    <button type="button" class="btn btn-primary" data-ws="stage" data-s="02">前往 02 事件确认 →</button>
+    <button type="button" class="btn" data-ws="stage" data-s="06">直接联动广播 📢</button>
+    <button type="button" class="btn sm" data-ws="sync-log-01">将当前接警要素写入 Timeline</button>
+   </div>
+  </section>`;
+ }
+
+ if(st==='02'){
+  const chem=inc.chem?S.records.get(inc.chem):null;
+  const sys=inc.eventType==='火警与火灾'?S.records.get('sys_fas'):inc.eventType==='化学品泄漏'?S.records.get('sys_lds'):S.records.get('sys_gds');
+  return`<section class="card"><div class="card-hr"><h2 class="card-h">02 事件确认与真伪研判</h2><a class="btn sm" href="#/m/09/t:triage">打开完整研判向导 ↗</a></div>
+   <div class="fgrid">
+    <div class="fld"><label class="lbl">确认结论</label><select class="inp" data-wsc="verified">${['待现场复核','确认为真实异常（升级应变）','疑似交叉干扰/结露（仍双人带表核实）','确认仪表故障（已设补偿监护）'].map(x=>`<option ${x===inc.confirm.verified?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">自动联锁（SSV/切泵/排烟）核查状态</label><select class="inp" data-wsc="ssvStatus">${['待核实','已正常自动动作','未达二级联锁阈值','【异常】达标未动作（已通知手动切源！）'].map(x=>`<option ${x===inc.confirm.ssvStatus?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="fld wide"><label class="lbl">现场先遣组 / CCTV / 区域反馈</label><textarea class="inp" rows="3" data-wsc="fieldFeedback" placeholder="记录双人携表复核读值、气味/烟火目视、压力表读数…">${esc(inc.confirm.fieldFeedback)}</textarea></div>
+    <div class="fld wide"><label class="lbl">报警曲线与研判依据（相邻探头 / 施工单核对）</label><textarea class="inp" rows="2" data-wsc="triageBasis" placeholder="如 历史曲线持续阶梯爬升、同区无动火/PM屏蔽单…">${esc(inc.confirm.triageBasis)}</textarea></div>
+   </div>
+   <div class="v5-actions" style="margin-top:10px">
+    <button type="button" class="btn btn-primary" data-ws="log-confirm">写入确认记录至 Timeline</button>
+    <button type="button" class="btn" data-ws="stage" data-s="03">前往 03 分级与通报 →</button>
+   </div>
+  </section>
+  <section class="card"><h2 class="card-h">自动关联 01/03 研判提示</h2>
+   ${chem?`<div class="v5-entry"><b>${esc(title(chem))} 交叉干扰与侦测注意点（01）</b><p class="hint">${esc(chem.data.interference||'注意高浓度溶剂交叉干扰')} ${esc(chem.data.detectNote||'')}</p></div>`:''}
+   ${sys?`<div class="v5-entry"><b>${esc(title(sys))} 研判要点（03）</b><p class="hint">${esc(sys.data.judge||'')}</p></div>`:''}
+  </section>`;
+ }
+
+ if(st==='03'){
+  const qTxt=wsBuildQuickReport(inc);
+  return`<section class="card"><div class="card-hr"><h2 class="card-h">03 事件分级、速报与广播授权</h2><a class="btn sm" href="#/m/04/grading">查 04 分级标准</a></div>
+   <div class="fgrid">
+    <div class="fld"><label class="lbl">事件响应等级</label><select class="inp" data-wsinc="level">${['三级（现场级）','二级（厂区级）','一级（全厂重大级）'].map(x=>`<option ${inc.level&&x.startsWith(inc.level.slice(0,2))?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">是否需要区域/全厂广播</label><select class="inp" data-wsn="needBroadcast">${['待评估','需要 — 启动区域疏散/警示广播','需要 — 启动全厂紧急广播','暂不需要广播'].map(x=>`<option ${x===inc.notify.needBroadcast?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="fld wide"><label class="lbl">内外部通知对象</label><input class="inp" data-wsn="targets" value="${esc(inc.notify.targets)}"></div>
+    <div class="fld"><label class="lbl">广播 / 升级授权人（IC / 主管）</label><input class="inp" data-wsn="authBy" value="${esc(inc.notify.authBy)}" placeholder="姓名与职务"></div>
+    <div class="fld"><label class="lbl">授权时间</label><input class="inp" data-wsn="authTime" value="${esc(inc.notify.authTime)}" placeholder="如 10:05"></div>
+   </div>
+   <div class="blk"><div class="blk-l">自动继承事件档案生成的接警速报（仅汇总已录入事实）</div><pre class="out-text" id="ws-quick-out">${esc(qTxt)}</pre></div>
+   <div class="v5-actions" style="margin-top:10px">
+    <button type="button" class="btn btn-primary" data-ws="copy-quick">复制速报并记入 Timeline</button>
+    <button type="button" class="btn" data-ws="stage" data-s="06">前往 06 广播联动 📢</button>
+   </div>
+  </section>`;
+ }
+
+ if(st==='04'){
+  const sop=S.records.get(inc.sopId)||sops.find(r=>r.data.eventType===inc.eventType)||sops[0];
+  if(sop&&!inc.sopId)inc.sopId=sop.id;
+  const flow=(sop?.data.flow||[]);
+  const cks=(sop?.data.checklist||[]);
+  const curIdx=Math.min(WS.activeFlowIdx||0,Math.max(0,flow.length-1));
+  const curFlow=flow[curIdx];
+  const doneCnt=cks.filter((_,i)=>inc.checkedItems[`${sop?.id}_${i}`]).length;
+  return`<section class="card"><div class="card-hr"><h2 class="card-h">04 应变执行 · SOP 流程与 Checklist 同屏联动</h2>
+   <select class="inp sm" data-wsinc="sopId">${sops.map(x=>`<option value="${x.id}" ${x.id===inc.sopId?'selected':''}>${esc(title(x))}</option>`).join('')}</select>
+  </div>
+  <p class="hint">点击左侧任意 SOP 流程节点，右侧联动聚焦并同步勾选执行核对项（进度 <b>${doneCnt} / ${cks.length}</b>）；切换阶段绝不丢失勾选状态。</p>
+  <div class="sop-meter" style="margin:8px 0 12px"><div style="width:${cks.length?doneCnt/cks.length*100:0}%"></div></div>
+  <div class="ws-sop-split">
+   <div>
+    <div class="blk-l">SOP 应变流程节点（${flow.length} 步）</div>
+    ${flow.map((f,i)=>`<div class="ws-flow-node ${i===curIdx?'on':''}" data-ws="flow-node" data-i="${i}">
+     <div class="row"><b>0${i+1} · ${esc(f.phase)}</b><span class="chip">${esc(f.owner||'现场')}</span></div>
+     <p class="hint" style="margin:4px 0 0">${esc(f.content)}</p>
+    </div>`).join('')||'<p class="muted">当前 SOP 未配置流程节点</p>'}
+   </div>
+   <div>
+    <div class="blk-l">联动执行 Checklist${curFlow?`（当前聚焦：${esc(curFlow.phase)} · ${esc(curFlow.owner||'')}）`:''}</div>
+    ${cks.map((c,i)=>{
+     const key=`${sop?.id}_${i}`,on=!!inc.checkedItems[key];
+     const matchRole=curFlow&&curFlow.owner&&c.role&&(c.role.includes(curFlow.owner.slice(0,2))||curFlow.owner.includes(c.role.slice(0,2)));
+     return`<label class="ws-ck-row ${on?'done':''}" style="${matchRole?'border-color:var(--primary);background:var(--primary-soft)':''}">
+      <input type="checkbox" data-wsck="${esc(key)}" ${on?'checked':''}>
+      <span><span class="chip">${esc(c.role||'通用')}</span> ${esc(c.item)}</span>
+     </label>`;
+    }).join('')||'<p class="muted">当前 SOP 无核对项</p>'}
+    <div class="v5-actions" style="margin-top:10px">
+     <button type="button" class="btn sm btn-primary" data-ws="log-sop-ck">将已勾选 ${doneCnt} 项写入 Timeline</button>
+     ${sop?`<a class="btn sm" href="#/r/${sop.id}">打开完整 SOP 原档</a>`:''}
+    </div>
+   </div>
+  </div></section>`;
+ }
+
+ if(st==='05'){
+  const par=inc.par||[];
+  const exp=par.reduce((a,x)=>a+(Number(x.exp)||0),0),act=par.reduce((a,x)=>a+(Number(x.act)||0),0),miss=Math.max(0,exp-act);
+  const scbas=inc.scba||[];
+  return`<section class="card"><div class="card-hr"><h2 class="card-h">05 持续管控 · ICS 指挥与三区划定</h2><a class="btn sm" href="#/m/09/t:ics">完整 ICS 白板 ↗</a></div>
+   <div class="fgrid">
+    <div class="fld"><label class="lbl">现场指挥官 (IC)</label><input class="inp" data-wsics="ic" value="${esc(inc.ics.ic||'')}"></div>
+    <div class="fld"><label class="lbl">安全官 (SO)</label><input class="inp" data-wsics="so" value="${esc(inc.ics.so||'')}"></div>
+    <div class="fld"><label class="lbl">联络官 (LO)</label><input class="inp" data-wsics="lo" value="${esc(inc.ics.lo||'')}"></div>
+    <div class="fld"><label class="lbl">行动组长 (Ops)</label><input class="inp" data-wsics="ops" value="${esc(inc.ics.ops||'')}"></div>
+    <div class="fld"><label class="lbl">热区 (Hot Zone)</label><input class="inp" data-wsics="hot" value="${esc(inc.ics.hot||'')}"></div>
+    <div class="fld"><label class="lbl">暖区 (洗消 + RIT)</label><input class="inp" data-wsics="warm" value="${esc(inc.ics.warm||'')}"></div>
+    <div class="fld"><label class="lbl">冷区 (ICP + 集合点)</label><input class="inp" data-wsics="cold" value="${esc(inc.ics.cold||'')}"></div>
+    <div class="fld"><label class="lbl">风向与应急主频</label><input class="inp" data-wsics="wind" value="${esc(inc.ics.wind||'')}" placeholder="如 西北风 · CH-01"></div>
+   </div>
+  </section>
+  <section class="card"><div class="card-hr"><h2 class="card-h">PAR 疏散人员清点（应到 ${exp} / 实到 ${act} / 差额 ${miss}${miss?' 🚨':''}）</h2>
+   <div class="ph-act"><button type="button" class="btn sm" data-ws="par-add">＋ 新增分区</button><button type="button" class="btn sm btn-primary" data-ws="par-log">写入 Timeline</button></div></div>
+   <div class="v5-table-scroll"><table class="tbl"><thead><tr><th>部门 / 区域</th><th style="width:80px">应到</th><th style="width:80px">实到</th><th style="width:76px">状态</th><th>备注</th><th style="width:48px"></th></tr></thead><tbody>
+   ${par.map(r=>{const d=Math.max(0,(Number(r.exp)||0)-(Number(r.act)||0));return`<tr>
+    <td><input class="inp sm" data-wspar="dept" data-id="${r.id}" value="${esc(r.dept)}"></td>
+    <td><input class="inp sm" type="number" min="0" data-wspar="exp" data-id="${r.id}" value="${r.exp}"></td>
+    <td><input class="inp sm" type="number" min="0" data-wspar="act" data-id="${r.id}" value="${r.act}"></td>
+    <td><span class="badge ${d?'st-bad':'st-ok'}">${d?`缺${d}人`:'齐员'}</span></td>
+    <td><input class="inp sm" data-wspar="note" data-id="${r.id}" value="${esc(r.note||'')}"></td>
+    <td><button type="button" class="btn-x" data-ws="par-del" data-id="${r.id}">✕</button></td></tr>`;}).join('')}
+   </tbody></table></div>
+  </section>
+  <section class="card"><div class="card-hr"><h2 class="card-h">SCBA 进场管制（绑定本事件 · 共 ${scbas.length} 组）</h2><a class="btn sm" href="#/m/09/t:scba">完整 SCBA 秒表 ↗</a></div>
+   <div class="v72-bar"><input class="inp sm" id="ws-scba-team" placeholder="组名（如 侦检一组2人）" style="flex:1;min-width:140px"><input class="inp sm" id="ws-scba-bar" type="number" value="285" style="width:86px" title="入场最低气压 bar"><button type="button" class="btn sm btn-primary" data-ws="scba-add">＋ 登记进场并写 Timeline</button></div>
+   ${scbas.map(s=>{const workMin=Math.max(0,Math.floor(((Number(s.bar)||285)-55)*6.8/50));return`<div class="v5-entry"><div class="row"><b>${esc(s.team)}</b><span class="badge st-ok">入场 ${s.bar} bar · 约 ${workMin} min (55 bar 强退)</span></div>
+    <div class="v5-actions"><span class="hint">入场时间：${esc(dt(s.enteredAt))}</span><button type="button" class="btn sm btn-danger" data-ws="scba-out" data-id="${s.id}">确认安全撤离</button></div></div>`;}).join('')||'<p class="muted">当前无在场 SCBA 小组。</p>'}
+  </section>`;
+ }
+
+ if(st==='06'){
+  return renderBroadcastPanel(inc);
+ }
+
+ /* 07 复归与结案 */
+ const repTxt=wsBuildFactualReport(inc);
+ return`<section class="card"><div class="card-hr"><h2 class="card-h">06–07 复归确认与事件结案（严格汇总已录入事实）</h2>
+  <button type="button" class="btn sm" data-ws="dept-add">＋ 新增确认单位</button></div>
+  <div class="v5-table-scroll"><table class="tbl"><thead><tr><th>责任单位 / 复归条件</th><th style="width:110px">确认状态</th><th style="width:100px">确认人</th><th>核查结果备注</th></tr></thead><tbody>
+  ${(inc.recovery.deptChecks||[]).map((c,i)=>`<tr>
+   <td><input class="inp sm" data-wsdc="dept" data-i="${i}" value="${esc(c.dept)}"></td>
+   <td><select class="inp sm" data-wsdc="status" data-i="${i}">${['待确认','已确认达标','有条件放行','未达标'].map(x=>`<option ${x===c.status?'selected':''}>${x}</option>`).join('')}</select></td>
+   <td><input class="inp sm" data-wsdc="by" data-i="${i}" value="${esc(c.by||'')}" placeholder="姓名"></td>
+   <td><input class="inp sm" data-wsdc="note" data-i="${i}" value="${esc(c.note||'')}" placeholder="如 实测 0 ppm / 排风恢复"></td>
+  </tr>`).join('')}
+  </tbody></table></div>
+  <div class="fgrid" style="margin-top:12px">
+   <div class="fld wide"><label class="lbl">未完成 / 后续追踪事项（交接班自动继承）</label><textarea class="inp" rows="2" data-wsrec="openItems">${esc(inc.recovery.openItems||'')}</textarea></div>
+   <div class="fld wide"><label class="lbl">结案总结（事实陈述）</label><textarea class="inp" rows="2" data-wsrec="closeSummary">${esc(inc.recovery.closeSummary||'')}</textarea></div>
+   <div class="fld wide"><label class="lbl">经验教训与 SOP 改进建议</label><textarea class="inp" rows="2" data-wsrec="lessons">${esc(inc.recovery.lessons||'')}</textarea></div>
+  </div>
+  <div class="v5-actions" style="margin-top:12px">
+   <button type="button" class="btn btn-primary" data-ws="close-inc">${inc.status==='已结案'?'重新打开事件':'✅ 确认事件结案归档'}</button>
+   <button type="button" class="btn" data-ws="stage" data-s="06">前往 06 复归广播 📢</button>
+   <button type="button" class="btn" data-ws="inc-to-06">存入 06 报告存档</button>
+   <button type="button" class="btn" data-ws="inc-to-08">生成 08 案例复盘草稿</button>
+   <button type="button" class="btn sm" data-ws="copy-rep">复制完整事实报告</button>
+  </div>
+ </section>
+ <section class="card"><h2 class="card-h">自动汇总事件完整事实报告预览</h2><pre class="out-text" id="ws-rep-out">${esc(repTxt)}</pre></section>`;
+}
+
+/* 3. 渲染三栏联动事件应变工作区 (#/ws/incident) */
+function viewWsIncident(){
+ setCrumbs([['紧急应变'],['事件应变工作区']]);
+ let inc=wsActiveIncident();
+ const activeIncs=WS.incidents.filter(x=>x.status!=='已结案');
+ const topBar=`<div class="ws-inc-bar">
+  <span class="hint" style="margin:0;font-weight:600">活跃事件（${activeIncs.length}）：</span>
+  ${WS.incidents.slice(0,8).map(x=>{
+   const lvCls=String(x.level||'').startsWith('一级')?'lv1':String(x.level||'').startsWith('二级')?'lv2':'';
+   return`<button type="button" class="ws-pill ${x.id===inc?.id?'on':''} ${lvCls} ${x.status==='已结案'?'closed':''}" data-ws="pick-inc" data-id="${x.id}"><span class="dot"></span>${esc(x.id)} · ${esc(x.area||x.eventType)}</button>`;
+  }).join('')}
+  <button type="button" class="btn sm btn-primary" data-ws="new-inc">＋ 新建事件</button>
+  <button type="button" class="btn sm" style="margin-left:auto" data-ws="toggle-right">${WS.rightCollapsed?'展开右栏 Timeline':'折叠右栏'}</button>
+ </div>`;
+
+ if(!inc){
+  view(`${topBar}<section class="card empty"><h2>当前没有进行中的应急事件</h2><p class="muted">点击上方「＋ 新建事件」或下方典型场景预设，即可一键进入三栏联动事件应变工作区。</p>
+   <div class="v72-bar" style="justify-content:center;margin-top:14px">${(typeof QUICK_PRESETS_V72!=='undefined'?QUICK_PRESETS_V72:[]).map(p=>`<button type="button" class="btn sm" data-ws="new-preset" data-id="${p.id}">⚡ ${esc(p.label)}</button>`).join('')}</div></section>`);
+  return;
+ }
+
+ const chem=inc.chem?S.records.get(inc.chem):null;
+ const tl=inc.timeline||[];
+ const todos=inc.todos||[];
+
+ view(`${topBar}
+ <div class="ws-grid ${WS.rightCollapsed?'right-collapsed':''}">
+  <aside class="ws-left">
+   <div style="padding:4px 8px 6px"><div class="eyebrow" style="font-size:11px">${esc(inc.id)}</div><b style="font-size:13.5px">${esc(inc.area||'未填区域')} · ${esc(inc.eventType)}</b></div>
+   ${WS_STAGES.map(([k,lbl])=>`<button type="button" class="ws-nav-btn ${WS.activeStage===k?'on':''}" data-ws="stage" data-s="${k}"><span class="sn">${k}</span><span>${lbl}</span></button>`).join('')}
+   <div class="ws-left-sep"></div>
+   <div class="hint" style="padding:0 8px;margin:0 0 4px">快速直达专业工具（保留上下文）</div>
+   <a class="ws-nav-btn" href="#/m/09/t:erg"><span class="sn">⚡</span>ERG 2024 检索</a>
+   <a class="ws-nav-btn" href="#/m/09/t:ppe"><span class="sn">🛡</span>PPE 防护选型</a>
+   <a class="ws-nav-btn" href="#/m/09/t:incompat"><span class="sn">☠</span>混存禁忌矩阵</a>
+   <a class="ws-nav-btn" href="#/m/09/t:conv"><span class="sn">📐</span>气体/O₂/LEL 计算</a>
+  </aside>
+
+  <main class="ws-center">${renderWsStageBody(inc)}</main>
+
+  <aside class="ws-right">
+   <section class="card" style="margin:0;padding:12px 14px">
+    <div class="card-hr"><h2 class="card-h" style="font-size:14px">实时 Timeline（${tl.length}）</h2><span class="badge st-ok">${esc(inc.id.slice(-5))}</span></div>
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+     <input class="inp sm" id="ws-tl-in" style="flex:1" placeholder="快速补记一条动态到 ${esc(inc.id)}…">
+     <button type="button" class="btn sm btn-primary" data-ws="tl-add">记入</button>
+    </div>
+    <div style="max-height:280px;overflow-y:auto">
+     ${tl.map(t=>{
+      const kc=t.kind==='广播执行'?'kind-bc':t.kind==='事件结案'?'kind-ok':String(t.content).includes('异常')?'kind-warn':'';
+      return`<div class="ws-tl-item ${kc}"><div class="ws-tl-meta"><b>${esc(t.kind)}</b><span>${esc(dt(t.time).slice(5))} · ${esc(t.actor)}</span></div><div class="pre">${esc(t.content)}</div></div>`;
+     }).join('')}
+    </div>
+   </section>
+
+   <section class="card" style="margin:0;padding:12px 14px">
+    <h2 class="card-h" style="font-size:14px">关联知识速览</h2>
+    ${chem?`<div class="v5-entry" style="margin:0"><b>${refChip(chem.id)}</b>
+     <p class="hint">IDLH：${esc(chem.data.idlh||'—')} ｜ ERG：${esc(chem.data.erg||'—')} ｜ 建议防护：${esc(chem.data.ppe||'—')}</p>
+     <p class="hint" style="color:var(--bad)"><b>灭火/处置禁忌：</b>${esc(String(chem.data.fire||chem.data.leak||'查看原档').slice(0,95))}…</p></div>`:'<p class="hint">在「01 接警登记」选择危化品后，此处自动呈现 IDLH、ERG 与灭火禁忌。</p>'}
+   </section>
+
+   <section class="card" style="margin:0;padding:12px 14px">
+    <h2 class="card-h" style="font-size:14px">事件待办（${todos.filter(x=>!x.done).length} 未完）</h2>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+     <input class="inp sm" id="ws-todo-in" style="flex:1" placeholder="新增待办事项…">
+     <button type="button" class="btn sm" data-ws="todo-add">加</button>
+    </div>
+    ${todos.map(td=>`<label class="ws-ck-row ${td.done?'done':''}" style="padding:5px 8px;font-size:12.5px"><input type="checkbox" data-wstodo="${td.id}" ${td.done?'checked':''}><span style="flex:1">${esc(td.text)}</span><button type="button" class="btn-x" data-ws="todo-del" data-id="${td.id}">✕</button></label>`).join('')||'<p class="hint">暂无待办。</p>'}
+   </section>
+  </aside>
+ </div>
+
+ <button type="button" class="ws-mob-fab" data-ws="mob-right">📋 Timeline (${tl.length})</button>
+ <nav class="ws-mob-bar">${WS_STAGES.map(([k,,short])=>`<button type="button" class="${WS.activeStage===k?'on':''}" data-ws="stage" data-s="${k}"><span>${k}</span><b>${short}</b></button>`).join('')}</nav>`);
+}
+
+/* 4. 当班工作总览 (#/ws/duty) —— 接班任务 + 自动汇总当前未结案事件/超期屏蔽/临期器材 */
+function viewWsDuty(){
+ setCrumbs([['当班工作'],['当班总览与任务']]);
+ const openIncs=WS.incidents.filter(x=>x.status!=='已结案');
+ const activeBps=(work?.bypasses||[]).filter(b=>b.status!=='已恢复');
+ const overBps=activeBps.filter(isBpOverdue);
+ const dueLed=[...S.records.values()].filter(r=>r.type==='ledger'&&(ledgerInfo(r).exp||ledgerInfo(r).chk));
+ view(`<div class="ph"><div><div class="eyebrow">ERC WORKSPACE · ON-DUTY</div><h1>当班工作总览（接班 → 任务 → 未完成 → 交班）</h1><p class="lead">自动汇集进行中事件、未恢复屏蔽与器材效期提醒，下班一键同步至交接班记录，消灭重复抄写。</p></div>
+  <div class="ph-act"><a class="btn btn-primary" href="#/ws/incident">⚡ 进入事件应变工作区</a><a class="btn" href="#/m/09/t:report">打开每日交接表</a></div></div>
+  <div class="ws-duty-grid">
+   <div class="stat ${openIncs.length?'bad':''}"><b>${openIncs.length}</b><span>当前进行中应急事件</span></div>
+   <div class="stat ${overBps.length?'bad':activeBps.length?'warn':''}"><b>${activeBps.length}${overBps.length?` (超期 ${overBps.length})`:''}</b><span>未恢复安全系统屏蔽 (Bypass)</span></div>
+   <div class="stat ${dueLed.length?'warn':''}"><b>${dueLed.length}</b><span>器材效期 / 点检预警</span></div>
+  </div>
+  <div class="tool-g">
+   <section class="card"><div class="card-hr"><h2 class="card-h">当班任务清单（${WS.dutyTasks.filter(x=>x.done).length} / ${WS.dutyTasks.length}）</h2></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px"><input class="inp sm" id="ws-duty-in" style="flex:1" placeholder="新增当班巡检/核查/交办任务…"><button type="button" class="btn sm btn-primary" data-ws="duty-add">＋ 新增</button></div>
+    ${WS.dutyTasks.map(t=>`<label class="ws-ck-row ${t.done?'done':''}"><input type="checkbox" data-wsduty="${t.id}" ${t.done?'checked':''}><span class="chip">${esc(t.cat||'当班')}</span><span style="flex:1">${esc(t.title)}</span><button type="button" class="btn-x" data-ws="duty-del" data-id="${t.id}">✕</button></label>`).join('')}
+   </section>
+   <section class="card"><div class="card-hr"><h2 class="card-h">自动汇聚 · 本班未完成事项（交接班直用）</h2><button type="button" class="btn sm btn-primary" data-ws="duty-to-shift">一键同步至今日交接表</button></div>
+    ${openIncs.map(x=>`<div class="alert bad"><span>[未结案事件] <b>${esc(x.id)}</b> ${esc(x.area)} ${esc(x.eventType)}（${esc(x.level)}）</span><a class="btn sm" href="#/ws/incident" data-ws="pick-inc" data-id="${x.id}">进入处置</a></div>`).join('')}
+    ${activeBps.map(b=>`<div class="alert ${isBpOverdue(b)?'bad':''}"><span>[未恢复屏蔽] ${esc(b.sys)} ${esc(b.area)} ${esc(b.point)}（预计恢复 ${esc(dt(b.due))}）</span><a class="btn sm" href="#/m/09/t:bypass">追踪</a></div>`).join('')}
+    ${dueLed.map(r=>`<div class="alert"><span>[器材预警] ${esc(title(r))}（${esc([ledgerInfo(r).exp,ledgerInfo(r).chk].filter(Boolean).join('/'))}）</span><a class="btn sm" href="#/r/${r.id}">查看</a></div>`).join('')}
+    ${!openIncs.length&&!activeBps.length&&!dueLed.length?'<p class="muted">当前无未结案事件、无未恢复屏蔽及器材逾期项，状态良好。</p>':''}
+   </section>
+  </div>`);
+}
+
+/* 5. 事件归档库 (#/ws/archive) */
+function viewWsArchive(){
+ setCrumbs([['报表与档案'],['事件归档库']]);
+ view(`<div class="ph"><div><div class="eyebrow">ERC WORKSPACE · ARCHIVE</div><h1>事件档案库（共 ${WS.incidents.length} 起）</h1><p class="lead">支持多起历史与进行中事件随时切换、恢复编辑或导出完整事实报告。</p></div>
+  <div class="ph-act"><button type="button" class="btn btn-primary" data-ws="new-inc">＋ 新建应急事件</button><a class="btn" href="#/ws/broadcast">广播执行档案 (${WS.broadcasts.length})</a></div></div>
+  <div class="card flush"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>事件编号</th><th>状态</th><th>等级</th><th>时间</th><th>区域与位置</th><th>类型 / 介质</th><th>Timeline</th><th>操作</th></tr></thead><tbody>
+  ${WS.incidents.map(x=>{
+   const ch=x.chem?S.records.get(x.chem):null;
+   return`<tr><td class="mono"><b>${esc(x.id)}</b></td><td><span class="badge ${x.status==='已结案'?'st-ok':'st-warn'}">${esc(x.status)}</span></td><td>${esc(x.level)}</td><td class="nowrap">${esc(dt(x.time))}</td><td>${esc([x.site,x.area,x.loc].filter(Boolean).join(' / '))}</td><td>${esc(x.eventType)}${ch?' · '+esc(title(ch)):''}</td><td>${(x.timeline||[]).length} 条</td>
+    <td class="nowrap"><button type="button" class="btn sm btn-primary" data-ws="open-inc" data-id="${x.id}">打开工作区</button> <button type="button" class="btn sm btn-ghost" data-ws="del-inc" data-id="${x.id}">删除</button></td></tr>`;
+  }).join('')||'<tr><td colspan="8" class="empty">尚无事件档案，点击右上角「＋ 新建事件」开始记录。</td></tr>'}
+  </tbody></table></div></div>`);
+}
+
+/* 6. 重构 6 大业务域侧边导航（100% 保留原 01–10 全部板块与 09 全部工具入口，零删减！） */
+const v73RenderSideV8=renderSide;
+renderSide=function(){
+ const p=S.route.parts;
+ const curHash=location.hash||'#/';
+ const pend=allCtl().filter(i=>i.state==='待核实'||i.state==='已过期').length;
+ const openIncs=WS.incidents.filter(x=>x.status!=='已结案').length;
+ const actBps=(work?.bypasses||[]).filter(b=>b.status!=='已恢复').length;
+ const it=(href,num,name,cnt,w)=>{
+  const on=curHash===href||(href!=='#/'&&curHash.startsWith(href)&&!(href==='#/m/09'&&curHash.startsWith('#/m/09/t:')));
+  return`<a href="${href}" class="${on?'on':''}"><span class="num">${num}</span>${esc(name)}<span class="cnt ${w?'w':''}">${cnt??''}</span></a>`;
+ };
+ const cntType=t=>[...S.records.values()].filter(r=>r.type===t).length;
+ $('#side').innerHTML=`<div class="brand"><div class="brand-mark">ERC</div><div><div class="brand-t">ERC WORKSPACE</div><div class="brand-s"><small>V8.0 · 个人业务工作站 (257条)</small></div></div></div>
+ <nav class="nav">
+  ${it('#/','⌂','工作站总览')}
+  ${it('#/audit','✓','受控核查',pend||'',pend>0)}
+  <div class="nav-g">当班工作</div>
+  ${it('#/ws/duty','📋','当班总览与任务',WS.dutyTasks.filter(x=>!x.done).length||'')}
+  ${it('#/m/09/t:report','⇄','每日值班交接')}
+  <div class="nav-g">紧急应变（核心）</div>
+  ${it('#/ws/incident','⚡','事件应变工作区',openIncs||'',openIncs>0)}
+  ${it('#/ws/broadcast','📢','广播系统',WS.broadcasts.length||'')}
+  <div class="nav-g">专项管理</div>
+  ${it('#/m/09/t:bypass','🔒','屏蔽与异常追踪',actBps||'',actBps>0)}
+  ${it('#/m/06/ledger','🧯','装备与器材台账',cntType('ledger')||'')}
+  ${it('#/m/05','🦺','ERT 技能与装备',countMod('05')||'')}
+  ${it('#/m/06/drill','🎯','演练与复盘',cntType('drill')||'')}
+  <div class="nav-g">知识与 SOP（全保留）</div>
+  ${['01','02','03','04','06','07','08'].map(mid=>{const m=MODULES.find(x=>x.id===mid);return it('#/m/'+mid,mid,m.name,countMod(mid)||'');}).join('')}
+  <div class="nav-g">专业工具（≤2次点击）</div>
+  ${it('#/m/09/t:erg','E','ERG 2024 检索')}
+  ${it('#/m/09/t:scba','S','SCBA 人员管制')}
+  ${it('#/m/09/t:ppe','P','PPE 防护选型')}
+  ${it('#/m/09/t:triage','T','报警真伪研判')}
+  ${it('#/m/09/t:incompat','☠','混存禁忌矩阵')}
+  ${it('#/m/09/t:conv','∑','气体/O₂/LEL/MFC 计算')}
+  ${it('#/m/09/t:checklist','☑','SOP / Checklist')}
+  <div class="nav-g">报表与档案</div>
+  ${it('#/ws/archive','🗂','事件归档库',WS.incidents.length||'')}
+  ${it('#/m/10','10','个人资料与备份',countMod('10')||'')}
+  ${it('#/settings','⚙','设置与字典')}
+ </nav>`;
+};
+
+/* 7. 在首页顶部注入 ERC WORKSPACE 六大业务快速入口条（保留原有首页全部卡片与指标） */
+const v73ViewHomeV8=viewHome;
+viewHome=function(){
+ v73ViewHomeV8();
+ const v=$('#view');if(!v)return;
+ const openIncs=WS.incidents.filter(x=>x.status!=='已结案').length;
+ const hero=`<section class="card" style="border-left:4px solid var(--primary)">
+  <div class="card-hr"><div><div class="eyebrow">ERC WORKSPACE V8.0 · 个人业务工作站</div><h2 class="card-h" style="font-size:17px;margin-top:2px">从接班巡检、应急处置到交接归档的一体化闭环</h2></div>
+   <div class="ph-act"><a class="btn btn-primary" href="#/ws/incident">⚡ 进入三栏事件工作区${openIncs?` (${openIncs} 进行中)`:''}</a><a class="btn" href="#/ws/broadcast">📢 独立广播系统</a><a class="btn" href="#/ws/duty">📋 当班总览</a></div></div>
+ </section>`;
+ v.insertAdjacentHTML('afterbegin',hero);
+};
+
+/* 8. 挂接新路由 #/ws/* */
+const v73RouteV8=route;
+route=async function(){
+ if(!WS.ready)await wsInit();
+ const p=parseHash().parts;
+ if(p[0]==='ws'){
+  prevHash=location.hash||'#/';S.route=parseHash();document.body.classList.remove('nav-open');
+  renderSide();
+  if(p[1]==='incident')return viewWsIncident();
+  if(p[1]==='broadcast')return viewWsBroadcast();
+  if(p[1]==='duty')return viewWsDuty();
+  if(p[1]==='archive')return viewWsArchive();
+ }
+ return v73RouteV8();
+};
+
+function rerenderWs(){
+ const p=parseHash().parts;
+ if(p[0]==='ws'){
+  renderSide();
+  if(p[1]==='incident')viewWsIncident();
+  else if(p[1]==='broadcast')viewWsBroadcast();
+  else if(p[1]==='duty')viewWsDuty();
+  else if(p[1]==='archive')viewWsArchive();
+ }
+}
+
+/* ===== V8 事件委托（零数据丢失、防串单写入） ===== */
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-ws]');if(!b)return;
+ const act=b.dataset.ws;
+ const inc=wsActiveIncident();
+
+ if(act==='new-inc'){wsCreateIncident();WS.activeStage='01';if(!location.hash.startsWith('#/ws/incident'))go('#/ws/incident');else rerenderWs();toast('已新建统一事件档案');return;}
+ if(act==='new-preset'){
+  const p=(typeof QUICK_PRESETS_V72!=='undefined'?QUICK_PRESETS_V72:[]).find(x=>x.id===b.dataset.id);
+  wsCreateIncident(p);WS.activeStage='01';rerenderWs();toast(`已按场景建档：${p?.label||''}`);return;
+ }
+ if(act==='pick-inc'||act==='open-inc'){
+  WS.activeIncidentId=b.dataset.id;wsSaveNow();
+  const sel=wsActiveIncident();if(sel){wsSyncLegacyCtx(sel);wsSyncBcFromIncident(sel);}
+  if(act==='open-inc'||!location.hash.startsWith('#/ws/incident'))go('#/ws/incident');else rerenderWs();
+  return;
+ }
+ if(act==='del-inc'){
+  if(!confirm(`确认删除事件档案 ${b.dataset.id}？`))return;
+  WS.incidents=WS.incidents.filter(x=>x.id!==b.dataset.id);
+  if(WS.activeIncidentId===b.dataset.id)WS.activeIncidentId=WS.incidents[0]?.id||'';
+  wsSaveNow();rerenderWs();return;
+ }
+ if(act==='stage'){WS.activeStage=b.dataset.s||'01';document.body.classList.remove('ws-right-open');rerenderWs();return;}
+ if(act==='toggle-right'){WS.rightCollapsed=!WS.rightCollapsed;wsSaveSoon();rerenderWs();return;}
+ if(act==='mob-right'){document.body.classList.toggle('ws-right-open');return;}
+ if(act==='flow-node'){WS.activeFlowIdx=Number(b.dataset.i)||0;rerenderWs();return;}
+
+ if(act==='sync-log-01'&&inc){
+  wsAddTimeline(inc,'接警登记',`更新接警要素：${[inc.site,inc.area,inc.loc,inc.eventType,inc.point,inc.val?(inc.val+' '+(inc.unit||'')):''].filter(Boolean).join(' · ')}`,inc.reporter||'ERC 值班','01 接警登记');
+  rerenderWs();toast('已写入 Timeline');return;
+ }
+ if(act==='log-confirm'&&inc){
+  wsAddTimeline(inc,'事件确认',`确认状态：${inc.confirm.verified} ｜ 联锁：${inc.confirm.ssvStatus} ｜ 反馈：${inc.confirm.fieldFeedback||'无'}`,inc.reporter||'ERC 值班','02 事件确认');
+  rerenderWs();toast('确认记录已写入 Timeline');return;
+ }
+ if(act==='copy-quick'&&inc){
+  const txt=wsBuildQuickReport(inc);copyText5(txt);
+  inc.notify.quickSent=true;
+  wsAddTimeline(inc,'接警速报',`发出 ${inc.level} 接警速报（通知：${inc.notify.targets||'相关编组'}）`,inc.reporter||'ERC 值班','03 分级通报');
+  rerenderWs();return;
+ }
+ if(act==='log-sop-ck'&&inc){
+  const sop=S.records.get(inc.sopId);if(!sop)return;
+  const done=(sop.data.checklist||[]).filter((_,i)=>inc.checkedItems[`${sop.id}_${i}`]).map(c=>`[${c.role||'通用'}] ${c.item}`);
+  if(!done.length)return toast('请先勾选至少一项 Checklist','err');
+  wsAddTimeline(inc,'SOP 执行',`已完成《${title(sop)}》核对项 ${done.length} 条：${done.join('；')}`,inc.reporter||'ERC 值班','04 SOP联动');
+  rerenderWs();toast(`已写入 ${done.length} 项执行记录`);return;
+ }
+ if(act==='par-add'&&inc){inc.par.push({id:v5uid(),dept:'新增疏散分区',exp:0,act:0,note:''});wsSaveSoon();rerenderWs();return;}
+ if(act==='par-del'&&inc){inc.par=inc.par.filter(x=>x.id!==b.dataset.id);wsSaveSoon();rerenderWs();return;}
+ if(act==='par-log'&&inc){
+  const exp=inc.par.reduce((a,x)=>a+(Number(x.exp)||0),0),actN=inc.par.reduce((a,x)=>a+(Number(x.act)||0),0),miss=Math.max(0,exp-actN);
+  wsAddTimeline(inc,'PAR 人员清点',`应到 ${exp} 人 / 实到 ${actN} 人 / 差额 ${miss} 人（${inc.par.map(r=>`${r.dept}:${r.act}/${r.exp}`).join('，')}）`,inc.ics?.lo||'联络官 LO','05 持续管控');
+  rerenderWs();toast('PAR 清点已写入 Timeline');return;
+ }
+ if(act==='scba-add'&&inc){
+  const team=$('#ws-scba-team')?.value.trim()||'侦检小组（2人）',bar=Number($('#ws-scba-bar')?.value)||285;
+  inc.scba.unshift({id:v5uid(),team,bar,enteredAt:nowLocal()});
+  wsAddTimeline(inc,'SCBA 进场',`${team} 佩戴正压 SCBA 进场（起始气压 ${bar} bar，55 bar 强退）`,inc.ics?.so||'安全官 SO','05 持续管控');
+  wsSaveNow();rerenderWs();return;
+ }
+ if(act==='scba-out'&&inc){
+  const hit=inc.scba.find(x=>x.id===b.dataset.id);
+  inc.scba=inc.scba.filter(x=>x.id!==b.dataset.id);
+  if(hit)wsAddTimeline(inc,'SCBA 撤离',`${hit.team} 已安全撤出热区并完成销项`,inc.ics?.so||'安全官 SO','05 持续管控');
+  wsSaveNow();rerenderWs();return;
+ }
+ if(act==='dept-add'&&inc){inc.recovery.deptChecks.push({dept:'新增责任单位',status:'待确认',by:'',time:'',note:''});wsSaveSoon();rerenderWs();return;}
+ if(act==='close-inc'&&inc){
+  if(inc.status==='已结案'){inc.status='处置中';inc.closedAt='';wsAddTimeline(inc,'状态变更','重新打开事件档案','ERC 值班','07 复归结案');}
+  else{inc.status='已结案';inc.closedAt=nowLocal();wsAddTimeline(inc,'事件结案',`事件 ${inc.id} 完成复归确认并结案归档。${inc.recovery.closeSummary||''}`,inc.ics?.ic||'ERC 值班','07 复归结案');}
+  wsSaveNow();rerenderWs();toast(inc.status==='已结案'?'事件已结案归档':'事件已重新打开');return;
+ }
+ if(act==='copy-rep'&&inc){copyText5(wsBuildFactualReport(inc));return;}
+ if(act==='inc-to-06'&&inc){
+  const rec={id:uid('rep'),type:'report',createdAt:Date.now(),updatedAt:Date.now(),data:{security:'内部',title:`${inc.id} ${inc.area} ${inc.eventType} 应变事实报告`,kind:'应变报告',date:(inc.time||today()).slice(0,10),body:wsBuildFactualReport(inc),related:inc.chem?[inc.chem]:[]}};
+  await putRecord(rec);renderSide();toast('已归档至 06 报告存档');go('#/r/'+rec.id);return;
+ }
+ if(act==='inc-to-08'&&inc){
+  const rec={id:uid('case'),type:'case',createdAt:Date.now(),updatedAt:Date.now(),data:{
+   security:'内部',title:`【待脱敏复盘】${inc.id} ${inc.area} ${inc.eventType}`,date:(inc.time||today()).slice(0,10),
+   location:[inc.site,inc.area,inc.loc].filter(Boolean).join(' / '),caseType:S.dicts.events.includes(inc.eventType)?inc.eventType:S.dicts.events[0],
+   level:String(inc.level||'一般').slice(0,2),source:'V8 事件工作区转入（请脱敏）',areas:inc.area?[inc.area]:[],chems:inc.chem?[inc.chem]:[],
+   timeline:(inc.timeline||[]).slice().reverse().map(t=>({time:dt(t.time).slice(11)||dt(t.time),event:`[${t.kind}] ${t.content}`})),
+   narrative:inc.confirm?.fieldFeedback||'见时间轴记录',direct:'待根因分析补充',root:'待补充',response:inc.recovery?.closeSummary||'见时间轴',gaps:inc.recovery?.openItems||'',improve:inc.recovery?.lessons||''
+  }};
+  await putRecord(rec);renderSide();toast('已生成 08 事故案例草稿');go('#/e/'+rec.id);return;
+ }
+ if(act==='tl-add'&&inc){
+  const inp=$('#ws-tl-in'),txt=inp?.value.trim();if(!txt)return toast('请输入动态内容','err');
+  wsAddTimeline(inc,'动态记录',txt,inc.reporter||'ERC 值班','右栏速记');
+  rerenderWs();return;
+ }
+ if(act==='todo-add'&&inc){
+  const inp=$('#ws-todo-in'),txt=inp?.value.trim();if(!txt)return;
+  inc.todos.unshift({id:v5uid(),text:txt,done:false,createdAt:nowLocal()});wsSaveSoon();rerenderWs();return;
+ }
+ if(act==='todo-del'&&inc){inc.todos=inc.todos.filter(x=>x.id!==b.dataset.id);wsSaveSoon();rerenderWs();return;}
+
+ /* 广播系统事件处理 */
+ if(act==='bc-preset'){
+  const p=WS_BC_QUICK_PRESETS[Number(b.dataset.i)];if(!p)return;
+  wsBcForm.stage=p.stage;wsBcForm.eventType=p.event;wsBcForm.area=p.area;wsBcForm.action=p.action;
+  wsBcForm.text=wsBuildBroadcastText(wsBcForm,null);rerenderWs();return;
+ }
+ if(act==='bc-lang'){
+  wsBcForm.lang=b.dataset.v||'中文';
+  const li=wsBcForm.incidentId?WS.incidents.find(x=>x.id===wsBcForm.incidentId):null;
+  wsBcForm.text=wsBuildBroadcastText(wsBcForm,li);rerenderWs();return;
+ }
+ if(act==='bc-regen'){
+  const li=wsBcForm.incidentId?WS.incidents.find(x=>x.id===wsBcForm.incidentId):null;
+  wsBcForm.text=wsBuildBroadcastText(wsBcForm,li);rerenderWs();toast('已按当前参数更新广播词');return;
+ }
+ if(act==='bc-speak'){wsSpeakPreview(wsBcForm.text);return;}
+ if(act==='bc-stop'){wsStopSpeak();toast('已停止本地语音试听');return;}
+ if(act==='bc-copy'){copyText5(wsBcForm.text);return;}
+ if(act==='bc-timer'){
+  const m=Number(b.dataset.m)||2;wsBcForm.repeatEnd=Date.now()+m*60000;
+  const el=$('#ws-bc-timer');if(el)el.textContent=wsBcRepeatBadge();toast(`已启动 ${m} 分钟复播提醒`);return;
+ }
+ if(act==='bc-save'){
+  const st=b.dataset.st||'草稿';
+  if(!String(wsBcForm.text||'').trim())return toast('广播内容不能为空','err');
+  if(st==='已执行'&&wsBcForm.stage==='复归广播'&&!String(wsBcForm.authBy||'').trim()){
+   return toast('复归广播确认执行前必须填写「授权人」！','err');
+  }
+  const rec={
+   id:v5uid(),incidentId:wsBcForm.incidentId||'',stage:wsBcForm.stage,lang:wsBcForm.lang,
+   area:wsBcForm.area,text:wsBcForm.text,status:st,authBy:wsBcForm.authBy,executor:wsBcForm.executor||'ERC 值班',
+   createdAt:nowLocal(),executedAt:st==='已执行'?nowLocal():''
+  };
+  WS.broadcasts.unshift(rec);
+  if(st==='已执行'&&rec.incidentId){
+   const targetInc=WS.incidents.find(x=>x.id===rec.incidentId);
+   if(targetInc)wsAddTimeline(targetInc,'广播执行',`[${rec.stage} · ${rec.lang}] 区域：${rec.area||'—'}（授权：${rec.authBy||'—'}，执行：${rec.executor}）\n${rec.text}`,rec.executor,'广播系统','已执行');
+  }
+  wsSaveNow();rerenderWs();
+  toast(st==='已执行'?`已确认现场 PA 播报${rec.incidentId?'并写入 '+rec.incidentId+' Timeline':''}`:`广播已保存为「${st}」（尚未计入实际播报）`);
+  return;
+ }
+ if(act==='bc-exec-id'){
+  const rec=WS.broadcasts.find(x=>x.id===b.dataset.id);if(!rec)return;
+  if(rec.stage==='复归广播'&&!String(rec.authBy||'').trim())return toast('复归广播缺少授权人，请载入补填后再确认执行','err');
+  rec.status='已执行';rec.executedAt=nowLocal();
+  if(rec.incidentId){
+   const targetInc=WS.incidents.find(x=>x.id===rec.incidentId);
+   if(targetInc)wsAddTimeline(targetInc,'广播执行',`[${rec.stage} · ${rec.lang}] 区域：${rec.area||'—'}（授权：${rec.authBy||'—'}，执行：${rec.executor}）\n${rec.text}`,rec.executor||'ERC 值班','广播系统','已执行');
+  }
+  wsSaveNow();rerenderWs();toast('已确认现场 PA 播报并写入 Timeline');return;
+ }
+ if(act==='bc-load'){
+  const rec=WS.broadcasts.find(x=>x.id===b.dataset.id);if(!rec)return;
+  Object.assign(wsBcForm,{incidentId:rec.incidentId,stage:rec.stage,lang:rec.lang,area:rec.area,authBy:rec.authBy,executor:rec.executor,text:rec.text});
+  rerenderWs();toast('已载入该条广播内容供编辑复用');return;
+ }
+ if(act==='bc-del'){WS.broadcasts=WS.broadcasts.filter(x=>x.id!==b.dataset.id);wsSaveNow();rerenderWs();return;}
+
+ /* 当班工作处理 */
+ if(act==='duty-add'){
+  const inp=$('#ws-duty-in'),txt=inp?.value.trim();if(!txt)return;
+  WS.dutyTasks.unshift({id:v5uid(),title:txt,done:false,cat:'当班'});wsSaveNow();rerenderWs();return;
+ }
+ if(act==='duty-del'){WS.dutyTasks=WS.dutyTasks.filter(x=>x.id!==b.dataset.id);wsSaveNow();rerenderWs();return;}
+ if(act==='duty-to-shift'){
+  const openIncs=WS.incidents.filter(x=>x.status!=='已结案');
+  const activeBps=(work?.bypasses||[]).filter(x=>x.status!=='已恢复');
+  const lines=[
+   `【${nowLocal().replace('T',' ')} V8 当班自动汇聚】`,
+   ...openIncs.map(x=>`- 未结案事件：${x.id} ${x.area} ${x.eventType}（${x.level}）`),
+   ...activeBps.map(x=>`- 未恢复屏蔽：[${x.sys}] ${x.area} ${x.point}（预计恢复 ${dt(x.due)}）`),
+   ...WS.dutyTasks.filter(x=>!x.done).map(x=>`- 未完任务：${x.title}`)
+  ];
+  const sr=shiftRecord();sr.handover=(sr.handover?sr.handover+'\n':'')+lines.join('\n');localSave();
+  toast('已将本班未完成事项一键同步至今日值班交接表');return;
+ }
+});
+
+document.addEventListener('input',e=>{
+ const el=e.target,d=el.dataset,inc=wsActiveIncident();
+ if(d.wsinc&&inc){
+  inc[d.wsinc]=el.value;inc.updatedAt=Date.now();
+  if(d.wsinc==='eventType'){
+   const sop=[...S.records.values()].find(r=>r.type==='scenario'&&r.data.eventType===el.value);
+   if(sop)inc.sopId=sop.id;
+  }
+  wsSyncLegacyCtx(inc);wsSaveSoon();
+  if(el.tagName==='SELECT')rerenderWs();
+  return;
+ }
+ if(d.wsc&&inc){inc.confirm[d.wsc]=el.value;inc.updatedAt=Date.now();wsSaveSoon();return;}
+ if(d.wsn&&inc){inc.notify[d.wsn]=el.value;inc.updatedAt=Date.now();wsSaveSoon();const o=$('#ws-quick-out');if(o)o.textContent=wsBuildQuickReport(inc);return;}
+ if(d.wsics&&inc){inc.ics[d.wsics]=el.value;inc.updatedAt=Date.now();wsSaveSoon();return;}
+ if(d.wspar&&inc){
+  const r=inc.par.find(x=>x.id===d.id);
+  if(r){r[d.wspar]=d.wspar==='exp'||d.wspar==='act'?Number(el.value)||0:el.value;wsSaveSoon();if(d.wspar==='exp'||d.wspar==='act')rerenderWs();}
+  return;
+ }
+ if(d.wsdc&&inc){const c=inc.recovery.deptChecks[Number(d.i)];if(c){c[d.wsdc]=el.value;if(d.wsdc==='status'&&el.value!=='待确认'&&!c.time)c.time=nowLocal().slice(11,16);wsSaveSoon();const o=$('#ws-rep-out');if(o)o.textContent=wsBuildFactualReport(inc);}return;}
+ if(d.wsrec&&inc){inc.recovery[d.wsrec]=el.value;wsSaveSoon();const o=$('#ws-rep-out');if(o)o.textContent=wsBuildFactualReport(inc);return;}
+ if(d.wsbc){
+  wsBcForm[d.wsbc]=el.value;
+  if(d.wsbc==='incidentId'){
+   const li=WS.incidents.find(x=>x.id===el.value);
+   if(li)wsSyncBcFromIncident(li);
+   rerenderWs();return;
+  }
+  if(d.wsbc==='stage'){
+   const li=wsBcForm.incidentId?WS.incidents.find(x=>x.id===wsBcForm.incidentId):null;
+   wsBcForm.text=wsBuildBroadcastText(wsBcForm,li);rerenderWs();return;
+  }
+ }
+});
+
+document.addEventListener('change',e=>{
+ const el=e.target,d=el.dataset,inc=wsActiveIncident();
+ if(d.wsck&&inc){inc.checkedItems[d.wsck]=el.checked;wsSaveSoon();rerenderWs();return;}
+ if(d.wstodo&&inc){const t=inc.todos.find(x=>x.id===d.wstodo);if(t){t.done=el.checked;wsSaveSoon();rerenderWs();}return;}
+ if(d.wsduty){const t=WS.dutyTasks.find(x=>x.id===d.wsduty);if(t){t.done=el.checked;wsSaveNow();rerenderWs();}return;}
+});
+
+
+/* ===== ERC WORKSPACE V8.2 — P2（巡检与缺失闭环 / 高风险作业）+ P3（ERC 仓库 / ERT 能力矩阵 / 演练闭环） ===== */
+
+/* 1. 扩展统一数据对象 WS（自动随 IndexedDB erc_workspace_v8 与全量 JSON 备份持久化） */
+WS.defects=Array.isArray(WS.defects)?WS.defects:[];
+WS.inspectLogs=Array.isArray(WS.inspectLogs)?WS.inspectLogs:[];
+WS.permits=Array.isArray(WS.permits)?WS.permits:[];
+WS.warehouse=Array.isArray(WS.warehouse)?WS.warehouse:[];
+WS.whLogs=Array.isArray(WS.whLogs)?WS.whLogs:[];
+WS.ertMembers=Array.isArray(WS.ertMembers)?WS.ertMembers:[];
+WS.ertLogs=Array.isArray(WS.ertLogs)?WS.ertLogs:[];
+WS.wsDrills=Array.isArray(WS.wsDrills)?WS.wsDrills:[];
+
+const WS_INSPECT_TEMPLATES={
+ 'Cleanroom 重点防火与冲淋':[
+  '疏散通道、安全出口、手报及消火栓 1 米内零占堵',
+  'Wet Bench 内置 UV/IR 火焰探头无遮挡且局部 CO₂ 处于自动档',
+  'Track / 蚀刻机台无私自插片卡死门互锁开关（Bypass Interlock）',
+  '紧急冲淋洗眼器下方无推车阻挡、试水畅通'
+ ],
+ 'Sub-fab 排风 / Scrubber / 低氧':[
+  '封闭阀箱间门外 O₂ 远程数显屏 = 20.9% 且声光完好',
+  'Local Scrubber 入口背压表在绿区、伴热带温度正常（防 NH₄Cl 堵管）',
+  'VMB 负压差压表与 CDA 仪表气源压力 ≥ 0.5 MPa',
+  'ALD / MOCVD 有机金属源柜旁 D 类干粉/干砂完好且无水基灭火器混放'
+ ],
+ '特气房 & CDS 供应区':[
+  '特气钢瓶上下双绑带锁紧，纸带 GDS 耗材余量 > 15%',
+  'PFA/PVC 药液槽外壁电容式近接开关干燥无结露盐粉',
+  '门口应急柜 SCBA 气压 ≥ 270 bar，铅封完整',
+  'HF 急救箱六氟灵、2.5% 葡萄糖酸钙凝胶与 AED 在效期内'
+ ]
+};
+
+const WS_PERMIT_CHECKS={
+ '动火作业 (Hot Work)':['动火点 10m 内无 IPA/PGMEA 开口溶剂','高架地板孔洞已铺防火毯接火花','已办局域烟感/VESDA 隔离单并登记台账','专职看火人持 CO₂ 灭火器在岗（收工监护 30–60 分钟）'],
+ '受限空间 (Confined Space)':['已强制机械通风并公示 2h 内四合一实测值（O₂ 19.5–23.5%、LEL=0）','口外专人连续监护且通讯畅通','入口备妥救生三脚架、安全带与满压备用 SCBA'],
+ '特气/化学品拆管 (Line Breaking)':['已完成 ≥30 次 Cycle Pump Purge 与保压测漏','管段泄压归零并落实 LOTO 个人上锁挂牌','双人穿戴防酸/防毒 PPE 及防喷溅包覆，附近冲淋器畅通'],
+ '机台重度 PM / 能源隔离 (LOTO)':['落实「非本人断电绝不送电」个人锁 LOTO','严禁 Bypass 门互锁进入 ≥50 cm/s 机械臂区','高压电容放电验电归零；改线/换加热器送电前对壳绝缘 > 3 MΩ'],
+ '安全系统屏蔽伴随作业':['已签批《临时隔离单》（单次 ≤ 12 小时）','现场放置开机便携侦检仪或设专职看火人补偿监护','已在 ERC 屏蔽台账登记预计恢复时间']
+};
+
+const WS_ERT_SKILLS=['SCBA 60s','A级服 8min','HF/TMAH 急救','CPR+AED','TIC 浓烟搜救','侦检仪操作','初期灭火','ICS 指挥'];
+
+function wsSeedP2P3Defaults(){
+ if(!WS.warehouse.length){
+  WS.warehouse=[
+   {id:'wh_scba',name:'6.8L 300bar SCBA 满压备用气瓶',cat:'呼吸防护',loc:'ERC 器材室 A 架（满瓶区）',total:12,avail:10,min:6,expiry:'2028-06-30',unit:'支'},
+   {id:'wh_lvla',name:'NFPA 1991 A 级全封闭气密防化服',cat:'防化服',loc:'ERC 器材室 B 柜',total:6,avail:6,min:4,expiry:'2027-09-30',unit:'套'},
+   {id:'wh_lvlb',name:'Tychem 6000 B 级防泼溅连体服',cat:'防化服',loc:'ERC 器材室 B 柜',total:15,avail:14,min:8,expiry:'2028-03-01',unit:'套'},
+   {id:'wh_hexa',name:'六氟灵（Hexafluorine）便携洗眼/喷淋套装',cat:'化学急救',loc:'CDS / Wet 急救箱 & 战备库',total:8,avail:7,min:4,expiry:'2027-02-15',unit:'套'},
+   {id:'wh_cagel',name:'2.5% 葡萄糖酸钙急救凝胶',cat:'化学急救',loc:'CDS / Wet 急救箱 & 战备库',total:16,avail:15,min:8,expiry:'2027-05-15',unit:'支'},
+   {id:'wh_tape',name:'GDS 氢化物纸带耗材盒（冷藏）',cat:'侦检耗材',loc:'ERC 冷藏柜 4°C',total:5,avail:4,min:3,expiry:'2027-01-12',unit:'盒'},
+   {id:'wh_classd',name:'D 类特种金属干粉灭火器（TMA 专用）',cat:'灭火器材',loc:'Sub-fab ALD 源柜走廊',total:6,avail:6,min:4,expiry:'2028-06-30',unit:'具'},
+   {id:'wh_meter',name:'泵吸式五合一 + PID 复合侦检仪',cat:'侦检仪器',loc:'ERC 中控充电底座',total:4,avail:4,min:2,expiry:'2027-04-01',unit:'台'}
+  ];
+ }
+ if(!WS.ertMembers.length){
+  WS.ertMembers=[
+   {id:'ert_1',name:'张工（示例）',shift:'A 班',role:'ERT 队长 / IC 代理',dept:'ERC',status:'在岗战备',skills:{'SCBA 60s':'已认证','A级服 8min':'已认证','HF/TMAH 急救':'已认证','CPR+AED':'已认证','TIC 浓烟搜救':'已认证','侦检仪操作':'已认证','初期灭火':'已认证','ICS 指挥':'已认证'}},
+   {id:'ert_2',name:'李工（示例）',shift:'A 班',role:'安全官 SO / 侦检组',dept:'EHS / 厂务',status:'在岗战备',skills:{'SCBA 60s':'已认证','A级服 8min':'已认证','HF/TMAH 急救':'已认证','CPR+AED':'已认证','TIC 浓烟搜救':'待复训','侦检仪操作':'已认证','初期灭火':'已认证','ICS 指挥':'已认证'}},
+   {id:'ert_3',name:'王工（示例）',shift:'B 班',role:'灭火攻坚 / 医疗组',dept:'厂务动力',status:'在岗战备',skills:{'SCBA 60s':'已认证','A级服 8min':'待复训','HF/TMAH 急救':'已认证','CPR+AED':'已认证','TIC 浓烟搜救':'已认证','侦检仪操作':'已认证','初期灭火':'已认证','ICS 指挥':'未认证'}}
+  ];
+ }
+ if(!WS.wsDrills.length){
+  WS.wsDrills=[
+   {id:'dr_1',title:'2026 Q4 特气房 Cl₂ 换瓶泄漏无预警演练',kind:'无预警演练',date:'2026-11-18',sopId:'sop_tgas',team:'A 班 ERT',status:'复盘闭环',metrics:'接警初判 48s / 双人 A 级服着装 6m50s',findings:[{id:'df1',text:'洗消水带快接转换头放在后勤箱底层展开偏慢',owner:'后勤组',due:'2026-12-01',closed:true}]},
+   {id:'dr_2',title:'2027 Q1 Sub-fab ALD TMA 换瓶自燃禁水演练计划',kind:'实兵综合演练',date:'2027-01-20',sopId:'sop_fire',team:'B 班 ERT + 薄膜设备',status:'计划中',metrics:'待执行',findings:[]}
+  ];
+ }
+}
+
+/* 挂接 wsSaveNow 与 wsInit / 备份，确保 P2/P3 数据 100% 持久化进 IndexedDB 与全量 JSON 备份 */
+const v80WsSaveNow=wsSaveNow;
+wsSaveNow=function(){
+ const snap={
+  version:8.2,
+  activeIncidentId:WS.activeIncidentId,incidents:WS.incidents,broadcasts:WS.broadcasts,
+  dutyTasks:WS.dutyTasks,rightCollapsed:WS.rightCollapsed,
+  defects:WS.defects,inspectLogs:WS.inspectLogs,permits:WS.permits,
+  warehouse:WS.warehouse,whLogs:WS.whLogs,ertMembers:WS.ertMembers,ertLogs:WS.ertLogs,wsDrills:WS.wsDrills
+ };
+ wsIdb.put('state',snap);
+ try{localStorage.setItem('erc_ws_v8_cache',JSON.stringify(snap));}catch(e){}
+};
+
+const v80WsInit=wsInit;
+wsInit=async function(){
+ await v80WsInit();
+ let saved=await wsIdb.get('state');
+ if(!saved){try{const raw=localStorage.getItem('erc_ws_v8_cache');if(raw)saved=JSON.parse(raw);}catch(e){}}
+ if(saved&&typeof saved==='object'){
+  ['defects','inspectLogs','permits','warehouse','whLogs','ertMembers','ertLogs','wsDrills'].forEach(k=>{
+   if(Array.isArray(saved[k]))WS[k]=saved[k];
+  });
+ }
+ wsSeedP2P3Defaults();
+};
+
+const v80DoExport=doExport;
+doExport=async function(withFiles){
+ wsSaveNow();localSave();
+ const fs=withFiles?await store.all('files'):[];const files=[];
+ for(const f of fs)files.push({id:f.id,name:f.name,mime:f.mime,size:f.size,b64:await blobToB64(f.blob)});
+ const obj={
+  app:'erc-library',version:8.2,exportedAt:new Date().toISOString(),
+  dicts:S.dicts,records:[...S.records.values()],files,v5Work:work,
+  wsV8:{
+   incidents:WS.incidents,broadcasts:WS.broadcasts,dutyTasks:WS.dutyTasks,activeIncidentId:WS.activeIncidentId,
+   defects:WS.defects,inspectLogs:WS.inspectLogs,permits:WS.permits,
+   warehouse:WS.warehouse,whLogs:WS.whLogs,ertMembers:WS.ertMembers,ertLogs:WS.ertLogs,wsDrills:WS.wsDrills
+  }
+ };
+ download(JSON.stringify(obj,null,2),`ERC工作站全量备份_V8.2_${today()}${withFiles?'':'_无附件'}.json`,'application/json');
+ await setMeta('lastBackup',Date.now());toast('全量备份（知识库 + V8.2 事件/广播/巡检/作业/仓库/ERT/演练）已导出');fillBackupStats();
+};
+
+/* ============================================================================
+   P2 模块 A：安全巡检与缺失追踪闭环 (#/ws/inspect)
+   ============================================================================ */
+let wsInsZone=Object.keys(WS_INSPECT_TEMPLATES)[0],wsInsChecks={},wsDefFilter='open';
+function viewWsInspect(){
+ setCrumbs([['当班工作','#/ws/duty'],['安全巡检与缺失追踪']]);
+ const items=WS_INSPECT_TEMPLATES[wsInsZone]||[];
+ const openDefs=WS.defects.filter(d=>d.status!=='已关闭');
+ const overDefs=openDefs.filter(d=>d.due&&d.due<today());
+ const shownDefs=WS.defects.filter(d=>wsDefFilter==='all'?true:wsDefFilter==='closed'?d.status==='已关闭':d.status!=='已关闭');
+
+ view(`<div class="ph"><div><div class="eyebrow">P2 · SAFETY INSPECTION</div><h1>安全巡检与缺失闭环追踪</h1><p class="lead">按区域快速点检，发现异常一键生成缺失单追踪整改至关闭，未关闭缺失自动汇入当班交接。</p></div>
+  <div class="ph-act"><a class="btn" href="#/r/prac_patrol">06 巡检实务方法</a><a class="btn" href="#/ws/duty">返回当班总览</a></div></div>
+  <div class="ws-duty-grid">
+   <div class="stat ${openDefs.length?'warn':''}"><b>${openDefs.length}</b><span>未关闭巡检缺失</span></div>
+   <div class="stat ${overDefs.length?'bad':''}"><b>${overDefs.length}</b><span>超期未整改红牌</span></div>
+   <div class="stat"><b>${WS.inspectLogs.length}</b><span>累计已完成巡检轮次</span></div>
+  </div>
+  <div class="tool-g">
+   <section class="card">
+    <div class="card-hr"><h2 class="card-h">快速区域点检</h2>
+     <select class="inp sm" data-p2="ins-zone">${Object.keys(WS_INSPECT_TEMPLATES).map(z=>`<option ${z===wsInsZone?'selected':''}>${esc(z)}</option>`).join('')}</select>
+    </div>
+    ${items.map((txt,i)=>{
+     const k=wsInsZone+'_'+i,st=wsInsChecks[k]||'';
+     return`<div class="v5-entry"><div class="row" style="gap:8px;align-items:center"><span style="flex:1">${i+1}. ${esc(txt)}</span>
+      <button type="button" class="btn sm ${st==='ok'?'btn-primary':''}" data-p2="ins-mark" data-k="${esc(k)}" data-v="ok">合格</button>
+      <button type="button" class="btn sm ${st==='ng'?'btn-danger':''}" data-p2="ins-ng" data-k="${esc(k)}" data-txt="${esc(txt)}">报缺失</button>
+     </div></div>`;
+    }).join('')}
+    <div class="v5-actions" style="margin-top:10px"><button type="button" class="btn btn-primary" data-p2="ins-submit">提交本轮巡检记录</button></div>
+   </section>
+
+   <section class="card">
+    <div class="card-hr"><h2 class="card-h">快速登记巡检缺失</h2></div>
+    <div class="fgrid">
+     <div class="fld"><label class="lbl">区域</label><select class="inp" id="p2-def-area">${(S.dicts?.areas||['Cleanroom','Sub-fab','特气房']).map(a=>`<option>${esc(a)}</option>`).join('')}</select></div>
+     <div class="fld"><label class="lbl">风险等级</label><select class="inp" id="p2-def-lv"><option>高风险（红牌）</option><option selected>中风险（限期）</option><option>低风险（常规）</option></select></div>
+     <div class="fld"><label class="lbl">责任单位</label><input class="inp" id="p2-def-owner" placeholder="如 厂务 / 黄光设备"></div>
+     <div class="fld"><label class="lbl">整改期限</label><input class="inp" type="date" id="p2-def-due" value="${addDays(today(),3)}"></div>
+     <div class="fld wide"><label class="lbl">缺失现象与位置 *</label><textarea class="inp" rows="2" id="p2-def-desc" placeholder="如 Wet-03 冲淋洗眼器下方停放备件推车阻塞通道"></textarea></div>
+    </div>
+    <div class="v5-actions" style="margin-top:10px"><button type="button" class="btn btn-primary" data-p2="def-add">登记缺失上榜</button></div>
+   </section>
+  </div>
+
+  <section class="card"><div class="card-hr"><h2 class="card-h">缺失改善追踪台账（${shownDefs.length}）</h2>
+   <div class="ph-act">${[['open','未关闭'],['closed','已关闭'],['all','全部']].map(([k,l])=>`<button type="button" class="btn sm ${wsDefFilter===k?'btn-primary':''}" data-p2="def-filter" data-f="${k}">${l}</button>`).join('')}</div></div>
+   <div class="v5-table-scroll"><table class="tbl"><thead><tr><th>状态</th><th>区域 / 等级</th><th>缺失描述</th><th>责任单位 / 期限</th><th>操作</th></tr></thead><tbody>
+   ${shownDefs.map(d=>{
+    const over=d.status!=='已关闭'&&d.due&&d.due<today();
+    return`<tr><td><span class="badge ${d.status==='已关闭'?'st-ok':over?'st-bad':'st-warn'}">${over?'超期未闭环':esc(d.status)}</span></td>
+     <td><b>${esc(d.area)}</b><div class="t-sub">${esc(d.level)}</div></td>
+     <td>${esc(d.desc)}<div class="t-sub">发现：${esc(dt(d.createdAt))}${d.closedAt?' ｜ 关闭：'+esc(dt(d.closedAt)):''}</div></td>
+     <td>${esc(d.owner||'待定')}<div class="t-sub">期限 ${esc(d.due||'—')}</div></td>
+     <td class="nowrap">${d.status!=='已关闭'?`<button type="button" class="btn sm btn-primary" data-p2="def-close" data-id="${d.id}">验证关闭</button>`:''} <button type="button" class="btn sm btn-ghost" data-p2="def-del" data-id="${d.id}">删</button></td></tr>`;
+   }).join('')||'<tr><td colspan="5" class="empty">当前筛选条件下无缺失记录</td></tr>'}
+   </tbody></table></div>
+  </section>`);
+}
+
+/* ============================================================================
+   P2 模块 B：高风险作业（CIT）登记、查核与完工确认 (#/ws/permits)
+   ============================================================================ */
+let wsPermType=Object.keys(WS_PERMIT_CHECKS)[0];
+function viewWsPermits(){
+ setCrumbs([['专项管理'],['高风险作业登记与查核']]);
+ const active=WS.permits.filter(p=>p.status!=='已完工关闭');
+ const abn=active.filter(p=>p.status==='异常停工');
+ const cks=WS_PERMIT_CHECKS[wsPermType]||[];
+
+ view(`<div class="ph"><div><div class="eyebrow">P2 · HIGH-RISK WORK (CIT)</div><h1>高风险作业登记、现场查核与完工确认</h1><p class="lead">覆盖动火、受限空间、特气拆管与重度 PM；自动带出对应安全红线查核项，异常停工一键留痕。</p></div>
+  <div class="ph-act"><a class="btn" href="#/r/prac_cit">06 CIT 稽核实务</a><a class="btn" href="#/m/09/t:bypass">关联屏蔽台账</a></div></div>
+  <div class="ws-duty-grid">
+   <div class="stat ${active.length?'warn':''}"><b>${active.length}</b><span>当前进行中高风险作业</span></div>
+   <div class="stat ${abn.length?'bad':''}"><b>${abn.length}</b><span>发现异常叫停作业</span></div>
+   <div class="stat"><b>${WS.permits.filter(p=>p.status==='已完工关闭').length}</b><span>已完工验收关闭</span></div>
+  </div>
+  <div class="tool-g">
+   <section class="card"><h2 class="card-h">登记高风险作业票</h2>
+    <div class="fgrid">
+     <div class="fld"><label class="lbl">作业类型</label><select class="inp" id="p2-pm-type" data-p2="pm-type">${Object.keys(WS_PERMIT_CHECKS).map(t=>`<option ${t===wsPermType?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+     <div class="fld"><label class="lbl">作业票号</label><input class="inp" id="p2-pm-no" placeholder="如 CIT-20261225-01"></div>
+     <div class="fld"><label class="lbl">区域与具体位置 *</label><input class="inp" id="p2-pm-loc" placeholder="如 Sub-fab B2 CVD 排风管廊"></div>
+     <div class="fld"><label class="lbl">施工单位 / 监护人</label><input class="inp" id="p2-pm-vendor" placeholder="包商名称 / 厂内监护人"></div>
+     <div class="fld wide"><label class="lbl">作业内容</label><input class="inp" id="p2-pm-desc" placeholder="如 更换 SiH₄ 支管 MFC 及保压检漏"></div>
+    </div>
+    <div class="blk"><div class="blk-l">该类作业必查红线项（自动随票挂载）</div>
+     ${cks.map((c,i)=>`<label class="ws-ck-row" style="padding:5px 8px;font-size:12.5px"><input type="checkbox" class="p2-pm-ck" value="${esc(c)}" checked><span>${esc(c)}</span></label>`).join('')}
+    </div>
+    <div class="v5-actions" style="margin-top:10px"><button type="button" class="btn btn-primary" data-p2="pm-add">登记入场并开始监护</button></div>
+   </section>
+
+   <section class="card"><h2 class="card-h">作业状态追踪与完工确认（${WS.permits.length}）</h2>
+    ${WS.permits.map(p=>`<div class="v5-entry">
+     <div class="row"><b>[${esc(p.type)}] ${esc(p.loc)}</b><span class="badge ${p.status==='已完工关闭'?'st-ok':p.status==='异常停工'?'st-bad':'st-warn'}">${esc(p.status)}</span></div>
+     <p class="hint">票号：${esc(p.no||'无')} ｜ 单位/监护：${esc(p.vendor||'—')} ｜ 开始：${esc(dt(p.createdAt))}${p.closedAt?' ｜ 完工：'+esc(dt(p.closedAt)):''}</p>
+     ${p.desc?`<p class="hint">内容：${esc(p.desc)}</p>`:''}
+     ${p.issue?`<p class="hint" style="color:var(--bad)"><b>异常记录：</b>${esc(p.issue)}</p>`:''}
+     <div class="v5-actions">
+      ${p.status!=='已完工关闭'?`<button type="button" class="btn sm btn-danger" data-p2="pm-issue" data-id="${p.id}">记异常/叫停</button><button type="button" class="btn sm btn-primary" data-p2="pm-close" data-id="${p.id}">✅ 完工验收关闭</button>`:''}
+      <button type="button" class="btn sm btn-ghost" data-p2="pm-del" data-id="${p.id}">删</button>
+     </div>
+    </div>`).join('')||'<p class="muted">今日暂无高风险作业登记。</p>'}
+   </section>
+  </div>`);
+}
+
+/* ============================================================================
+   P3 模块 C：ERC 仓库（库存 / 领用 / 归还 / 效期预警）(#/ws/warehouse)
+   ============================================================================ */
+function whItemStatus(w){
+ const low=w.avail<=w.min;
+ const exp=w.expiry&&w.expiry<today()?'已过期':w.expiry&&w.expiry<=addDays(today(),30)?'临期≤30天':'';
+ return{low,exp};
+}
+function viewWsWarehouse(){
+ setCrumbs([['专项管理'],['ERC 战备仓库与领用管理']]);
+ const alerts=WS.warehouse.filter(w=>{const s=whItemStatus(w);return s.low||s.exp;});
+ const totalOut=WS.warehouse.reduce((a,w)=>a+Math.max(0,(w.total||0)-(w.avail||0)),0);
+
+ view(`<div class="ph"><div><div class="eyebrow">P3 · ERC WAREHOUSE</div><h1>ERC 战备仓库管理（库存 · 领用 · 归还 · 效期）</h1><p class="lead">区分战备在库与外借领用数量，低库存与效期 ≤30 天自动标红预警并同步至当班总览。</p></div>
+  <div class="ph-act"><a class="btn" href="#/r/prac_warehouse">06 仓库战备规范</a><a class="btn" href="#/m/05">05 装备参数库</a></div></div>
+  <div class="ws-duty-grid">
+   <div class="stat"><b>${WS.warehouse.length}</b><span>战备物资品类</span></div>
+   <div class="stat ${totalOut?'warn':''}"><b>${totalOut}</b><span>当前外借 / 领用中数量</span></div>
+   <div class="stat ${alerts.length?'bad':''}"><b>${alerts.length}</b><span>低库存 / 效期预警项</span></div>
+  </div>
+  <section class="card"><div class="card-hr"><h2 class="card-h">战备库存台账与快速出入库</h2></div>
+   <div class="v72-bar" style="margin-bottom:10px">
+    <input class="inp sm" id="p3-wh-name" placeholder="新增物资名称" style="flex:1;min-width:160px">
+    <input class="inp sm" id="p3-wh-loc" placeholder="库位" style="width:130px">
+    <input class="inp sm" id="p3-wh-qty" type="number" value="5" style="width:70px" title="总库存">
+    <input class="inp sm" id="p3-wh-exp" type="date" value="${addDays(today(),365)}" style="width:140px" title="效期">
+    <button type="button" class="btn sm btn-primary" data-p3="wh-add">＋ 新增物资</button>
+   </div>
+   <div class="v5-table-scroll"><table class="tbl"><thead><tr><th>物资名称 / 库位</th><th>在库 / 总量</th><th>警戒线</th><th>效期与预警</th><th>快速操作</th></tr></thead><tbody>
+   ${WS.warehouse.map(w=>{
+    const st=whItemStatus(w);
+    return`<tr><td><b>${esc(w.name)}</b><div class="t-sub">${esc(w.cat||'战备')} · ${esc(w.loc||'器材室')}</div></td>
+     <td class="mono"><b>${w.avail}</b> / ${w.total} ${esc(w.unit||'件')}</td>
+     <td class="mono">${w.min}</td>
+     <td>${esc(w.expiry||'—')} ${st.exp?`<span class="badge st-bad">${st.exp}</span>`:''} ${st.low?'<span class="badge st-warn">低库存</span>':''}</td>
+     <td class="nowrap">
+      <button type="button" class="btn sm" data-p3="wh-out" data-id="${w.id}">领用 -1</button>
+      <button type="button" class="btn sm btn-primary" data-p3="wh-in" data-id="${w.id}">归还 +1</button>
+      <button type="button" class="btn sm" data-p3="wh-restock" data-id="${w.id}">补货 +1</button>
+     </td></tr>`;
+   }).join('')}
+   </tbody></table></div>
+  </section>
+  <section class="card"><h2 class="card-h">最近领用 / 归还 / 补货流水（${WS.whLogs.length}）</h2>
+   ${WS.whLogs.slice(0,12).map(l=>`<div class="bl-item"><span><b>[${esc(l.act)}]</b> ${esc(l.item)} × ${l.qty}（经办：${esc(l.who||'ERC')}）</span><span class="muted">${esc(dt(l.time))}</span></div>`).join('')||'<p class="muted">尚无出入库流水。</p>'}
+  </section>`);
+}
+
+/* ============================================================================
+   P3 模块 D：ERT 人员名单、8 项技能能力矩阵与培训考核 (#/ws/ert)
+   ============================================================================ */
+function viewWsErt(){
+ setCrumbs([['专项管理'],['ERT 人员能力矩阵与考核']]);
+ const retrainCnt=WS.ertMembers.reduce((a,m)=>a+WS_ERT_SKILLS.filter(s=>m.skills?.[s]==='待复训').length,0);
+ const stBadge={已认证:'st-ok',待复训:'st-warn',未认证:'st-draft'};
+
+ view(`<div class="ph"><div><div class="eyebrow">P3 · ERT COMPETENCY MATRIX</div><h1>ERT 人员能力矩阵、培训与实操考核</h1><p class="lead">点击矩阵单元格即可切换认证状态（已认证 / 待复训 / 未认证）；录入考核通过记录自动更新个人矩阵。</p></div>
+  <div class="ph-act"><a class="btn" href="#/m/05">05 技能与装备标准</a><a class="btn" href="#/r/prac_train">06 训练考核矩阵</a></div></div>
+  <div class="ws-duty-grid">
+   <div class="stat"><b>${WS.ertMembers.length}</b><span>在册 ERT 队员人数</span></div>
+   <div class="stat ${retrainCnt?'warn':''}"><b>${retrainCnt}</b><span>待复训技能项次</span></div>
+   <div class="stat"><b>${WS.ertLogs.length}</b><span>累计培训 / 考核记录</span></div>
+  </div>
+  <section class="card"><div class="card-hr"><h2 class="card-h">ERT 能力矩阵（点击单元格循环切换状态）</h2></div>
+   <div class="v72-bar" style="margin-bottom:10px">
+    <input class="inp sm" id="p3-ert-name" placeholder="队员姓名" style="width:120px">
+    <input class="inp sm" id="p3-ert-shift" placeholder="班别 (A/B/C/D)" style="width:120px">
+    <input class="inp sm" id="p3-ert-role" placeholder="应急岗位（如 侦检/医疗）" style="flex:1;min-width:140px">
+    <button type="button" class="btn sm btn-primary" data-p3="ert-add">＋ 新增队员</button>
+   </div>
+   <div class="v5-table-scroll"><table class="tbl"><thead><tr><th>队员 / 班别 / 岗位</th>${WS_ERT_SKILLS.map(s=>`<th>${esc(s)}</th>`).join('')}<th></th></tr></thead><tbody>
+   ${WS.ertMembers.map(m=>`<tr><td><b>${esc(m.name)}</b><div class="t-sub">${esc(m.shift)} · ${esc(m.role)}</div></td>
+    ${WS_ERT_SKILLS.map(s=>{const st=m.skills?.[s]||'未认证';return`<td><button type="button" class="badge ${stBadge[st]||'st-draft'}" style="border:0;cursor:pointer" data-p3="ert-cell" data-id="${m.id}" data-sk="${esc(s)}">${esc(st)}</button></td>`;}).join('')}
+    <td><button type="button" class="btn-x" data-p3="ert-del" data-id="${m.id}">✕</button></td></tr>`).join('')}
+   </tbody></table></div>
+  </section>
+  <section class="card"><h2 class="card-h">登记实操考核 / 培训记录（通过自动认证对应技能）</h2>
+   <div class="v72-bar">
+    <select class="inp sm" id="p3-tr-mem">${WS.ertMembers.map(m=>`<option value="${m.id}">${esc(m.name)} (${esc(m.shift)})</option>`).join('')}</select>
+    <select class="inp sm" id="p3-tr-sk">${WS_ERT_SKILLS.map(s=>`<option>${esc(s)}</option>`).join('')}</select>
+    <input class="inp sm" id="p3-tr-score" placeholder="实测成绩（如 52秒气密合格）" style="flex:1;min-width:160px">
+    <button type="button" class="btn sm btn-primary" data-p3="tr-pass">✅ 登记考核通过</button>
+   </div>
+   ${WS.ertLogs.slice(0,10).map(l=>`<div class="bl-item"><span><b>${esc(l.member)}</b> · ${esc(l.skill)} — ${esc(l.score||'合格')}</span><span class="muted">${esc(dt(l.time))}</span></div>`).join('')||'<p class="muted">尚无考核记录。</p>'}
+  </section>`);
+}
+
+/* ============================================================================
+   P3 模块 E：演练管理闭环（计划 → 执行 → 缺失 → 改善追踪）(#/ws/drills)
+   ============================================================================ */
+function viewWsDrills(){
+ setCrumbs([['专项管理'],['演练计划与改善闭环']]);
+ const sops=[...S.records.values()].filter(r=>r.type==='scenario');
+ const openF=WS.wsDrills.reduce((a,d)=>a+(d.findings||[]).filter(f=>!f.closed).length,0);
+ view(`<div class="ph"><div><div class="eyebrow">P3 · DRILL MANAGEMENT</div><h1>演练计划、执行评估与缺失改善追踪</h1><p class="lead">将每次演练的卡点与缺失转化为闭环整改任务，并支持一键带入 04 SOP 修订草稿。</p></div>
+  <div class="ph-act"><a class="btn" href="#/r/prac_drill_method">06 演练复盘方法</a><a class="btn" href="#/m/06/drill">06 历史演练库</a></div></div>
+  <div class="ws-duty-grid">
+   <div class="stat"><b>${WS.wsDrills.length}</b><span>演练计划与记录</span></div>
+   <div class="stat ${openF?'warn':''}"><b>${openF}</b><span>未闭环演练缺失</span></div>
+   <div class="stat"><b>${WS.wsDrills.filter(d=>d.status==='复盘闭环').length}</b><span>已完成闭环演练</span></div>
+  </div>
+  <section class="card"><h2 class="card-h">新增演练计划 / 执行记录</h2>
+   <div class="fgrid">
+    <div class="fld"><label class="lbl">演练主题 *</label><input class="inp" id="p3-dr-title" placeholder="如 2027 Q2 夜班 Wet Bench 干烧无预警演练"></div>
+    <div class="fld"><label class="lbl">演练类型</label><select class="inp" id="p3-dr-kind"><option>无预警演练</option><option>实兵综合演练</option><option>ICS 桌面推演</option></select></div>
+    <div class="fld"><label class="lbl">计划/执行日期</label><input class="inp" type="date" id="p3-dr-date" value="${today()}"></div>
+    <div class="fld"><label class="lbl">关联 04 SOP</label><select class="inp" id="p3-dr-sop">${sops.map(s=>`<option value="${s.id}">${esc(title(s))}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl">参演班组</label><input class="inp" id="p3-dr-team" placeholder="如 B 班 ERT + 厂务"></div>
+    <div class="fld"><label class="lbl">关键耗时评估</label><input class="inp" id="p3-dr-met" placeholder="如 接警初判 55s / PAR 清点 6m40s"></div>
+   </div>
+   <div class="v5-actions" style="margin-top:10px"><button type="button" class="btn btn-primary" data-p3="dr-add">保存演练记录</button></div>
+  </section>
+  ${WS.wsDrills.map(d=>`<section class="card">
+   <div class="card-hr"><div><b>${esc(d.title)}</b> <span class="chip">${esc(d.kind)}</span> <span class="badge ${d.status==='复盘闭环'?'st-ok':'st-warn'}">${esc(d.status)}</span></div>
+    <div class="ph-act">${d.status!=='复盘闭环'?`<button type="button" class="btn sm btn-primary" data-p3="dr-done" data-id="${d.id}">标为复盘闭环</button>`:''}<button type="button" class="btn sm btn-ghost" data-p3="dr-del" data-id="${d.id}">删</button></div></div>
+   <p class="hint">日期：${esc(d.date)} ｜ 班组：${esc(d.team||'—')} ｜ 评估：${esc(d.metrics||'—')} ${d.sopId?`｜ 关联 SOP：${refChip(d.sopId)}`:''}</p>
+   <div style="display:flex;gap:6px;margin:8px 0"><input class="inp sm" id="p3-df-${d.id}" style="flex:1" placeholder="新增演练暴露的缺失/卡点…"><button type="button" class="btn sm" data-p3="df-add" data-id="${d.id}">＋ 记缺失</button></div>
+   ${(d.findings||[]).map(f=>`<label class="ws-ck-row ${f.closed?'done':''}" style="padding:5px 8px;font-size:12.5px"><input type="checkbox" data-p3df="${d.id}:${f.id}" ${f.closed?'checked':''}><span style="flex:1">${esc(f.text)}</span></label>`).join('')||'<p class="hint">尚无演练缺失项。</p>'}
+  </section>`).join('')}`);
+}
+
+/* ============================================================================
+   升级侧边栏（挂载 P2/P3 入口）、路由、当班总览汇聚 & 备份文案
+   ============================================================================ */
+const v80RenderSideP2P3=renderSide;
+renderSide=function(){
+ v80RenderSideP2P3();
+ const nav=$('#side .nav');if(!nav)return;
+ const curHash=location.hash||'#/';
+ const openDef=WS.defects.filter(d=>d.status!=='已关闭').length;
+ const actPm=WS.permits.filter(p=>p.status!=='已完工关闭').length;
+ const whWarn=WS.warehouse.filter(w=>{const s=whItemStatus(w);return s.low||s.exp;}).length;
+ const link=(href,num,name,cnt,w)=>`<a href="${href}" class="${curHash===href?'on':''}"><span class="num">${num}</span>${esc(name)}<span class="cnt ${w?'w':''}">${cnt||''}</span></a>`;
+ /* 在「每日值班交接」后插入「安全巡检与缺失」 */
+ const shiftA=nav.querySelector('a[href="#/m/09/t:report"]');
+ if(shiftA)shiftA.insertAdjacentHTML('afterend',link('#/ws/inspect','🔍','安全巡检与缺失',openDef,openDef>0));
+ /* 在「屏蔽与异常追踪」后插入高风险作业、ERC 仓库、ERT 能力矩阵、演练闭环 */
+ const bpA=nav.querySelector('a[href="#/m/09/t:bypass"]');
+ if(bpA)bpA.insertAdjacentHTML('afterend',
+  link('#/ws/permits','⚠','高风险作业 (CIT)',actPm,actPm>0)+
+  link('#/ws/warehouse','📦','ERC 战备仓库',whWarn,whWarn>0)+
+  link('#/ws/ert','👥','ERT 能力矩阵',WS.ertMembers.length,false)+
+  link('#/ws/drills','🎯','演练与缺失闭环',WS.wsDrills.length,false)
+ );
+ const bs=$('.brand small');if(bs)bs.textContent='V8.2 · 全日常与专项业务工作站';
+};
+
+const v80ViewWsDuty=viewWsDuty;
+viewWsDuty=function(){
+ v80ViewWsDuty();
+ const v=$('#view');if(!v)return;
+ const openDef=WS.defects.filter(d=>d.status!=='已关闭');
+ const actPm=WS.permits.filter(p=>p.status!=='已完工关闭');
+ const whWarn=WS.warehouse.filter(w=>{const s=whItemStatus(w);return s.low||s.exp;});
+ if(openDef.length||actPm.length||whWarn.length){
+  const extra=`<section class="card"><h2 class="card-h">P2/P3 专项业务同步预警（巡检缺失 ${openDef.length} · 进行中作业 ${actPm.length} · 仓库预警 ${whWarn.length}）</h2>
+   ${openDef.slice(0,4).map(d=>`<div class="alert"><span>[巡检缺失] ${esc(d.area)} · ${esc(d.desc)}（限期 ${esc(d.due||'—')}）</span><a class="btn sm" href="#/ws/inspect">追踪</a></div>`).join('')}
+   ${actPm.slice(0,4).map(p=>`<div class="alert ${p.status==='异常停工'?'bad':''}"><span>[高风险作业] ${esc(p.type)} · ${esc(p.loc)}（${esc(p.status)}）</span><a class="btn sm" href="#/ws/permits">核查</a></div>`).join('')}
+   ${whWarn.slice(0,4).map(w=>{const s=whItemStatus(w);return`<div class="alert bad"><span>[仓库预警] ${esc(w.name)}（在库 ${w.avail}/${w.total}${s.exp?' · '+s.exp:''}）</span><a class="btn sm" href="#/ws/warehouse">补货</a></div>`;}).join('')}
+  </section>`;
+  v.insertAdjacentHTML('beforeend',extra);
+ }
+};
+
+const v80RouteP2P3=route;
+route=async function(){
+ if(!WS.ready)await wsInit();
+ const p=parseHash().parts;
+ if(p[0]==='ws'){
+  if(['inspect','permits','warehouse','ert','drills'].includes(p[1])){
+   prevHash=location.hash||'#/';S.route=parseHash();document.body.classList.remove('nav-open');
+   renderSide();
+   if(p[1]==='inspect')return viewWsInspect();
+   if(p[1]==='permits')return viewWsPermits();
+   if(p[1]==='warehouse')return viewWsWarehouse();
+   if(p[1]==='ert')return viewWsErt();
+   if(p[1]==='drills')return viewWsDrills();
+  }
+ }
+ return v80RouteP2P3();
+};
+
+function rerenderP2P3(){
+ const p=parseHash().parts;
+ renderSide();
+ if(p[1]==='inspect')viewWsInspect();
+ else if(p[1]==='permits')viewWsPermits();
+ else if(p[1]==='warehouse')viewWsWarehouse();
+ else if(p[1]==='ert')viewWsErt();
+ else if(p[1]==='drills')viewWsDrills();
+}
+
+/* P2/P3 事件委托 */
+document.addEventListener('click',e=>{
+ const b2=e.target.closest('[data-p2]');
+ if(b2){
+  const act=b2.dataset.p2;
+  if(act==='ins-mark'){wsInsChecks[b2.dataset.k]=b2.dataset.v;rerenderP2P3();return;}
+  if(act==='ins-ng'){
+   wsInsChecks[b2.dataset.k]='ng';
+   const inp=$('#p2-def-desc');if(inp){inp.value=`[${wsInsZone}] ${b2.dataset.txt} — 现场点检不合格`;inp.focus();}
+   rerenderP2P3();toast('已标为不合格，请在右侧补填责任单位并点「登记缺失上榜」');return;
+  }
+  if(act==='ins-submit'){
+   WS.inspectLogs.unshift({id:v5uid(),zone:wsInsZone,time:nowLocal(),results:{...wsInsChecks}});
+   wsInsChecks={};wsSaveNow();rerenderP2P3();toast(`已保存「${wsInsZone}」本轮巡检记录`);return;
+  }
+  if(act==='def-add'){
+   const desc=$('#p2-def-desc')?.value.trim();if(!desc)return toast('请填写缺失现象','err');
+   WS.defects.unshift({id:v5uid(),area:$('#p2-def-area')?.value||'Cleanroom',level:$('#p2-def-lv')?.value||'中风险',owner:$('#p2-def-owner')?.value.trim()||'',due:$('#p2-def-due')?.value||'',desc,status:'待整改',createdAt:nowLocal(),closedAt:''});
+   wsSaveNow();rerenderP2P3();toast('缺失已登记并纳入闭环追踪');return;
+  }
+  if(act==='def-filter'){wsDefFilter=b2.dataset.f||'open';rerenderP2P3();return;}
+  if(act==='def-close'){const d=WS.defects.find(x=>x.id===b2.dataset.id);if(d){d.status='已关闭';d.closedAt=nowLocal();wsSaveNow();rerenderP2P3();toast('缺失已验证关闭');}return;}
+  if(act==='def-del'){WS.defects=WS.defects.filter(x=>x.id!==b2.dataset.id);wsSaveNow();rerenderP2P3();return;}
+  if(act==='pm-add'){
+   const loc=$('#p2-pm-loc')?.value.trim();if(!loc)return toast('请填写作业区域与位置','err');
+   const cks=[...document.querySelectorAll('.p2-pm-ck:checked')].map(x=>x.value);
+   WS.permits.unshift({id:v5uid(),type:wsPermType,no:$('#p2-pm-no')?.value.trim()||'',loc,vendor:$('#p2-pm-vendor')?.value.trim()||'',desc:$('#p2-pm-desc')?.value.trim()||'',checks:cks,status:'作业中',issue:'',createdAt:nowLocal(),closedAt:''});
+   wsSaveNow();rerenderP2P3();toast('高风险作业已登记');return;
+  }
+  if(act==='pm-issue'){
+   const p=WS.permits.find(x=>x.id===b2.dataset.id);if(!p)return;
+   const msg=prompt('输入发现的违章或异常情况（将标记为异常停工）：',p.issue||'');
+   if(msg!==null){p.status='异常停工';p.issue=msg||'现场叫停整改';wsSaveNow();rerenderP2P3();}return;
+  }
+  if(act==='pm-close'){const p=WS.permits.find(x=>x.id===b2.dataset.id);if(p){p.status='已完工关闭';p.closedAt=nowLocal();wsSaveNow();rerenderP2P3();toast('高风险作业已完工验收关闭');}return;}
+  if(act==='pm-del'){WS.permits=WS.permits.filter(x=>x.id!==b2.dataset.id);wsSaveNow();rerenderP2P3();return;}
+ }
+ const b3=e.target.closest('[data-p3]');
+ if(b3){
+  const act=b3.dataset.p3;
+  if(act==='wh-add'){
+   const name=$('#p3-wh-name')?.value.trim();if(!name)return toast('请输入物资名称','err');
+   const q=Math.max(1,Number($('#p3-wh-qty')?.value)||1);
+   WS.warehouse.unshift({id:v5uid(),name,cat:'战备物资',loc:$('#p3-wh-loc')?.value.trim()||'ERC 器材室',total:q,avail:q,min:Math.max(1,Math.floor(q/2)),expiry:$('#p3-wh-exp')?.value||'',unit:'件'});
+   wsSaveNow();rerenderP2P3();toast('战备物资已入库');return;
+  }
+  if(act==='wh-out'||act==='wh-in'||act==='wh-restock'){
+   const w=WS.warehouse.find(x=>x.id===b3.dataset.id);if(!w)return;
+   if(act==='wh-out'){if(w.avail<=0)return toast('在库数量已为 0','err');w.avail--;}
+   if(act==='wh-in'){if(w.avail>=w.total)return toast('已全部归还在库','err');w.avail++;}
+   if(act==='wh-restock'){w.total++;w.avail++;}
+   WS.whLogs.unshift({id:v5uid(),act:act==='wh-out'?'领用出库':act==='wh-in'?'归还入库':'补充入库',item:w.name,qty:1,who:'ERC 值班',time:nowLocal()});
+   wsSaveNow();rerenderP2P3();return;
+  }
+  if(act==='ert-add'){
+   const name=$('#p3-ert-name')?.value.trim();if(!name)return toast('请输入队员姓名','err');
+   const skills={};WS_ERT_SKILLS.forEach(s=>skills[s]='未认证');
+   WS.ertMembers.push({id:v5uid(),name,shift:$('#p3-ert-shift')?.value.trim()||'A 班',role:$('#p3-ert-role')?.value.trim()||'ERT 队员',dept:'ERC',status:'在岗战备',skills});
+   wsSaveNow();rerenderP2P3();toast('已新增 ERT 队员');return;
+  }
+  if(act==='ert-cell'){
+   const m=WS.ertMembers.find(x=>x.id===b3.dataset.id);if(!m)return;
+   const seq=['未认证','已认证','待复训'],cur=m.skills[b3.dataset.sk]||'未认证';
+   m.skills[b3.dataset.sk]=seq[(seq.indexOf(cur)+1)%3];
+   wsSaveNow();rerenderP2P3();return;
+  }
+  if(act==='ert-del'){WS.ertMembers=WS.ertMembers.filter(x=>x.id!==b3.dataset.id);wsSaveNow();rerenderP2P3();return;}
+  if(act==='tr-pass'){
+   const mid=$('#p3-tr-mem')?.value,sk=$('#p3-tr-sk')?.value,score=$('#p3-tr-score')?.value.trim()||'考核合格';
+   const m=WS.ertMembers.find(x=>x.id===mid);if(!m)return;
+   m.skills[sk]='已认证';
+   WS.ertLogs.unshift({id:v5uid(),member:m.name,skill:sk,score,time:nowLocal()});
+   wsSaveNow();rerenderP2P3();toast(`已认证 ${m.name}「${sk}」`);return;
+  }
+  if(act==='dr-add'){
+   const t=$('#p3-dr-title')?.value.trim();if(!t)return toast('请填写演练主题','err');
+   WS.wsDrills.unshift({id:v5uid(),title:t,kind:$('#p3-dr-kind')?.value||'无预警演练',date:$('#p3-dr-date')?.value||today(),sopId:$('#p3-dr-sop')?.value||'',team:$('#p3-dr-team')?.value.trim()||'',metrics:$('#p3-dr-met')?.value.trim()||'',status:'进行中',findings:[]});
+   wsSaveNow();rerenderP2P3();toast('已保存演练计划/记录');return;
+  }
+  if(act==='dr-done'){const d=WS.wsDrills.find(x=>x.id===b3.dataset.id);if(d){d.status='复盘闭环';wsSaveNow();rerenderP2P3();}return;}
+  if(act==='dr-del'){WS.wsDrills=WS.wsDrills.filter(x=>x.id!==b3.dataset.id);wsSaveNow();rerenderP2P3();return;}
+  if(act==='df-add'){
+   const d=WS.wsDrills.find(x=>x.id===b3.dataset.id),inp=$('#p3-df-'+d?.id),txt=inp?.value.trim();
+   if(d&&txt){d.findings.push({id:v5uid(),text:txt,closed:false});wsSaveNow();rerenderP2P3();}return;
+  }
+ }
+});
+
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.p2==='ins-zone'){wsInsZone=el.value;rerenderP2P3();return;}
+ if(el.dataset.p2==='pm-type'){wsPermType=el.value;rerenderP2P3();return;}
+ if(el.dataset.p3df){
+  const [did,fid]=el.dataset.p3df.split(':');
+  const d=WS.wsDrills.find(x=>x.id===did);
+  const f=d?.findings?.find(x=>x.id===fid);
+  if(f){f.closed=el.checked;wsSaveNow();rerenderP2P3();}
+ }
+});
+
+
 (async function init(){
  await store.open();
  if(store.mode==='memory')$('#banner').innerHTML='<div class="banner">当前浏览器环境无法启用 IndexedDB，本次会话暂用内存模式运行；请通过「10 个人资料库 → 数据备份」导出 JSON 保存。</div>';
@@ -4586,8 +7581,10 @@ renderBackup=function(){
  else if(!S.meta.seededV6_3){const upIds=new Set(['proc_thin','proc_cvd','eq_pecvd','fac_scrub','fac_exh','abn_pm_gas','area_gr','sys_gds','sys_vesda','sys_fas','sys_lds','sys_scada','sop_fire','sop_chem','sop_odor','sop_injury','sk_fire','sk_spill','sk_med','eq_lvlbc','prac_patrol','prac_cit','case_scrub_nh4cl','note_2','study_2','proc_pvd','proc_epi','proc_litho','proc_diff','proc_imp','proc_wet','proc_cmp','eq_etcher','eq_wetbench','eq_implanter','eq_track','fac_ccss','fac_bsgs','fac_n2','fac_pcw','fac_awn','abn_wet_fire','abn_scrub_clog']);for(const r of seedRecords())if(!S.records.has(r.id)||upIds.has(r.id))await putRecord(r);await setMeta('seededV6_3',true);}
  if(!S.meta.seededV7_0){const v7UpIds=new Set(['chem_cl2','chem_sih4','chem_nh3','chem_hf','chem_dhf','chem_b2h6','chem_nf3','chem_wf6','chem_hcl','chem_hbr','chem_h2','chem_n2','chem_tmah','chem_h2o2','chem_h2so4','chem_dcs','chem_teos','chem_tma','chem_pgmea','std_semi_s6']);for(const r of seedRecords()){if(!S.records.has(r.id)||v7UpIds.has(r.id))await putRecord(r);}await setMeta('seededV7_0',true);}
  if(!S.meta.seededV7_1){for(const r of seedRecords()){if(!S.records.has(r.id)){await putRecord(r);}else if(r.data&&Array.isArray(r.data.citations)&&r.data.citations.length){const ex=S.records.get(r.id);if(!ex.data.citations||!ex.data.citations.length){ex.data.citations=r.data.citations;await putRecord(ex);}}}await setMeta('seededV7_1',true);}
+ if(!S.meta.seededV7_2){for(const r of seedRecords()){const ex=S.records.get(r.id);if(!ex){await putRecord(r);}else{const before=JSON.stringify(ex.data);normalizeRecordSchemaV72(ex);const keyMap={interlock:'rule',grading:'lv',scenario:'flow',equip:'select'};const k=keyMap[ex.type];if(k&&ex.data&&ex.data._prov&&!ex.data._prov[k]&&Array.isArray(ex.data._prov.src)){ex.data._prov={[k]:ex.data._prov};}if(ex.id==='chem_sf6'&&Array.isArray(ex.data.processes)&&ex.data.processes.includes('fac_ups_edg')){ex.data.processes=ex.data.processes.filter(x=>x!=='fac_ups_edg');}if(ex.id==='case_vmb_gasket'&&Array.isArray(ex.data.improves)&&ex.data.improves.includes('sop_gas')){ex.data.improves=ex.data.improves.map(x=>x==='sop_gas'?'sop_tgas':x);}if(JSON.stringify(ex.data)!==before)await putRecord(ex);}}await setMeta('seededV7_2',true);}
  applyTheme(S.meta.theme||'auto');
  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>applyTheme(S.meta.theme||'auto'));
+ await wsInit();
  route();})();
 </script>
 </body>
